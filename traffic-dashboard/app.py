@@ -1,0 +1,443 @@
+"""Run the local Bangkok traffic dashboard with Python Dash."""
+import csv
+import io
+from functools import lru_cache
+from collections import Counter, defaultdict
+from datetime import datetime
+from statistics import correlation, median
+from flask import Response
+
+import plotly.graph_objects as go
+from dash import Dash, Input, Output, State, ClientsideFunction, dcc, html, no_update
+
+import complaints
+import investigation_data
+import investigation_view
+import investigation_timeline
+import rain_impact
+import study_map
+from analysis import ADAPT, CAMERAS, INVENTORY, INVALID_CAMERAS, NON, ROOT, ROWS, SIGNAL_TRAFFIC, TRAFFIC_IDS, MISSING_CLASS, parse_rain, summarize
+
+app = Dash(__name__, title="Intersection review | Bangkok traffic", update_title=None)
+app.index_string = app.index_string.replace("<html>", '<html lang="en">')
+server = app.server
+COLOURS = {ADAPT: "#399b7a", NON: "#d7ab33"}
+SIGNAL_NAMES = {ADAPT: "Near adaptive signals", NON: "Other signal locations"}
+days = ["Weekdays", "Weekends", "All days"]
+study_dates = sorted({time.date() for _, time, _ in ROWS})
+study_period = f"{study_dates[0]:%d %b} – {study_dates[-1]:%d %b %Y}"
+junction_count = len({site for site, _ in CAMERAS.values()})
+overview = lru_cache(maxsize=3)(summarize)
+rain_file = ROOT / "data/rain_by_camera_bma_gauges_2026-08-25_to_31.csv"
+default_reports = complaints.load()
+default_rain, _ = parse_rain(rain_file.read_text(encoding="utf-8-sig"))
+
+
+@lru_cache(maxsize=3)
+def investigation_results(day):
+    return investigation_data.build(day, default_rain, default_reports)
+
+
+def ratio(v):
+    return "—" if v is None else f"{v:.2f}×"
+
+
+def percent(v):
+    return "—" if v is None else f"{v:.1f}%"
+
+
+def table(headers, rows):
+    return html.Div(html.Table([
+        html.Thead(html.Tr([html.Th(h, scope="col") for h in headers])),
+        html.Tbody([html.Tr([html.Td(value) for value in row]) for row in rows])
+    ]), className="table-scroll")
+
+
+def icon(name):
+    return html.I(className=f"icon icon-{name}", **{"aria-hidden": "true"})
+
+
+def card(label, main, note, symbol, style=""):
+    return html.Article([html.Div([icon(symbol), label], className="card-label"), html.H2(main), html.P(note)],
+                        className=f"card {style}")
+
+
+def line_chart(groups):
+    fig = go.Figure()
+    for group in (ADAPT, NON):
+        hourly = groups[group]["hourly"]
+        hours = sorted(hourly)
+        fig.add_scatter(name=SIGNAL_NAMES[group], x=hours, y=[hourly[h] for h in hours], mode="lines+markers",
+                        line=dict(color=COLOURS[group], width=2.5, dash="solid" if group == ADAPT else "dash"),
+                        marker=dict(size=6, symbol="circle" if group == ADAPT else "diamond"),
+                        hovertemplate="%{y:.1f}% of hours were busy<extra>%{fullData.name}</extra>")
+    for start, end in [(7, 10), (16, 20)]:
+        fig.add_vrect(x0=start-.5, x1=end-.5, fillcolor="#eff4ef", opacity=.6, line_width=0, layer="below")
+    fig.update_layout(template="none", paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
+                      font=dict(color="#747b78", family="Inter, Arial"), margin=dict(l=42, r=16, t=12, b=33),
+                      height=275, hovermode="x unified", showlegend=False,
+                      xaxis=dict(dtick=1, tickformat="02d", title=None, fixedrange=True),
+                      yaxis=dict(rangemode="tozero", gridcolor="#eef0ee", ticksuffix="%", fixedrange=True))
+    return fig
+
+
+def ranked_units(g, cohort):
+    if cohort != "All":
+        return g[cohort]["ranked"]
+    return sorted(g[NON]["ranked"]+g[ADAPT]["ranked"],key=lambda s:(-s["ratio"],-s["peak"],s["name"]))
+
+
+def bar(value, maximum, color):
+    """Draw a zero-based bar. The adjacent text carries the accessible value."""
+    return html.Span(html.I(style={"width": f"{100 * value / maximum:.3f}%", "background": color}),
+                     className="value-track", **{"aria-hidden": "true"})
+
+
+def ranking(g, cohort, show_all):
+    sites = ranked_units(g, cohort)
+    if not sites:
+        return html.P("No locations have comparable rush and off-peak readings.")
+    rows = []
+    for number, site in enumerate(sites if show_all else sites[:5], 1):
+        group = site["group"]
+        label = "Adaptive signals" if group == ADAPT else "Survey candidate"
+        ids = ", ".join(sorted(site["ids"], key=int))
+        rows.append(html.Li([
+            html.Span(str(number), className="rank-number"),
+            html.Div([
+                html.Details([html.Summary(site["name"]),
+                              html.Small(f"Camera IDs {ids} · {site['count']:,} hourly readings")]),
+                html.Span(label, className="group-tag " + ("group-adaptive" if group == ADAPT else "group-other"))
+            ], className="rank-location"),
+            html.Div([
+                html.Div([bar(site[key], 100, color), html.Span(percent(site[key]), title=period)],
+                         **{"aria-label": f"{period}: {percent(site[key])}"})
+                for key, period, color in [("peak", "Rush hour", "#336e9b"), ("off", "Off-peak", "#bdcbd3")]
+            ], className="rank-bars"),
+            html.Strong(ratio(site["ratio"]), className="rank-ratio", title="Rush-hour share divided by off-peak share")
+        ]))
+    return html.Div([
+        html.Div([html.Span("Location"), html.Span("Share of hours busy"), html.Span("Rush ÷ off-peak")], className="rank-columns"),
+        html.Ol(rows, className="rank-visual")], className="rank-board")
+
+
+def guide_topic(title, *parts):
+    return html.Details([html.Summary(title), *[html.P(part) for part in parts]], className="guide-topic")
+
+
+method = html.Section([
+    html.H2("Two numbers used throughout the dashboard"),
+    html.Div([
+        html.Article([html.H3("Busy hours"), html.Strong("4 in 10"),
+            html.Div([html.I(className="busy" if i < 4 else "") for i in range(10)],
+                     className="guide-hours", **{"aria-hidden": "true"}),
+            html.P("Example: 4 moderate or heavy hours out of 10 rated hours = 40% busy.")]),
+        html.Article([html.H3("Rush-to-off-peak ratio"),html.Strong("2×"),
+            html.P("Example: 40% busy at rush hour ÷ 20% busy off-peak."),
+            html.Small("Rush hour in Bangkok: 07:00–09:59 and 16:00–19:59.")])
+    ], className="guide-examples"),
+    guide_topic("Which cameras and signals are included?",
+        f"Of {len(INVENTORY) + len(INVALID_CAMERAS)} cameras, {len(INVENTORY)} have usable views. The map shows these cameras. Signal comparisons use cameras within 500 m of a mapped traffic light.",
+        "Adaptive lights adjust their timing to traffic. Cameras assigned to these intersections form one group. The other group contains cameras near signals with no assigned adaptive intersection."),
+    guide_topic("How are locations ranked?",
+        "Each location’s rush-hour busy share is divided by its off-peak busy share. A small off-peak share can produce a large ratio. The bars show both percentages on the same 0–100% scale.",
+        "A camera needs readings in both periods. When an intersection has several eligible cameras, each has equal weight. Cameras without a named intersection are ranked individually. Locations with a zero off-peak share have no defined ratio."),
+    guide_topic("How are signal groups compared?",
+        "For each time of day, the hourly chart averages each camera’s busy share with equal weight. The group comparison uses the middle camera ratio (the median). The percentage difference is relative to other signal locations."),
+    guide_topic("How is rain compared with dry weather?",
+        "Each rainy hour is compared with the same camera and clock hour on dry weekdays or dry weekends, matching the rainy day type. Each camera has equal weight.",
+        "The Overview’s rainfall score is Pearson’s correlation between hourly rain and the busy-hour indicator. Positive values mean busier hours tended to be wetter, negative values mean drier. Values near zero indicate little linear relationship. Each group shows its middle camera score, using cameras with at least three paired readings and variation in both measures."),
+    guide_topic("How are complaints matched?",
+        "Each report is linked to the nearest usable camera within 500 m. Citywide totals also include reports beyond this distance. The repeated-text filter removes later word-for-word copies."),
+    guide_topic("Data sources and limits",
+        f"The traffic file supplies Low, Medium and High ratings. {MISSING_CLASS:,} hourly records for usable cameras lack a valid rating. {len(TRAFFIC_IDS - INVENTORY.keys() - INVALID_CAMERAS.keys())} traffic camera IDs have no inventory record. Blank ratings are excluded.",
+        ["Districts use ",html.A("Bangkok district boundaries",href="https://github.com/pcrete/gsvloader-demo/blob/master/geojson/Bangkok-districts.geojson"),". Rain is measured at the gauge linked to each camera. One week of observations can guide a field visit. Establishing the cause of a change requires further evidence."])
+], id="method-page", className="panel method", hidden=True)
+
+PAGES = [
+    ("/", "Overview", "overview"), ("/map", "Camera map", "map"),
+    ("/rankings", "Intersection ranking", "ranking"), ("/rainfall", "Rainfall analysis", "rain"),
+    ("/complaints", "Citizen complaints", "flag"), ("/methodology", "Methodology", "book")
+]
+def camera_coverage():
+    total = len(INVENTORY) + len(INVALID_CAMERAS)
+    near = sum(c["signal_area"] for c in INVENTORY.values())
+    matched = len(CAMERAS)
+    groups = [
+        ("matched", matched, "At adaptive signals"),
+        ("pending", near - matched, "Near other signals"),
+        ("outside", len(INVENTORY) - near, "Outside signal areas"),
+        ("invalid", len(INVALID_CAMERAS), "Unsuitable view")
+    ]
+    return html.Section([
+        html.Div([html.H2("Camera coverage"),
+                  html.Div([html.Strong(near),html.Span(f"/ {total}")],className="scope-number"),
+                  html.H3("Usable cameras within 500 m of a signal")],className="scope-main"),
+        html.Figure([
+            html.Div([html.I(className=key) for key,n,_ in groups for _ in range(n)],className="camera-matrix",**{"aria-hidden":"true"}),
+            html.Figcaption([html.Small("1 square = 1 camera"),
+                html.Ul([html.Li([html.I(className=key),html.B(n),html.Span(label)]) for key,n,label in groups]),
+                html.P([html.B(f"{junction_count}")," named adaptive intersections"])])
+        ],className="camera-figure")
+    ],className="coverage-hero")
+
+
+def overview_layout():
+    return html.Div([
+        camera_coverage(),
+        html.Section([
+            html.Article([html.H3("Where to investigate"), html.P("Three field checks using traffic, rain and reports."),
+                          html.Div(id="summary")],className="panel survey-mini"),
+            html.Article([html.H3("Most nearby complaints"),html.P("Top 3 cameras · reports within 500 m"),html.Div(id="complaint-rank"),
+                          dcc.Link("View reports →",href="/complaints")],className="panel complaint-mini"),
+            html.Article([html.H3("Rush-hour comparison"),html.Div(id="ratio-compare"),
+                          html.Div(id="rain-result")],className="panel comparison-mini")
+        ],className="sketch-overview"),
+        html.Section([
+            html.Div([html.Div([html.H2("Busy hours by time of day"),
+                               html.P("Busy = moderate or heavy traffic. Each camera counts equally.")]),
+                      html.Div([html.Span(SIGNAL_NAMES[g],className="key "+("mint" if g==ADAPT else "gold")) for g in (ADAPT,NON)],className="legend")],className="panelhead"),
+            dcc.Graph(id="profile",config={"displayModeBar":False,"responsive":True},style={"height":"275px"}),
+            html.Div([html.Span("Shaded bands = rush hours"),html.Span("Hour of day · Bangkok time")],className="chartfoot")
+        ],className="chart")
+    ],id="overview-page")
+
+
+app.layout = html.Div([
+    dcc.Location(id="location-url", refresh=False),
+    html.Aside([
+        html.Div([html.Span([html.I(), html.I(), html.I()], className="signal"),
+                  html.Div([html.Strong("Bangkok Traffic"), html.Small("CCTV analytics")])], className="brand"),
+        html.Small("Analytics",className="nav-heading"),
+        html.Nav([dcc.Link([icon(symbol), title], href=path, id="nav-"+symbol, className="nav-link")
+                  for path, title, symbol in PAGES], **{"aria-label": "Dashboard navigation"})
+    ], className="sidebar"),
+    html.Main([
+        html.Header([
+            html.H1(id="page-title", children="Overview"),
+            html.Div([html.Div([icon("calendar"), html.Span(study_period)], className="date"),
+                      html.Div([html.Label("Day filter", htmlFor="day"),
+                                dcc.Dropdown(days, "All days", id="day", clearable=False, searchable=False)],
+                               id="day-filter", className="day")], className="header-controls")
+        ], className="topbar"),
+        html.Div([
+        overview_layout(),
+        html.Section([html.Div([html.H2("Where does traffic rise most at rush hour?"), dcc.RadioItems(
+                [{"label":"All","value":"All"},{"label":"Installation candidates","value":NON},{"label":"Near adaptive signals","value":ADAPT}],
+                "All", id="cohort", inline=True, className="segments")], className="panelhead"),
+                html.Div([html.Span(id="rank-caption"),
+                    html.Div([html.Span("Rush hour", className="period-key rush"), html.Span("Off-peak", className="period-key off")],className="legend")
+                ],className="rank-toolbar"),
+                html.Details([html.Summary("How to read the ranking"),
+                    html.P("Busy = moderate or heavy traffic. A rise from 20% busy off-peak to 40% at rush hour gives 2×. Rush hours are 07:00–09:59 and 16:00–19:59.")], className="compact-help"), html.Div(id="ranking"),
+                dcc.Checklist(["Show all rows"], [], id="show-all")], id="rank-page", className="panel"),
+        study_map.layout(),
+        rain_impact.layout(),
+        complaints.layout(), investigation_view.layout(), method, html.Footer(id="coverage")
+        ], className="workspace")
+    ], className="main-column")
+])
+
+
+@app.callback(Output("overview-page", "hidden"), Output("map-page", "hidden"),
+              Output("rank-page", "hidden"), Output("rain-page", "hidden"), Output("method-page", "hidden"),
+              Output("citizen-page","hidden"), Output("investigation-page", "hidden"), Output("day-filter", "hidden"), Output("coverage", "hidden"), Output("page-title", "children"),
+              *[Output("nav-"+symbol, "className") for _, _, symbol in PAGES],
+              Input("location-url", "pathname"))
+def navigate(path):
+    path = (path or "/").rstrip("/") or "/"
+    titles = {url: title for url, title, _ in PAGES}
+    detail = path == "/investigate"
+    if path not in titles and not detail:
+        path = "/"
+    return (path != "/", path != "/map", path != "/rankings", path != "/rainfall",
+            path != "/methodology", path != "/complaints", not detail, path in ("/map", "/methodology","/complaints"),
+            detail or path in ("/map", "/methodology", "/rainfall","/complaints"),
+            "Field investigation" if detail else titles[path],
+            *["nav-link current" if path == url or (detail and url == "/") else "nav-link" for url in titles])
+
+
+@app.callback(Output("map-site", "options"), Output("map-site", "value"),
+              Input("map-group", "value"), Input("map-district", "value"), State("map-site", "value"))
+def available_locations(group, district, location):
+    options = study_map.location_options(group,district)
+    return options, location if any(o["value"] == location for o in options) else study_map.ALL
+
+
+@app.callback(Output("map-date-range", "hidden"), Output("map-hour-range", "hidden"),
+              Input("map-days", "value"), Input("map-period", "value"))
+def map_time_controls(days, period):
+    return days == "All days", period != study_map.CUSTOM
+
+
+@app.callback(Output("map-data", "data"), Output("map-status", "children"), Output("map-detail", "children"), Output("map-complaint-note","children"),
+              Input("map-site", "value"), Input("map-group", "value"), Input("map-start-date", "value"),
+              Input("map-start-hour", "value"), Input("map-end-date", "value"), Input("map-end-hour", "value"),
+              Input("map-layer", "value"), Input("location-url", "pathname"),
+              Input("map-district","value"), Input("report-repeat","value"), Input("map-complaint-toggle","value"),
+              Input("map-days","value"), Input("map-period","value"))
+def refresh_map(location, group, start_date, start_hour, end_date, end_hour, layer, view, district, exclude_repeats, toggle, days, period):
+    if (view or "/").rstrip("/") != "/map":
+        return no_update, no_update, no_update, no_update
+    reports = active_reports(exclude_repeats)
+    payload, status, rows = study_map.render(location, group, start_date, start_hour, end_date, end_hour, layer, default_rain, district, reports, bool(toggle), days, period)
+    detail = html.Details([html.Summary(f"Readings by camera ({len(rows)})"),
+                           table(["Camera", "Location", "Nearby signals", "Busy hours (%)", "Average hourly rain", "Heavy traffic hours (%)"], rows)],
+                          open=location != study_map.ALL)
+    note = "No complaint records." if reports is None else (
+        f"{len(payload['complaints'])} reports in selection · red dots on the map" if toggle else f"{len(reports)} reports citywide")
+    return payload, status, detail, note
+
+
+app.clientside_callback(ClientsideFunction(namespace="cameraMap", function_name="draw"),
+                        Output("map-rendered", "children"), Input("map-data", "data"))
+
+
+def active_reports(exclude):
+    return [r for r in default_reports if not (exclude and r["repeat"])]
+
+
+@app.callback(*[Output(k,"children") for k in ("citizen-kpis","district-reports","report-hours","report-geo",
+              "report-types","report-states","report-tickets","report-links")],
+              Input("report-repeat","value"),Input("report-days","value"),Input("report-mode","value"),
+              Input("report-hour-cat","value"),Input("report-case-filter","value"),Input("location-url","pathname"))
+def citizen_reports(exclude_repeats,day,mode,hour_category,status_filter,path):
+    if (path or "/").rstrip("/")!="/complaints":
+        return (no_update,)*8
+    return complaints.render(active_reports(exclude_repeats),day,mode,hour_category,status_filter,table)
+
+
+@app.callback(Output("summary", "children"), Output("profile", "figure"), Output("coverage", "children"),
+              Output("complaint-rank","children"),Output("ratio-compare","children"),
+              Input("day", "value"),Input("report-repeat","value"))
+def refresh(day, exclude_repeats):
+    reports = active_reports(exclude_repeats)
+    g = overview(day)
+    counts=Counter(r["cam"] for r in (reports or []) if r["cam"] in INVENTORY and rain_impact.selected_day(datetime.fromisoformat(r["time"]),day))
+    reported = sorted(counts.items(), key=lambda item: (-item[1],int(item[0])))[:3]
+    report_list = html.Ol([html.Li([
+        html.Div([html.Strong(INVENTORY[cam]["name"]),html.B(str(n), title="Reports within 500 m")], className="overview-row-head"),
+        bar(n, reported[0][1], "#5580a1"),
+        html.Small(f"Camera #{cam}")
+    ]) for cam,n in reported]) if reported else html.P("No nearby reports on these days.")
+    adaptive = g[ADAPT]["camera_median"]
+    other = g[NON]["camera_median"]
+    if adaptive is None or not other:
+        compare = html.P("Too few cameras to compare.")
+    else:
+        delta = 100 * (adaptive / other - 1)
+        difference = f"{abs(delta):.1f}% {'lower' if delta < 0 else 'higher'}" if delta else "No difference"
+        compare = html.Div([
+            html.Small("Median rush-to-off-peak ratio"),
+            html.Div([html.Div([html.Span(SIGNAL_NAMES[group]), html.Strong(ratio(value))])
+                      for group, value in [(ADAPT,adaptive),(NON,other)]], className="ratio-pair"),
+            html.Span(f"{difference} near adaptive signals", className="ratio-change")
+        ])
+    count=sum(c["count"] for c in g.values())
+    footer=f"{len(INVENTORY)} usable cameras · {junction_count} intersections with adaptive signals · {count:,} hourly traffic ratings near signals on the selected days"
+    return investigation_view.shortlist(investigation_results(day)[0]),line_chart(g),footer,report_list,compare
+
+
+@app.callback(Output("case-evidence", "children"), Output("case-scope", "children"),
+              Output("case-hour-panel", "hidden"), Output("case-camera", "options"), Output("case-camera", "value"),
+              Input("location-url", "pathname"), Input("location-url", "search"), Input("day", "value"),
+              State("case-camera", "value"))
+def investigation_page(path, search, day, camera):
+    if (path or "").rstrip("/") != "/investigate":
+        return (no_update,) * 5
+    key = investigation_view.selected_case(search)
+    cases, funnel = investigation_results(day)
+    if not key:
+        return html.Article([html.H2("Choose a location"), investigation_view.shortlist(cases)],
+                            className="panel"), None, True, [], None
+    cameras = investigation_data.CASES[key]["cameras"]
+    options = [{"label": f"#{cam}", "value": cam} for cam in cameras]
+    if camera not in cameras:
+        preferred = investigation_data.CASES[key]["preferred_camera"]
+        camera = preferred if preferred in cameras else next(iter(cameras), None)
+    return (investigation_view.evidence(key, cases[key], day), investigation_view.scope(funnel, day),
+            False, options, camera)
+
+
+@app.callback(Output("case-date", "options"), Output("case-date", "value"),
+              Input("case-camera", "value"), Input("day", "value"), Input("location-url", "search"),
+              Input("location-url", "pathname"))
+def investigation_dates(camera, day, search, path):
+    if (path or "").rstrip("/") != "/investigate":
+        return no_update, no_update
+    key = investigation_view.selected_case(search)
+    if not key or camera not in investigation_data.CASES[key]["cameras"]:
+        return [], None
+    records = investigation_results(day)[0][key]["reports"]
+    return investigation_view.date_options(key, camera, day, records, default_rain["readings"])
+
+
+@app.callback(Output("case-timeline", "children"), Input("case-camera", "value"),
+              Input("case-date", "value"), Input("day", "value"),
+              Input("location-url", "search"), Input("location-url", "pathname"))
+def investigation_chart(camera, date_iso, day, search, path):
+    if (path or "").rstrip("/") != "/investigate":
+        return no_update
+    key = investigation_view.selected_case(search)
+    if not key or camera not in investigation_data.CASES[key]["cameras"]:
+        return None
+    if date_iso not in investigation_data.dates(day, camera):
+        return html.P("No camera date selected for these days.")
+    records = investigation_results(day)[0][key]["reports"]
+    return investigation_timeline.render(camera, date_iso, default_rain["readings"], records)
+
+
+@app.callback(Output("ranking", "children"), Output("rank-caption", "children"), Input("day", "value"),
+              Input("cohort", "value"), Input("show-all", "value"))
+def refresh_ranking(day, cohort, show_all):
+    g = overview(day)
+    count = len(ranked_units(g, cohort))
+    shown = count if show_all else min(5, count)
+    caption = f"{shown} of {count} locations · highest ratio first"
+    return ranking(g, cohort, show_all), caption
+
+
+@server.get("/rain-template.csv")
+def rain_template():
+    stream = io.StringIO()
+    writer = csv.writer(stream)
+    writer.writerow(["camera_id", "hour_start", "rainfall_mm"])
+    for cam, stamp in sorted(SIGNAL_TRAFFIC, key=lambda key: (int(key[0]), key[1])):
+        writer.writerow([cam, stamp.isoformat(), ""])
+    return Response(stream.getvalue(), mimetype="text/csv",
+                    headers={"Content-Disposition": 'attachment; filename="rainfall-template.csv"'})
+
+
+@app.callback(Output("rain-content", "children"), Output("rain-result", "children"),
+              Input("day", "value"), Input("rain-group", "value"))
+def rainfall(day, selected_group):
+    upload = default_rain
+    groups = rain_impact.GROUPS if selected_group == rain_impact.ALL else (selected_group,)
+    results = rain_impact.compute(day, (upload or {}).get("readings", {}))
+    content = rain_impact.render(results, groups, upload, day)
+    samples = defaultdict(list)
+    for stamp, values in (upload or {}).get("readings", {}).items():
+        t=datetime.fromisoformat(stamp)
+        if rain_impact.selected_day(t,day):
+            for cam,mm in values.items():
+                rc=SIGNAL_TRAFFIC.get((cam,t))
+                if rc is not None:
+                    samples[cam].append((mm,rc))
+    coefficients=defaultdict(list)
+    for cam, observations in samples.items():
+        rain,indicator=zip(*observations)
+        if len(rain)>=3 and len(set(rain))>1 and len(set(indicator))>1:
+            coefficients[INVENTORY[cam]["group"]].append(correlation(rain,indicator))
+    scores = []
+    for group in rain_impact.GROUPS:
+        vals = coefficients[group]
+        value = f"{median(vals):+.2f} · {len(vals)} cameras" if vals else "Insufficient data"
+        scores.append(html.Div([html.Span(SIGNAL_NAMES[group]),html.Strong(value)],className="weather-preview"))
+    preview = [html.Details([html.Summary("Rainfall correlation"), *scores,
+                            html.Small("Near zero = little link. Positive = busier when wetter. Negative = busier when drier.")],
+                           className="compact-help"), dcc.Link("Compare rain and dry hours →",href="/rainfall")]
+    return content, preview
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=8050, debug=False)

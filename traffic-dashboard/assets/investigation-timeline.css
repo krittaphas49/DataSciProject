@@ -1,0 +1,25 @@
+.case-time { min-width: 0; color: var(--ink) }
+.case-time-heading h3 { margin: 0; font-size: 18px; font-weight: 630; letter-spacing: -.025em }
+.case-time-heading small, .case-time-note, .case-time-reports small { font-size: 12px; color: #637068 }
+.case-time-graph { width: 100%; min-width: 0; margin: 8px 0 0 }
+.case-time-key { display: flex; gap: 5px 14px; align-items: center; flex-wrap: wrap; font-size: 11px; color: #526056 }
+.case-time-key span { display: inline-flex; gap: 5px; align-items: center }
+.case-time-key i { width: 11px; height: 9px; border-radius: 2px }
+.case-time-key small { font-size: inherit }
+.case-time h4 { font-size: 14px; margin: 17px 0 3px }
+.case-time p.case-time-note { margin: 2px 0 9px; line-height: 1.5 }
+.case-time .case-time-reports { list-style: none; padding: 0; margin: 0 }
+.case-time .case-time-reports li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line) }
+.case-time-reports time { color: #734979; font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 650 }
+.case-time-reports strong { display: block; font-size: 13px; font-weight: 600 }
+.case-time-reports small { display: block }
+.case-time-data { margin: 9px 0 0; font-size: 12px }
+.case-time-data summary { cursor: pointer; font-weight: 600; color: #3b5b48 }
+.case-time-data table { width: 100%; border-collapse: collapse; margin-top: 8px }
+.case-time-data th, .case-time-data td { padding: 5px 8px; text-align: left; font-size: 12px; white-space: normal; border-bottom: 1px solid var(--line) }
+.case-time-data thead th { background: #eff4ef }
+.case-time-data tbody th { font-weight: 550 }
+@media (max-width: 560px) {
+  .case-time-key { gap: 4px 9px }
+  .case-time-data th, .case-time-data td { padding: 5px 3px; font-size: 11px }
+}

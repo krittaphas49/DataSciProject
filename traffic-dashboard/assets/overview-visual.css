@@ -1,0 +1,58 @@
+/* Shared visual vocabulary for the camera overview, ranking and reading guide. */
+.value-track {height:5px;display:block;background:#eef1ed;border-radius:6px;overflow:hidden}
+.value-track i {display:block;height:100%;border-radius:inherit}
+#overview-page .coverage-hero {padding:20px clamp(18px,2vw,30px);gap:18px;grid-template-columns:minmax(220px,.8fr) minmax(350px,1.4fr)}
+#overview-page .camera-matrix {width:clamp(96px,9.3vw,138px)}
+#overview-page .scope-number strong {font-size:clamp(46px,4vw,66px)}
+#overview-page .camera-figure {gap:24px}
+#overview-page .sketch-overview {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:15px;margin:16px 0}
+#overview-page .sketch-overview .panel {padding:clamp(15px,1.5vw,23px)}
+#overview-page .sketch-overview h3 {margin-bottom:2px}
+#overview-page .sketch-overview p {margin:0 0 8px;font-size:12px}
+#overview-page .sketch-overview ol {padding:0;list-style:none;margin:8px 0}
+#overview-page .sketch-overview li {padding:7px 0;border-bottom:0}
+.overview-row-head {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline}
+#overview-page .overview-row-head strong {font-size:12px;line-height:1.4}
+.overview-row-head b {font-variant-numeric:tabular-nums;font-size:14px}
+#overview-page .sketch-overview li small {font-size:10px;color:#667168}
+#overview-page .value-track {margin:4px 0}
+#overview-page #ratio-compare {margin:12px 0;padding-bottom:13px}
+.ratio-pair {display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}
+.ratio-pair>div {background:#e9f5ef;border-radius:10px;padding:9px}
+.ratio-pair>div+div {background:#fbf3dc}
+.ratio-pair span {font-size:11px;display:block;line-height:1.3}
+.ratio-pair strong {display:block;font-size:clamp(18px,2vw,30px);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ratio-change {font-size:12px;font-weight:650}
+.compact-help {font-size:12px;color:var(--muted);max-width:100%}
+.compact-help summary,.guide-topic summary {font-weight:600;color:var(--ink);cursor:pointer}
+.compact-help[open]>summary,.guide-topic[open]>summary {margin-bottom:8px}
+#rain-result {align-items:stretch}
+#rain-result .compact-help small {display:block;margin-top:8px}
+#rank-page .panelhead {align-items:center}
+.rank-toolbar {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 7px;font-size:13px}
+.period-key {display:inline-flex;align-items:center;gap:5px}
+.period-key:before {content:"";width:14px;height:5px;border-radius:3px;background:#336e9b}
+.period-key.off:before {background:#bdcbd3}
+.rank-board {margin:16px 0 10px}
+.rank-columns,.rank-visual li {display:grid;grid-template-columns:28px minmax(0,1.25fr) minmax(140px,1fr) minmax(84px,.3fr);align-items:center;gap:14px}
+.rank-columns {background:#f4f6f2;padding:9px 13px;border-radius:8px;color:#606d63;font-size:11px}
+.rank-columns span:first-child {grid-column:span 2}
+.rank-columns span:last-child,.rank-ratio {text-align:right}
+.rank-visual {list-style:none;margin:0;padding:0}
+.rank-visual li {padding:13px;border-bottom:1px solid var(--line)}
+.rank-number {color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.rank-bars {display:grid;gap:4px}.rank-bars>div {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 46px;gap:6px}
+.rank-bars .value-track {height:7px}.rank-bars>div>span:last-child {font-size:11px;text-align:right;color:#46544a;font-variant-numeric:tabular-nums}
+.rank-ratio {font-size:20px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rank-location .group-tag {font-size:10px}.rank-location summary {font-size:14px;font-weight:550}
+.guide-examples {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 20px}
+.guide-examples article {background:#f1f6ef;border-radius:15px;padding:16px 20px}
+.guide-examples h3 {margin:0;font-size:15px}.guide-examples strong {display:block;font-size:30px;font-weight:600;letter-spacing:-.05em}
+.guide-hours {display:flex;gap:3px;margin:5px 0}
+.guide-hours i {width:13px;height:13px;background:#d7dfd5;border-radius:3px}
+.guide-hours i.busy {background:#358866}
+.method .guide-examples p,.method .guide-topic p {margin:6px 0;font-size:13px}
+.guide-topic {border-top:1px solid var(--line);padding:12px 0;font-size:14px}
+@media(max-width:1050px){#overview-page .sketch-overview {grid-template-columns:repeat(2,minmax(0,1fr))}#overview-page .comparison-mini {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);column-gap:24px}#overview-page .comparison-mini h3 {grid-column:1/-1}#overview-page .comparison-mini #ratio-compare {border:0;margin-bottom:0}}
+@media(max-width:860px){#overview-page .coverage-hero {grid-template-columns:1fr}.rank-columns,.rank-visual li {gap:8px}}
+@media(max-width:650px){#overview-page .sketch-overview,.guide-examples {grid-template-columns:1fr}#overview-page .comparison-mini {display:block}#overview-page .sketch-overview li {padding:7px 0}.rank-columns {display:none}.rank-visual li {grid-template-columns:20px minmax(0,1fr) auto;gap:8px}.rank-bars {grid-column:2/4;grid-row:2}.rank-ratio {grid-row:1;grid-column:3}.rank-visual li {padding:12px 2px}.rank-number {align-self:start}.rank-toolbar .legend {font-size:12px}#overview-page .camera-figure {gap:14px}}

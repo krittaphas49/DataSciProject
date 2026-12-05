@@ -1,0 +1,955 @@
+ticket_id,timestamp,category_group,category,all_categories,repeat_of_same_text,lat,lon,state,duration_minutes_total,district
+2026-MRDHX2,2026-08-25 06:32:57.544440,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.78748,100.49917,เสร็จสิ้น,23231.0,บางพลัด
+2026-GF9GYP,2026-08-25 06:39:21.311050,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.7536,100.53155,เสร็จสิ้น,33717.0,ราชเทวี
+2026-ZX2FN2,2026-08-25 07:02:53.270787,Congestion,4 Traffic jam,4 Traffic jam,0,13.73023,100.69937,กำลังดำเนินการ,,ประเวศ
+2026-KYFTVU,2026-08-25 07:06:53.508409,Congestion,4 Traffic jam,4 Traffic jam,0,13.73531,100.6759,กำลังดำเนินการ,170.0,ประเวศ
+2026-UEBXUX,2026-08-25 07:09:38.245201,Congestion,4 Traffic jam,4 Traffic jam,0,13.73531,100.6759,กำลังดำเนินการ,,ประเวศ
+2026-RD2NEC,2026-08-25 07:13:47.214915,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 2 Traffic light timing; 4 Traffic jam,0,13.72064,100.49122,กำลังดำเนินการ,,ธนบุรี
+2026-F8YUBR,2026-08-25 07:15:03.097043,Congestion,5 Road works or closure causing jams,5 Road works or closure causing jams,0,13.74588,100.5901,เสร็จสิ้น,82656.0,ห้วยขวาง
+2026-YEL4Y8,2026-08-25 07:15:07.298119,Congestion,4 Traffic jam,4 Traffic jam,1,13.74076,100.64436,กำลังดำเนินการ,,สวนหลวง
+2026-6MKPZZ,2026-08-25 07:15:53.553808,Congestion,4 Traffic jam,4 Traffic jam,0,13.67279,100.60716,กำลังดำเนินการ,,บางนา
+2026-FYV8UB,2026-08-25 07:17:18.540595,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.75083,100.56396,กำลังดำเนินการ,,ห้วยขวาง
+2026-D6KTE9,2026-08-25 07:17:22.016956,Traffic signal,2 Traffic light timing,2 Traffic light timing; 7 Pedestrian crossing problem,0,13.74699,100.50303,กำลังดำเนินการ,76.0,พระนคร
+2026-UN3PFN,2026-08-25 07:18:14.524410,Congestion,4 Traffic jam,4 Traffic jam,1,13.74233,100.6359,กำลังดำเนินการ,,สวนหลวง
+2026-GAHWRX,2026-08-25 07:25:14.807466,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71924,100.51602,เสร็จสิ้น,30718.0,บางรัก
+2026-EGKMF2,2026-08-25 07:29:28.127274,Congestion,4 Traffic jam,4 Traffic jam,1,13.74487,100.6097,กำลังดำเนินการ,,บางกะปิ
+2026-4A28HJ,2026-08-25 07:31:04.929692,Congestion,4 Traffic jam,4 Traffic jam,0,13.78322,100.74569,กำลังดำเนินการ,,มีนบุรี
+2026-CP63GA,2026-08-25 07:34:26.909879,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.85737,100.85894,กำลังดำเนินการ,1413.0,หนองจอก
+2026-2J6XTV,2026-08-25 07:35:44.968319,Congestion,4 Traffic jam,4 Traffic jam,1,13.74724,100.60588,กำลังดำเนินการ,,บางกะปิ
+2026-HCJHBZ,2026-08-25 07:36:46.948431,Congestion,4 Traffic jam,4 Traffic jam,0,13.68494,100.36989,กำลังดำเนินการ,,หนองแขม
+2026-98EPEM,2026-08-25 07:43:01.824223,Congestion,4 Traffic jam,4 Traffic jam,1,13.75334,100.58767,กำลังดำเนินการ,,ห้วยขวาง
+2026-W6VN7H,2026-08-25 07:48:18.261125,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.75624,100.56001,กำลังดำเนินการ,107.0,ดินแดง
+2026-DP2W2A,2026-08-25 07:53:32.932871,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.759,100.55653,กำลังดำเนินการ,98.0,ดินแดง
+2026-EMHXAB,2026-08-25 07:55:14.545380,Congestion,4 Traffic jam,4 Traffic jam,0,13.79804,100.7125,กำลังดำเนินการ,,มีนบุรี
+2026-VCNVZA,2026-08-25 07:59:17.528122,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.76848,100.48581,เสร็จสิ้น,21882.0,บางกอกน้อย
+2026-BF29KN,2026-08-25 08:05:05.622862,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.7506,100.40548,กำลังดำเนินการ,,ทวีวัฒนา
+2026-7VBN4B,2026-08-25 08:07:08.056910,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.82742,100.56727,กำลังดำเนินการ,,จตุจักร
+2026-L9NGHN,2026-08-25 08:10:39.720020,Traffic signal,2 Traffic light timing,2 Traffic light timing; 6 Intersection or U-turn problem,0,13.92151,100.68716,กำลังดำเนินการ,,สายไหม
+2026-CZKKGR,2026-08-25 08:26:25.008876,Congestion,4 Traffic jam,4 Traffic jam,0,13.76355,100.54867,กำลังดำเนินการ,,ดินแดง
+2026-9FW9GW,2026-08-25 08:26:56.326323,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74769,100.55444,กำลังดำเนินการ,,วัฒนา
+2026-3GPDGV,2026-08-25 08:31:50.759402,Congestion,4 Traffic jam,4 Traffic jam; 7 Pedestrian crossing problem,0,13.72603,100.64166,กำลังดำเนินการ,58.0,สวนหลวง
+2026-N9YKLL,2026-08-25 08:32:50.454911,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.77386,100.48161,เสร็จสิ้น,21655.0,บางพลัด
+2026-E8A7BK,2026-08-25 08:35:13.917371,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78695,100.64965,กำลังดำเนินการ,,บึงกุ่ม
+2026-7FRPAC,2026-08-25 08:35:45.378271,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.75976,100.502,กำลังดำเนินการ,,พระนคร
+2026-GNM6DA,2026-08-25 08:45:08.264545,Congestion,4 Traffic jam,4 Traffic jam,0,13.74264,100.60097,กำลังดำเนินการ,,สวนหลวง
+2026-FW6YHG,2026-08-25 08:47:57.359008,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.75057,100.53953,กำลังดำเนินการ,,ราชเทวี
+2026-KUVKX7,2026-08-25 08:48:15.951946,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.81272,100.72581,กำลังดำเนินการ,,มีนบุรี
+2026-KMK67P,2026-08-25 08:51:28.452685,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,1,13.74987,100.54203,กำลังดำเนินการ,,ราชเทวี
+2026-DRXVB7,2026-08-25 08:58:56.707772,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.77718,100.67402,เสร็จสิ้น,1397.0,สะพานสูง
+2026-FR49MY,2026-08-25 09:07:06.490390,Congestion,4 Traffic jam,"4 Traffic jam; 5 Road works or closure causing jams; 9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.72922,100.5013,กำลังดำเนินการ,,คลองสาน
+2026-F9MWGH,2026-08-25 09:13:39.943742,Traffic signal,2 Traffic light timing,2 Traffic light timing; 6 Intersection or U-turn problem; 7 Pedestrian crossing problem; 8 Red-light running,0,13.75341,100.50111,กำลังดำเนินการ,35.0,พระนคร
+2026-VP2LLH,2026-08-25 09:17:55.727058,Congestion,4 Traffic jam,4 Traffic jam,0,13.71038,100.58233,กำลังดำเนินการ,107.0,คลองเตย
+2026-FW2J4B,2026-08-25 09:20:08.945501,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.88084,100.71725,กำลังดำเนินการ,67.0,คลองสามวา
+2026-FPH7U2,2026-08-25 09:22:03.450793,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.75273,100.57309,กำลังดำเนินการ,,ห้วยขวาง
+2026-P2723W,2026-08-25 09:26:56.669732,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.84964,100.80339,เสร็จสิ้น,1517.0,หนองจอก
+2026-ZBY4VN,2026-08-25 09:27:12.537564,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.79502,100.48903,กำลังดำเนินการ,,บางพลัด
+2026-NKY3W6,2026-08-25 09:30:26.893857,Congestion,4 Traffic jam,4 Traffic jam,0,13.78772,100.60639,กำลังดำเนินการ,,วังทองหลาง
+2026-Y6PCLM,2026-08-25 09:31:11.132442,Congestion,4 Traffic jam,4 Traffic jam,0,13.66605,100.50483,เสร็จสิ้น,258.0,ราษฎร์บูรณะ
+2026-KNXLK2,2026-08-25 09:33:02.818015,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.81538,100.51576,กำลังดำเนินการ,,บางซื่อ
+2026-8JXWXM,2026-08-25 09:36:16.509954,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.80258,100.50564,เสร็จสิ้น,9917.0,บางพลัด
+2026-U8WVEU,2026-08-25 09:42:09.684570,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.75684,100.5384,กำลังดำเนินการ,1736.0,ราชเทวี
+2026-PCKFLK,2026-08-25 09:46:26.421885,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.752,100.61736,กำลังดำเนินการ,53.0,บางกะปิ
+2026-FVEB76,2026-08-25 09:49:54.206613,Traffic signal,2 Traffic light timing,2 Traffic light timing; 6 Intersection or U-turn problem,0,13.70795,100.37385,เสร็จสิ้น,34584.0,บางแค
+2026-A2MVP7,2026-08-25 10:02:04.430775,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.76898,100.80159,เสร็จสิ้น,2822.0,ลาดกระบัง
+2026-2T376G,2026-08-25 10:02:51.646209,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.74772,100.57156,กำลังดำเนินการ,,ห้วยขวาง
+2026-3BJ8RL,2026-08-25 10:03:56.819638,Congestion,4 Traffic jam,4 Traffic jam,0,13.76927,100.55446,เสร็จสิ้น,21962.0,ดินแดง
+2026-XUMELM,2026-08-25 10:10:40.619354,Congestion,4 Traffic jam,4 Traffic jam,0,13.74711,100.56295,กำลังดำเนินการ,,วัฒนา
+2026-ZJEFUX,2026-08-25 10:13:54.867217,Congestion,4 Traffic jam,4 Traffic jam,0,13.76183,100.72771,เสร็จสิ้น,1786.0,ลาดกระบัง
+2026-MENXPP,2026-08-25 10:18:23.420547,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.79092,100.55484,เสร็จสิ้น,2603.0,พญาไท
+2026-VWFTWU,2026-08-25 10:33:44.017908,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.71589,100.48734,เสร็จสิ้น,4407.0,ธนบุรี
+2026-RU64DW,2026-08-25 10:35:38.163533,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.71897,100.51429,กำลังดำเนินการ,1392.0,บางรัก
+2026-MYYYBY,2026-08-25 10:38:37.967153,Congestion,4 Traffic jam,4 Traffic jam,0,13.77665,100.57934,เสร็จสิ้น,4262.0,ห้วยขวาง
+2026-WCP6BG,2026-08-25 10:42:18.062545,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.63015,100.50318,เสร็จสิ้น,8593.0,ทุ่งครุ
+2026-43XLF9,2026-08-25 10:46:50.490482,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 4 Traffic jam,0,13.71318,100.60897,กำลังดำเนินการ,1379.0,สวนหลวง
+2026-23FKEY,2026-08-25 10:53:01.490545,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78617,100.67998,เสร็จสิ้น,228.0,คันนายาว
+2026-R32TAC,2026-08-25 10:55:34.521441,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.75039,100.5631,กำลังดำเนินการ,,ราชเทวี
+2026-3LLX9V,2026-08-25 11:06:10.382370,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.822,100.5489,เสร็จสิ้น,187.0,จตุจักร
+2026-2UYTBX,2026-08-25 11:07:08.664165,Congestion,4 Traffic jam,4 Traffic jam,0,13.74921,100.51667,กำลังดำเนินการ,,ป้อมปราบศัตรูพ่าย
+2026-CLF7U6,2026-08-25 11:12:44.803890,Congestion,4 Traffic jam,4 Traffic jam,0,13.75915,100.53421,เสร็จสิ้น,1338.0,ราชเทวี
+2026-DANT87,2026-08-25 11:12:45.815844,Congestion,4 Traffic jam,4 Traffic jam,0,13.73159,100.49361,กำลังดำเนินการ,,ธนบุรี
+2026-8TVN69,2026-08-25 11:12:51.102005,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.88115,100.62806,กำลังดำเนินการ,2865.0,บางเขน
+2026-C6KL8T,2026-08-25 11:13:40.826658,Traffic signal,2 Traffic light timing,2 Traffic light timing; 3 Request for new traffic light; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.75643,100.50592,กำลังดำเนินการ,,พระนคร
+2026-GUU7DN,2026-08-25 11:27:27.694708,Congestion,4 Traffic jam,4 Traffic jam,0,13.72428,100.58334,เสร็จสิ้น,3059.0,วัฒนา
+2026-83YDGG,2026-08-25 12:00:37.511100,Congestion,4 Traffic jam,4 Traffic jam,0,13.65087,100.42131,กำลังดำเนินการ,,บางขุนเทียน
+2026-XZ9PKB,2026-08-25 12:27:19.487190,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.80638,100.55377,เสร็จสิ้น,85088.0,จตุจักร
+2026-9DZPH3,2026-08-25 12:36:34.092118,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",1,13.81131,100.55666,เสร็จสิ้น,85077.0,จตุจักร
+2026-UYDUVD,2026-08-25 12:40:58.988262,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.75315,100.62826,เสร็จสิ้น,40339.0,บางกะปิ
+2026-AXB3RJ,2026-08-25 12:57:46.204180,Traffic signal,2 Traffic light timing,2 Traffic light timing; 6 Intersection or U-turn problem,0,13.76404,100.50866,กำลังดำเนินการ,,พระนคร
+2026-HM4NAM,2026-08-25 13:02:28.090991,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams; 6 Intersection or U-turn problem,0,13.75972,100.50743,กำลังดำเนินการ,1236.0,พระนคร
+2026-KXCGAX,2026-08-25 13:40:17.055617,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 7 Pedestrian crossing problem,0,13.87735,100.55043,เสร็จสิ้น,14535.0,หลักสี่
+2026-HUBA4D,2026-08-25 13:42:03.462291,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.68638,100.42799,กำลังดำเนินการ,,บางบอน
+2026-NRDZ2D,2026-08-25 13:42:36.131702,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.89877,100.6198,เสร็จสิ้น,2955.0,สายไหม
+2026-M833LK,2026-08-25 13:44:30.235727,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.68631,100.42957,เสร็จสิ้น,30192.0,บางบอน
+2026-3A9GDK,2026-08-25 14:18:43.907804,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.83245,100.63762,เสร็จสิ้น,79494.0,บึงกุ่ม
+2026-AU4327,2026-08-25 14:27:57.264128,Congestion,4 Traffic jam,4 Traffic jam,0,13.7316,100.58103,เสร็จสิ้น,5630.0,วัฒนา
+2026-LCNMLH,2026-08-25 14:28:45.901103,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73496,100.5221,เสร็จสิ้น,55990.0,บางรัก
+2026-VZ7MKY,2026-08-25 14:41:44.777424,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",0,13.79543,100.59302,เสร็จสิ้น,2703.0,วังทองหลาง
+2026-MBVLGB,2026-08-25 14:53:16.107762,Congestion,4 Traffic jam,4 Traffic jam,0,13.71623,100.51449,เสร็จสิ้น,375.0,สาทร
+2026-V3YKZV,2026-08-25 14:54:08.384144,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.85374,100.60892,เสร็จสิ้น,1124.0,บางเขน
+2026-Y9YC4B,2026-08-25 15:06:00.778624,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.74058,100.51408,กำลังดำเนินการ,1607.0,ป้อมปราบศัตรูพ่าย
+2026-PGEDK7,2026-08-25 15:06:04.160486,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71813,100.55161,เสร็จสิ้น,7705.0,ยานนาวา
+2026-RCD4ZH,2026-08-25 15:18:00.739020,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.729,100.53539,เสร็จสิ้น,2509.0,บางรัก
+2026-2WAXBL,2026-08-25 15:29:12.184739,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.71884,100.51946,กำลังดำเนินการ,1530.0,บางรัก
+2026-MMFXP4,2026-08-25 15:33:06.525357,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77109,100.55594,กำลังดำเนินการ,1072.0,ดินแดง
+2026-9Y9CVU,2026-08-25 15:40:30.145015,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.83776,100.59412,กำลังดำเนินการ,,ลาดพร้าว
+2026-CYMEWH,2026-08-25 15:46:19.746031,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.81683,100.60533,กำลังดำเนินการ,1005.0,ลาดพร้าว
+2026-CVEX3J,2026-08-25 15:49:51.190089,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73299,100.37215,กำลังดำเนินการ,,บางแค
+2026-KC2N4G,2026-08-25 16:04:13.979970,Congestion,4 Traffic jam,4 Traffic jam,0,13.80358,100.51209,กำลังดำเนินการ,,บางพลัด
+2026-HV7KUP,2026-08-25 16:09:21.821562,Congestion,4 Traffic jam,4 Traffic jam,0,13.85108,100.61598,เสร็จสิ้น,2585.0,บางเขน
+2026-ZF3B8C,2026-08-25 16:12:53.007292,Congestion,4 Traffic jam,4 Traffic jam,0,13.72166,100.45809,กำลังดำเนินการ,,ภาษีเจริญ
+2026-JJHU6J,2026-08-25 16:18:14.993689,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.75813,100.47051,กำลังดำเนินการ,1026.0,บางกอกน้อย
+2026-AFH8M7,2026-08-25 16:20:39.715711,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.78808,100.54204,เสร็จสิ้น,21421.0,พญาไท
+2026-J28YP7,2026-08-25 16:35:17.500818,Congestion,4 Traffic jam,4 Traffic jam,0,13.76619,100.5523,กำลังดำเนินการ,1006.0,ดินแดง
+2026-4V8HUW,2026-08-25 16:38:14.140659,Congestion,4 Traffic jam,4 Traffic jam,0,13.75894,100.55647,กำลังดำเนินการ,1002.0,ดินแดง
+2026-ZGNFJ2,2026-08-25 16:41:25.728681,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.86759,100.62063,เสร็จสิ้น,17089.0,บางเขน
+2026-9U3N7Y,2026-08-25 16:44:24.317048,Congestion,4 Traffic jam,4 Traffic jam,0,13.75488,100.58065,กำลังดำเนินการ,,ห้วยขวาง
+2026-F9Z7DA,2026-08-25 16:47:05.930700,Congestion,4 Traffic jam,4 Traffic jam,0,13.75324,100.58746,กำลังดำเนินการ,,ห้วยขวาง
+2026-HNAJDH,2026-08-25 16:53:15.156665,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.73162,100.56504,กำลังดำเนินการ,,คลองเตย
+2026-PWT9N2,2026-08-25 16:53:28.908792,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.79724,100.5213,เสร็จสิ้น,58917.0,ดุสิต
+2026-F7NXTU,2026-08-25 16:59:38.311315,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.73681,100.62085,กำลังดำเนินการ,,สวนหลวง
+2026-GBPKNB,2026-08-25 16:59:59.197925,Traffic signal,2 Traffic light timing,2 Traffic light timing; 6 Intersection or U-turn problem,0,13.75935,100.50719,กำลังดำเนินการ,,พระนคร
+2026-BEJDKV,2026-08-25 17:01:07.206935,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.79781,100.57265,เสร็จสิ้น,2643.0,ดินแดง
+2026-DHYFXV,2026-08-25 17:01:44.769613,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74835,100.56368,กำลังดำเนินการ,,ห้วยขวาง
+2026-PDF3BH,2026-08-25 17:12:09.513403,Congestion,4 Traffic jam,4 Traffic jam,0,13.73869,100.49553,เสร็จสิ้น,89050.0,ธนบุรี
+2026-F2YHZ3,2026-08-25 17:13:12.638091,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.89174,100.56403,เสร็จสิ้น,8291.0,หลักสี่
+2026-MFH6ER,2026-08-25 17:21:37.506603,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.74954,100.50017,เสร็จสิ้น,62913.0,พระนคร
+2026-ZW7DEN,2026-08-25 17:26:25.472923,Congestion,4 Traffic jam,4 Traffic jam,0,13.75321,100.5019,เสร็จสิ้น,4110.0,พระนคร
+2026-Z33BFT,2026-08-25 17:26:54.201049,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.85513,100.86284,กำลังดำเนินการ,6878.0,หนองจอก
+2026-D3A3LU,2026-08-25 17:30:20.332073,Congestion,4 Traffic jam,4 Traffic jam,0,13.7367,100.62897,กำลังดำเนินการ,,สวนหลวง
+2026-JWA2DB,2026-08-25 17:40:21.934155,Congestion,4 Traffic jam,4 Traffic jam,0,13.7364,100.61688,กำลังดำเนินการ,,สวนหลวง
+2026-BUJ3YU,2026-08-25 17:42:59.695159,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.7364,100.61688,กำลังดำเนินการ,,สวนหลวง
+2026-BRL7NW,2026-08-25 17:47:55.039783,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,1,13.73672,100.6325,กำลังดำเนินการ,,สวนหลวง
+2026-KTZ3J9,2026-08-25 17:49:34.163227,Congestion,4 Traffic jam,"4 Traffic jam; 9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.75056,100.65677,กำลังดำเนินการ,,บางกะปิ
+2026-VFMLCE,2026-08-25 17:53:32.161783,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.74141,100.60016,กำลังดำเนินการ,2644.0,สวนหลวง
+2026-T44TR9,2026-08-25 17:56:32.335510,Congestion,4 Traffic jam,4 Traffic jam,0,13.73303,100.64812,กำลังดำเนินการ,,สวนหลวง
+2026-PUEDLK,2026-08-25 17:57:52.802865,Traffic signal,1 Faulty traffic light,"1 Faulty traffic light; 7 Pedestrian crossing problem; 10 Traffic signs, markings, safety equipment",0,13.81881,100.683,เสร็จสิ้น,9565.0,คันนายาว
+2026-6ABJYY,2026-08-25 17:59:08.379895,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.78765,100.46328,กำลังดำเนินการ,,ตลิ่งชัน
+2026-XBBZPL,2026-08-25 17:59:39.314513,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.79772,100.5727,เสร็จสิ้น,2586.0,ดินแดง
+2026-6UL468,2026-08-25 18:02:06.792049,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.93396,100.62052,กำลังดำเนินการ,,ดอนเมือง
+2026-YAT3B7,2026-08-25 18:10:30.860472,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.73112,100.70044,กำลังดำเนินการ,,ประเวศ
+2026-VVEJ8D,2026-08-25 18:15:58.181338,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.79013,100.54673,เสร็จสิ้น,3549.0,พญาไท
+2026-4BPVGZ,2026-08-25 18:24:12.578906,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.79967,100.53333,กำลังดำเนินการ,,ดุสิต
+2026-WUE3M6,2026-08-25 18:27:28.971290,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.65,100.41889,เสร็จสิ้น,2665.0,บางขุนเทียน
+2026-PJPTNT,2026-08-25 18:28:38.128494,Congestion,4 Traffic jam,4 Traffic jam,0,13.67321,100.60572,กำลังดำเนินการ,,บางนา
+2026-N3ACZ7,2026-08-25 18:31:45.641335,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.76342,100.54554,เสร็จสิ้น,67741.0,พญาไท
+2026-ZC8ZAX,2026-08-25 18:37:34.302654,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.72803,100.53291,กำลังดำเนินการ,,บางรัก
+2026-9BT7GT,2026-08-25 18:42:35.300884,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.7394,100.51401,เสร็จสิ้น,11339.0,ป้อมปราบศัตรูพ่าย
+2026-JNXHZC,2026-08-25 18:46:14.671864,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.72886,100.47258,กำลังดำเนินการ,2260.0,บางกอกใหญ่
+2026-NL3MNW,2026-08-25 19:11:16.005295,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.72017,100.45804,กำลังดำเนินการ,,ภาษีเจริญ
+2026-LBXDVH,2026-08-25 19:13:50.804136,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 2 Traffic light timing; 7 Pedestrian crossing problem,0,13.83251,100.63772,เสร็จสิ้น,3944.0,บึงกุ่ม
+2026-7887UY,2026-08-25 19:14:22.093564,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.71177,100.42215,กำลังดำเนินการ,,บางแค
+2026-NJPG9L,2026-08-25 19:15:21.182061,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.72956,100.53346,กำลังดำเนินการ,,บางรัก
+2026-WZV8NA,2026-08-25 19:20:16.200293,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams; 9 Parked vehicle or object blocking the road,0,13.77735,100.67397,กำลังดำเนินการ,7221.0,สะพานสูง
+2026-4BRYGN,2026-08-25 19:28:56.528829,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.65837,100.61349,กำลังดำเนินการ,3736.0,บางนา
+2026-DGK7EU,2026-08-25 19:30:35.820498,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77658,100.62393,เสร็จสิ้น,2561.0,วังทองหลาง
+2026-83ZUUK,2026-08-25 19:32:30.135713,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.74918,100.56354,กำลังดำเนินการ,1144.0,ราชเทวี
+2026-6LTGAU,2026-08-25 19:37:51.915860,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77587,100.62536,เสร็จสิ้น,1107.0,วังทองหลาง
+2026-LEBKY6,2026-08-25 19:42:46.960390,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.7754,100.62605,เสร็จสิ้น,2550.0,วังทองหลาง
+2026-FFC8EG,2026-08-25 19:45:17.939039,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.77098,100.66592,เสร็จสิ้น,12676.0,บางกะปิ
+2026-CJ78DC,2026-08-25 19:53:07.652765,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77475,100.62618,เสร็จสิ้น,2537.0,วังทองหลาง
+2026-PDUPXP,2026-08-25 19:56:43.600629,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.76315,100.54468,กำลังดำเนินการ,7182.0,พญาไท
+2026-CY8LRP,2026-08-25 19:57:34.976671,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.76842,100.50752,เสร็จสิ้น,2019.0,ดุสิต
+2026-292BRL,2026-08-25 19:58:43.343662,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.7751,100.62549,เสร็จสิ้น,2530.0,วังทองหลาง
+2026-XGBW9D,2026-08-25 20:02:07.363080,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78473,100.56875,เสร็จสิ้น,2380.0,ดินแดง
+2026-GFRGKU,2026-08-25 20:03:49.029136,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77569,100.6246,เสร็จสิ้น,1083.0,วังทองหลาง
+2026-MKDN6P,2026-08-25 20:05:41.318999,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.78151,100.61357,เสร็จสิ้น,22721.0,วังทองหลาง
+2026-9M2B4P,2026-08-25 20:09:53.142340,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77579,100.62335,เสร็จสิ้น,1080.0,วังทองหลาง
+2026-UFKN8Z,2026-08-25 20:10:18.426542,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.89032,100.60539,กำลังดำเนินการ,776.0,บางเขน
+2026-L27373,2026-08-25 20:14:38.672329,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77534,100.62401,เสร็จสิ้น,1093.0,วังทองหลาง
+2026-T8MKX7,2026-08-25 20:20:01.615477,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77488,100.62492,เสร็จสิ้น,1071.0,วังทองหลาง
+2026-9ZDMVC,2026-08-25 20:23:18.704965,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.89626,100.66068,กำลังดำเนินการ,,สายไหม
+2026-ZHATH4,2026-08-25 20:25:27.031816,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77472,100.6252,เสร็จสิ้น,1069.0,วังทองหลาง
+2026-T89WXN,2026-08-25 20:28:33.686924,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.8216,100.627,เสร็จสิ้น,8379.0,บึงกุ่ม
+2026-T6PRR9,2026-08-25 20:31:03.910540,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77427,100.62598,เสร็จสิ้น,1061.0,วังทองหลาง
+2026-GVM4YU,2026-08-25 20:39:49.885122,Congestion,4 Traffic jam,4 Traffic jam,0,13.7614,100.5367,เสร็จสิ้น,4046.0,ราชเทวี
+2026-9B3AC2,2026-08-25 20:41:03.385035,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.71018,100.54209,กำลังดำเนินการ,2286.0,ยานนาวา
+2026-7XNDG6,2026-08-25 20:54:32.738996,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",0,13.73005,100.5016,เสร็จสิ้น,11443.0,คลองสาน
+2026-ZAU7ZJ,2026-08-25 20:57:54.635361,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.78593,100.59727,กำลังดำเนินการ,833.0,วังทองหลาง
+2026-8U8B8P,2026-08-25 21:06:50.569650,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.76368,100.54846,กำลังดำเนินการ,,ดินแดง
+2026-BP4KDJ,2026-08-25 21:14:01.115672,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78462,100.48591,กำลังดำเนินการ,,บางพลัด
+2026-JZ9GAB,2026-08-25 21:16:27.408636,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.8047,100.52851,เสร็จสิ้น,2375.0,บางซื่อ
+2026-34G4CK,2026-08-25 21:32:51.989515,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.75512,100.72819,เสร็จสิ้น,697.0,ลาดกระบัง
+2026-F6ALVV,2026-08-25 21:34:56.290688,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.81725,100.56662,กำลังดำเนินการ,,จตุจักร
+2026-GPM4XY,2026-08-25 21:37:41.360754,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.83762,100.59403,กำลังดำเนินการ,,ลาดพร้าว
+2026-H66ZNM,2026-08-25 21:47:01.542712,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.71364,100.40807,กำลังดำเนินการ,,บางแค
+2026-ZERP3J,2026-08-25 22:02:04.573618,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74714,100.5408,กำลังดำเนินการ,,ปทุมวัน
+2026-PZ9CRB,2026-08-25 22:20:19.189934,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.78457,100.49452,กำลังดำเนินการ,629.0,บางพลัด
+2026-87PDJV,2026-08-25 22:31:35.275422,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.66912,100.50878,เสร็จสิ้น,26018.0,ราษฎร์บูรณะ
+2026-LHF79Y,2026-08-25 22:39:42.637403,Congestion,4 Traffic jam,4 Traffic jam,0,13.72463,100.50916,กำลังดำเนินการ,,คลองสาน
+2026-ATJHG9,2026-08-25 22:58:18.114398,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.67769,100.65731,กำลังดำเนินการ,,ประเวศ
+2026-GCVA7E,2026-08-25 23:07:04.041357,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",0,13.76272,100.47158,เสร็จสิ้น,21028.0,บางกอกน้อย
+2026-FGLJVV,2026-08-25 23:22:47.094837,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.72033,100.77639,เสร็จสิ้น,10927.0,ลาดกระบัง
+2026-LBLN9K,2026-08-25 23:30:22.787560,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.71947,100.79703,เสร็จสิ้น,2286.0,ลาดกระบัง
+2026-KBYZUG,2026-08-25 23:36:48.103683,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74904,100.46537,กำลังดำเนินการ,2095.0,บางกอกน้อย
+2026-C4A2CU,2026-08-26 00:14:59.978090,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.62091,100.50024,กำลังดำเนินการ,,ทุ่งครุ
+2026-FZKGR7,2026-08-26 00:40:57.295675,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.75219,100.47817,เสร็จสิ้น,595.0,บางกอกน้อย
+2026-4U7B68,2026-08-26 00:42:58.473756,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.75225,100.47811,เสร็จสิ้น,335.0,บางกอกน้อย
+2026-7Z82G6,2026-08-26 01:06:10.896514,Congestion,4 Traffic jam,4 Traffic jam,0,13.75299,100.58955,กำลังดำเนินการ,6396.0,ห้วยขวาง
+2026-TXXWKC,2026-08-26 01:47:12.855930,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.66362,100.61878,เสร็จสิ้น,1804.0,บางนา
+2026-3VXCPJ,2026-08-26 02:29:59.116971,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.72374,100.58454,เสร็จสิ้น,1848.0,วัฒนา
+2026-7P7EPL,2026-08-26 02:58:05.021409,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.74731,100.60551,กำลังดำเนินการ,6284.0,บางกะปิ
+2026-G7ZZRE,2026-08-26 05:05:53.167726,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.78423,100.47145,กำลังดำเนินการ,6156.0,บางกอกน้อย
+2026-MK8WHV,2026-08-26 06:10:49.007608,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.76041,100.36397,กำลังดำเนินการ,,ทวีวัฒนา
+2026-FFAW7P,2026-08-26 06:43:31.061461,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.89017,100.61211,เสร็จสิ้น,42215.0,สายไหม
+2026-44JR2A,2026-08-26 06:56:40.128416,Congestion,4 Traffic jam,4 Traffic jam,0,13.72747,100.69814,กำลังดำเนินการ,,ประเวศ
+2026-XW3AWN,2026-08-26 06:59:37.289025,Congestion,4 Traffic jam,4 Traffic jam,0,13.73393,100.69715,กำลังดำเนินการ,,สะพานสูง
+2026-DFY74H,2026-08-26 07:04:20.568556,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74187,100.54355,กำลังดำเนินการ,,ปทุมวัน
+2026-TPPVDK,2026-08-26 07:06:05.908683,Congestion,4 Traffic jam,4 Traffic jam,0,13.73709,100.66099,กำลังดำเนินการ,,ประเวศ
+2026-3PK8JL,2026-08-26 07:07:45.710184,Congestion,4 Traffic jam,4 Traffic jam,1,13.73797,100.6549,กำลังดำเนินการ,,สวนหลวง
+2026-RKGTKB,2026-08-26 07:09:31.583504,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,1,13.7875,100.49918,เสร็จสิ้น,21752.0,บางพลัด
+2026-G333YP,2026-08-26 07:10:09.261773,Congestion,4 Traffic jam,4 Traffic jam,1,13.74023,100.64419,กำลังดำเนินการ,,สวนหลวง
+2026-N7LZK9,2026-08-26 07:14:03.505930,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.77921,100.48695,กำลังดำเนินการ,,บางพลัด
+2026-X38BVX,2026-08-26 07:15:59.091689,Congestion,4 Traffic jam,4 Traffic jam,1,13.74096,100.6202,กำลังดำเนินการ,,สวนหลวง
+2026-NMYC94,2026-08-26 07:19:20.212408,Congestion,4 Traffic jam,4 Traffic jam,1,13.74252,100.61283,กำลังดำเนินการ,,สวนหลวง
+2026-U2KV2P,2026-08-26 07:21:15.261951,Congestion,4 Traffic jam,"4 Traffic jam; 9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.69868,100.47079,กำลังดำเนินการ,,จอมทอง
+2026-AE2EDB,2026-08-26 07:25:47.493092,Congestion,4 Traffic jam,4 Traffic jam,1,13.74539,100.60889,กำลังดำเนินการ,89.0,บางกะปิ
+2026-88GJYC,2026-08-26 07:27:58.182784,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.71355,100.59191,กำลังดำเนินการ,1617.0,คลองเตย
+2026-XAKWW3,2026-08-26 07:29:20.036118,Congestion,4 Traffic jam,4 Traffic jam,0,13.74966,100.59877,กำลังดำเนินการ,,ห้วยขวาง
+2026-LCJLJM,2026-08-26 07:31:24.536408,Congestion,4 Traffic jam,4 Traffic jam,1,13.75075,100.59548,กำลังดำเนินการ,,ห้วยขวาง
+2026-8XUE4D,2026-08-26 07:33:36.646800,Congestion,4 Traffic jam,4 Traffic jam,0,13.74711,100.71679,กำลังดำเนินการ,116.0,ลาดกระบัง
+2026-XMJATD,2026-08-26 07:36:16.652029,Congestion,4 Traffic jam,4 Traffic jam,1,13.75304,100.58695,กำลังดำเนินการ,,ห้วยขวาง
+2026-84BF3U,2026-08-26 07:38:50.303270,Congestion,4 Traffic jam,4 Traffic jam,1,13.75391,100.58569,กำลังดำเนินการ,,ห้วยขวาง
+2026-9843C4,2026-08-26 07:39:59.127644,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.783,100.49827,กำลังดำเนินการ,,บางพลัด
+2026-F2PH6D,2026-08-26 07:42:49.702584,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.7561,100.55967,กำลังดำเนินการ,100.0,ดินแดง
+2026-YEDR2T,2026-08-26 07:47:14.845657,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",1,13.78164,100.5012,กำลังดำเนินการ,,บางพลัด
+2026-Y78K4P,2026-08-26 07:49:48.270718,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.76158,100.55261,กำลังดำเนินการ,128.0,ดินแดง
+2026-6AZF2Y,2026-08-26 07:52:41.490072,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.8196,100.69909,กำลังดำเนินการ,,คลองสามวา
+2026-ZRCEZ8,2026-08-26 07:56:26.979290,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.74499,100.39335,กำลังดำเนินการ,,บางแค
+2026-H2NF69,2026-08-26 08:00:53.967444,Traffic signal,3 Request for new traffic light,"3 Request for new traffic light; 10 Traffic signs, markings, safety equipment",0,13.74099,100.50201,กำลังดำเนินการ,,สัมพันธวงศ์
+2026-9M2W27,2026-08-26 08:04:04.115616,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.74112,100.60051,กำลังดำเนินการ,,สวนหลวง
+2026-WXPVAX,2026-08-26 08:05:39.963618,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.90127,100.66504,กำลังดำเนินการ,,สายไหม
+2026-AJJ2LL,2026-08-26 08:07:19.260926,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.8563,100.67864,เสร็จสิ้น,3106.0,คลองสามวา
+2026-6WHUXG,2026-08-26 08:08:49.065687,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.75193,100.59353,กำลังดำเนินการ,,ห้วยขวาง
+2026-GDCHXV,2026-08-26 08:10:34.106899,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.91023,100.58174,เสร็จสิ้น,2876.0,ดอนเมือง
+2026-TCFFYZ,2026-08-26 08:13:20.420419,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.7945,100.51663,เสร็จสิ้น,29046.0,ดุสิต
+2026-2ZVCFN,2026-08-26 08:17:29.717745,Traffic signal,2 Traffic light timing,2 Traffic light timing; 6 Intersection or U-turn problem,0,13.74916,100.56879,กำลังดำเนินการ,,ห้วยขวาง
+2026-XW2UJC,2026-08-26 08:21:26.925940,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.76534,100.55687,เสร็จสิ้น,9498.0,ดินแดง
+2026-UXZZKA,2026-08-26 08:22:47.451267,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.73207,100.76047,กำลังดำเนินการ,,ลาดกระบัง
+2026-9M8K2Y,2026-08-26 08:24:28.153048,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.77719,100.67403,เสร็จสิ้น,2885.0,สะพานสูง
+2026-PVTBYH,2026-08-26 08:24:48.079611,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.73351,100.53846,เสร็จสิ้น,3359.0,ปทุมวัน
+2026-K2LJGG,2026-08-26 08:25:07.134373,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,1,13.77719,100.67403,เสร็จสิ้น,2884.0,สะพานสูง
+2026-LGA32G,2026-08-26 08:26:48.310667,Congestion,4 Traffic jam,4 Traffic jam,0,13.68056,100.63681,กำลังดำเนินการ,,พระโขนง
+2026-EEK499,2026-08-26 08:27:33.182383,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.77284,100.6546,เสร็จสิ้น,1351.0,บึงกุ่ม
+2026-W7G27Y,2026-08-26 08:28:44.600766,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.7765,100.67437,เสร็จสิ้น,2880.0,สะพานสูง
+2026-EZDR82,2026-08-26 08:35:37.274782,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.78979,100.69673,กำลังดำเนินการ,1238.0,สะพานสูง
+2026-CXH2N2,2026-08-26 08:41:23.397267,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.74291,100.39535,กำลังดำเนินการ,,บางแค
+2026-MB2FHK,2026-08-26 08:48:23.372829,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.79317,100.70363,กำลังดำเนินการ,,สะพานสูง
+2026-HYLTHV,2026-08-26 08:48:29.226293,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.71798,100.70714,เสร็จสิ้น,3294.0,ประเวศ
+2026-9ZCP8R,2026-08-26 09:03:59.864600,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.75035,100.53986,กำลังดำเนินการ,,ราชเทวี
+2026-2RLDJM,2026-08-26 09:07:22.230046,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.86353,100.64699,กำลังดำเนินการ,,บางเขน
+2026-GW4W4X,2026-08-26 09:22:25.566859,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.72061,100.49381,กำลังดำเนินการ,,คลองสาน
+2026-WM7PME,2026-08-26 09:24:20.195621,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.79194,100.70054,กำลังดำเนินการ,1189.0,สะพานสูง
+2026-N9XBME,2026-08-26 09:34:43.257930,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.8396,100.57575,เสร็จสิ้น,1553.0,จตุจักร
+2026-ULFECT,2026-08-26 09:35:49.724154,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.81,100.65008,กำลังดำเนินการ,323.0,บึงกุ่ม
+2026-L3DF9L,2026-08-26 09:38:21.137825,Congestion,4 Traffic jam,4 Traffic jam,0,13.73621,100.51602,เสร็จสิ้น,14363.0,บางรัก
+2026-AJ7624,2026-08-26 09:39:01.145742,Congestion,4 Traffic jam,4 Traffic jam,0,13.7423,100.55038,กำลังดำเนินการ,,ปทุมวัน
+2026-XUEUF6,2026-08-26 09:42:12.793817,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.82971,100.5388,เสร็จสิ้น,2878.0,บางซื่อ
+2026-7V4H6H,2026-08-26 09:43:37.081167,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.69397,100.52965,กำลังดำเนินการ,1169.0,ยานนาวา
+2026-LRJRXH,2026-08-26 09:44:05.129908,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.67923,100.63705,กำลังดำเนินการ,,พระโขนง
+2026-NVKPVX,2026-08-26 09:53:29.989582,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.79276,100.70205,กำลังดำเนินการ,,สะพานสูง
+2026-EZP4RA,2026-08-26 10:10:43.699764,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.77332,100.48212,เสร็จสิ้น,1469.0,บางพลัด
+2026-NZ2FMF,2026-08-26 10:12:21.153450,Congestion,4 Traffic jam,4 Traffic jam,0,13.76669,100.53605,เสร็จสิ้น,7287.0,ราชเทวี
+2026-VCNAF2,2026-08-26 10:26:27.009077,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.70914,100.43223,เสร็จสิ้น,15143.0,ภาษีเจริญ
+2026-M4WNZP,2026-08-26 10:28:37.071144,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 2 Traffic light timing; 7 Pedestrian crossing problem,0,13.76209,100.57298,เสร็จสิ้น,3179.0,ห้วยขวาง
+2026-AA6DY8,2026-08-26 10:29:00.244575,Congestion,4 Traffic jam,4 Traffic jam,0,13.79294,100.55923,เสร็จสิ้น,2466.0,พญาไท
+2026-UAE4N8,2026-08-26 10:35:16.168591,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.72555,100.5206,กำลังดำเนินการ,,บางรัก
+2026-MKBU28,2026-08-26 10:40:12.449949,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77435,100.39468,เสร็จสิ้น,1617.0,ทวีวัฒนา
+2026-B2A32D,2026-08-26 10:46:44.691397,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.76527,100.73168,กำลังดำเนินการ,387.0,ลาดกระบัง
+2026-8W66NG,2026-08-26 11:00:15.681646,Congestion,4 Traffic jam,4 Traffic jam,0,13.76781,100.65781,กำลังดำเนินการ,,บางกะปิ
+2026-Z2NUNN,2026-08-26 11:19:28.271781,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.85464,100.73201,กำลังดำเนินการ,1776.0,คลองสามวา
+2026-JXLXDZ,2026-08-26 11:21:15.538992,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.67021,100.62443,กำลังดำเนินการ,,บางนา
+2026-M4P2ER,2026-08-26 11:22:35.488991,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.69407,100.62462,กำลังดำเนินการ,,พระโขนง
+2026-VUCEB6,2026-08-26 11:25:09.827925,Congestion,4 Traffic jam,4 Traffic jam,0,13.634,100.369,เสร็จสิ้น,1285.0,บางบอน
+2026-HUK9XC,2026-08-26 11:36:41.225686,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.75614,100.54232,กำลังดำเนินการ,,ราชเทวี
+2026-AYJ6ER,2026-08-26 11:46:24.826747,Congestion,4 Traffic jam,4 Traffic jam,0,13.66605,100.50483,เสร็จสิ้น,11551.0,ราษฎร์บูรณะ
+2026-A9ZJB9,2026-08-26 11:51:33.725518,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.71629,100.65376,กำลังดำเนินการ,1313.0,ประเวศ
+2026-C2TA2L,2026-08-26 11:57:19.166603,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.78968,100.57435,กำลังดำเนินการ,1033.0,ห้วยขวาง
+2026-9YCB7Z,2026-08-26 12:08:14.095021,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.70732,100.43227,เสร็จสิ้น,15040.0,ภาษีเจริญ
+2026-9XV7WN,2026-08-26 12:14:08.473316,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.75418,100.53214,กำลังดำเนินการ,,ราชเทวี
+2026-6YA3ML,2026-08-26 12:30:15.026246,Congestion,4 Traffic jam,"4 Traffic jam; 9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.76388,100.44503,เสร็จสิ้น,90683.0,ตลิ่งชัน
+2026-XMJRTT,2026-08-26 12:32:21.205003,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.74386,100.5533,กำลังดำเนินการ,,วัฒนา
+2026-M7RM29,2026-08-26 13:00:28.699245,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.64613,100.42489,เสร็จสิ้น,33275.0,บางขุนเทียน
+2026-ACBXT4,2026-08-26 13:03:03.605964,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.58864,100.38849,เสร็จสิ้น,365.0,บางขุนเทียน
+2026-9G7P66,2026-08-26 13:04:13.774600,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.7979,100.62713,เสร็จสิ้น,1523.0,บางกะปิ
+2026-TRR33U,2026-08-26 13:06:10.085131,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.69727,100.52585,กำลังดำเนินการ,,บางคอแหลม
+2026-9N2XRX,2026-08-26 13:14:35.571036,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.83011,100.54278,กำลังดำเนินการ,5685.0,จตุจักร
+2026-34Z9CV,2026-08-26 13:24:47.432043,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.72489,100.49339,กำลังดำเนินการ,,คลองสาน
+2026-2HPNMJ,2026-08-26 13:27:06.681016,Congestion,4 Traffic jam,4 Traffic jam,0,13.72594,100.56573,เสร็จสิ้น,1523.0,คลองเตย
+2026-GDNR9N,2026-08-26 13:36:36.922647,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.67734,100.65707,กำลังดำเนินการ,,ประเวศ
+2026-WKLBGR,2026-08-26 13:40:32.888457,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.85231,100.67386,กำลังดำเนินการ,1177.0,คลองสามวา
+2026-J7RGP7,2026-08-26 14:16:28.763134,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.77485,100.48033,เสร็จสิ้น,20075.0,บางกอกน้อย
+2026-VUC43X,2026-08-26 14:18:42.097641,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.7222,100.53145,กำลังดำเนินการ,,สาทร
+2026-WTCLYT,2026-08-26 14:19:06.712248,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.7661,100.39521,เสร็จสิ้น,3939.0,ทวีวัฒนา
+2026-HCBEDZ,2026-08-26 14:23:40.960371,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74077,100.56767,กำลังดำเนินการ,,วัฒนา
+2026-L48EC2,2026-08-26 14:34:59.970582,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.77221,100.49018,เสร็จสิ้น,27023.0,บางพลัด
+2026-94U46K,2026-08-26 14:42:38.846533,Traffic signal,1 Faulty traffic light,"1 Faulty traffic light; 4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.66858,100.51378,เสร็จสิ้น,2931.0,ราษฎร์บูรณะ
+2026-AJLRJE,2026-08-26 14:44:19.518311,Congestion,4 Traffic jam,4 Traffic jam,0,13.8316,100.59584,กำลังดำเนินการ,1106.0,ลาดพร้าว
+2026-8L4GH2,2026-08-26 14:47:00.555485,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.74766,100.57634,กำลังดำเนินการ,860.0,ห้วยขวาง
+2026-CAR6G3,2026-08-26 14:49:57.881055,Intersection and crossing,8 Red-light running,8 Red-light running,0,13.71334,100.59423,กำลังดำเนินการ,,วัฒนา
+2026-YVNB7A,2026-08-26 14:51:26.226667,Congestion,4 Traffic jam,4 Traffic jam,0,13.73963,100.50493,กำลังดำเนินการ,,สัมพันธวงศ์
+2026-VGGEHL,2026-08-26 14:56:55.894236,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.787,100.53321,เสร็จสิ้น,12921.0,พญาไท
+2026-389ETC,2026-08-26 15:03:43.081036,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.75019,100.54225,กำลังดำเนินการ,,ราชเทวี
+2026-EFDDXL,2026-08-26 15:03:48.805773,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.87101,100.55187,เสร็จสิ้น,6995.0,หลักสี่
+2026-V2C3V8,2026-08-26 15:05:33.436357,Congestion,4 Traffic jam,4 Traffic jam,0,13.74394,100.54311,กำลังดำเนินการ,,ปทุมวัน
+2026-XPCPV4,2026-08-26 15:08:43.601371,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.81224,100.56544,เสร็จสิ้น,1844.0,จตุจักร
+2026-8WJXP9,2026-08-26 15:09:22.567508,Congestion,4 Traffic jam,4 Traffic jam,0,13.82874,100.56,กำลังดำเนินการ,,จตุจักร
+2026-3AY4YW,2026-08-26 15:10:38.116487,Congestion,4 Traffic jam,4 Traffic jam,0,13.74209,100.55043,กำลังดำเนินการ,,ปทุมวัน
+2026-6ZFARH,2026-08-26 15:15:35.049603,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.76063,100.73236,กำลังดำเนินการ,123.0,ลาดกระบัง
+2026-ARLZ68,2026-08-26 15:18:32.178090,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.70566,100.6018,เสร็จสิ้น,5961.0,วัฒนา
+2026-Y9YRNX,2026-08-26 15:21:11.124341,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.70566,100.6018,กำลังดำเนินการ,,วัฒนา
+2026-76GKV6,2026-08-26 15:22:35.119981,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.72288,100.62437,เสร็จสิ้น,1438.0,สวนหลวง
+2026-9XTR79,2026-08-26 15:27:55.044030,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.72103,100.52783,เสร็จสิ้น,43095.0,สาทร
+2026-RKMCZM,2026-08-26 15:31:02.005661,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.71438,100.56536,กำลังดำเนินการ,,คลองเตย
+2026-6LKGZN,2026-08-26 15:42:23.943089,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.84732,100.60425,กำลังดำเนินการ,,ลาดพร้าว
+2026-Y29NUH,2026-08-26 15:43:05.646730,Congestion,4 Traffic jam,4 Traffic jam,0,13.72172,100.57539,เสร็จสิ้น,6803.0,คลองเตย
+2026-KMJBU4,2026-08-26 15:52:02.866832,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.70589,100.52869,เสร็จสิ้น,77957.0,สาทร
+2026-6BPDAT,2026-08-26 15:56:23.640222,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.75916,100.55788,กำลังดำเนินการ,1040.0,ดินแดง
+2026-EKUF2M,2026-08-26 15:58:10.589808,Traffic signal,2 Traffic light timing,2 Traffic light timing; 6 Intersection or U-turn problem,0,13.75094,100.5639,กำลังดำเนินการ,1103.0,ราชเทวี
+2026-NDM9R3,2026-08-26 15:58:25.463326,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.75999,100.42711,กำลังดำเนินการ,5500.0,ตลิ่งชัน
+2026-9J7UMP,2026-08-26 15:58:28.996154,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.83024,100.53938,เสร็จสิ้น,18743.0,จตุจักร
+2026-VF8ZYR,2026-08-26 15:59:29.195725,Congestion,4 Traffic jam,4 Traffic jam,0,13.64273,100.39043,เสร็จสิ้น,2589.0,บางบอน
+2026-HG88YC,2026-08-26 16:02:31.149981,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.83744,100.58258,เสร็จสิ้น,1734.0,จตุจักร
+2026-6L24AB,2026-08-26 16:15:58.605922,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.92135,100.65689,กำลังดำเนินการ,,สายไหม
+2026-TZ347L,2026-08-26 16:20:12.285752,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78532,100.51633,กำลังดำเนินการ,2624.0,ดุสิต
+2026-2LDL7A,2026-08-26 16:21:16.777873,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.76779,100.64162,กำลังดำเนินการ,,บางกะปิ
+2026-YPKRW2,2026-08-26 16:38:29.551035,Traffic signal,2 Traffic light timing,2 Traffic light timing; 7 Pedestrian crossing problem,0,13.71379,100.59216,เสร็จสิ้น,60299.0,คลองเตย
+2026-YPG8HC,2026-08-26 16:39:59.527859,Congestion,4 Traffic jam,4 Traffic jam,0,13.75486,100.58065,กำลังดำเนินการ,,ห้วยขวาง
+2026-9HYWR7,2026-08-26 16:45:11.976229,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.74654,100.52949,เสร็จสิ้น,12506.0,ปทุมวัน
+2026-LMPRX4,2026-08-26 16:48:03.281101,Congestion,4 Traffic jam,4 Traffic jam,0,13.75062,100.5952,กำลังดำเนินการ,,ห้วยขวาง
+2026-F9PWNE,2026-08-26 16:53:21.279191,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,1,13.73667,100.6187,กำลังดำเนินการ,,สวนหลวง
+2026-BY7VLA,2026-08-26 16:56:36.356134,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73298,100.37213,กำลังดำเนินการ,,บางแค
+2026-V4BZVG,2026-08-26 16:58:59.236860,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.75822,100.54474,กำลังดำเนินการ,1025.0,ราชเทวี
+2026-JXJP6N,2026-08-26 17:11:33.731887,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.6996,100.54083,กำลังดำเนินการ,714.0,ยานนาวา
+2026-86BGHT,2026-08-26 17:16:43.521867,Traffic signal,2 Traffic light timing,2 Traffic light timing; 6 Intersection or U-turn problem; 7 Pedestrian crossing problem; 8 Red-light running,0,13.74703,100.50109,เสร็จสิ้น,6793.0,พระนคร
+2026-GG2NXE,2026-08-26 17:18:12.961242,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.72824,100.50047,กำลังดำเนินการ,,คลองสาน
+2026-GPAZ44,2026-08-26 17:23:54.314372,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,1,13.76067,100.73291,กำลังดำเนินการ,256.0,ลาดกระบัง
+2026-H394TE,2026-08-26 17:30:36.335400,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.73312,100.52909,กำลังดำเนินการ,929.0,ปทุมวัน
+2026-XEE8A6,2026-08-26 17:33:32.613064,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73298,100.37216,กำลังดำเนินการ,,บางแค
+2026-AC8ZD6,2026-08-26 17:41:24.568300,Congestion,4 Traffic jam,4 Traffic jam,0,13.73648,100.61838,กำลังดำเนินการ,,สวนหลวง
+2026-G3F8RU,2026-08-26 17:46:41.489171,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,1,13.73697,100.62387,กำลังดำเนินการ,,สวนหลวง
+2026-2DHR86,2026-08-26 17:54:19.477168,Congestion,4 Traffic jam,4 Traffic jam,0,13.73697,100.62387,กำลังดำเนินการ,,สวนหลวง
+2026-Y66M7Y,2026-08-26 17:57:28.641486,Congestion,4 Traffic jam,4 Traffic jam,1,13.73293,100.64813,กำลังดำเนินการ,,สวนหลวง
+2026-ZBB9PE,2026-08-26 18:07:00.217266,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.7337,100.52675,เสร็จสิ้น,20070.0,ปทุมวัน
+2026-KN4TNC,2026-08-26 18:07:43.579458,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73161,100.5652,กำลังดำเนินการ,,คลองเตย
+2026-22XJG7,2026-08-26 18:09:21.147722,Congestion,4 Traffic jam,4 Traffic jam,0,13.73274,100.69586,กำลังดำเนินการ,,ประเวศ
+2026-HJX24C,2026-08-26 18:23:05.023015,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.83549,100.57402,กำลังดำเนินการ,1030.0,จตุจักร
+2026-HA8C43,2026-08-26 18:23:38.642792,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.65212,100.41918,กำลังดำเนินการ,38.0,บางขุนเทียน
+2026-9VKCEL,2026-08-26 18:25:19.610928,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.70023,100.37678,เสร็จสิ้น,3803.0,หนองแขม
+2026-NK3HNW,2026-08-26 18:27:37.092859,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.72074,100.47699,เสร็จสิ้น,81949.0,ธนบุรี
+2026-PYJ49A,2026-08-26 18:31:05.689271,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams; 9 Parked vehicle or object blocking the road,0,13.65508,100.50232,เสร็จสิ้น,2652.0,ทุ่งครุ
+2026-DHJYTG,2026-08-26 18:31:10.181188,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.72019,100.41978,เสร็จสิ้น,964.0,บางแค
+2026-JEMMBL,2026-08-26 18:31:15.662466,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.75639,100.5448,กำลังดำเนินการ,,ราชเทวี
+2026-8KEREH,2026-08-26 18:31:52.659451,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.85251,100.67329,กำลังดำเนินการ,885.0,คลองสามวา
+2026-XYECZ3,2026-08-26 18:32:47.728182,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,1,13.76435,100.64826,เสร็จสิ้น,6628.0,บางกะปิ
+2026-U8GY6U,2026-08-26 18:34:12.106018,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.75056,100.65677,กำลังดำเนินการ,,บางกะปิ
+2026-9ZTLZ6,2026-08-26 19:02:59.452892,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.70511,100.54453,กำลังดำเนินการ,829.0,ยานนาวา
+2026-KTFD9J,2026-08-26 19:06:06.553322,Congestion,4 Traffic jam,"4 Traffic jam; 9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.73183,100.37099,กำลังดำเนินการ,2506.0,บางแค
+2026-CN472B,2026-08-26 19:26:18.452025,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.72728,100.61677,กำลังดำเนินการ,,สวนหลวง
+2026-TU99V4,2026-08-26 19:35:47.007523,Congestion,4 Traffic jam,4 Traffic jam,0,13.71019,100.54199,กำลังดำเนินการ,792.0,ยานนาวา
+2026-G33L8L,2026-08-26 20:07:18.440150,Congestion,4 Traffic jam,4 Traffic jam,0,13.78426,100.3926,กำลังดำเนินการ,,ทวีวัฒนา
+2026-2HW48K,2026-08-26 20:18:50.567852,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74674,100.52831,เสร็จสิ้น,5409.0,ปทุมวัน
+2026-Y8F47D,2026-08-26 20:39:27.659209,Congestion,4 Traffic jam,4 Traffic jam,0,13.68112,100.59242,กำลังดำเนินการ,,บางนา
+2026-4UEUVN,2026-08-26 20:42:23.119576,Congestion,4 Traffic jam,4 Traffic jam,1,13.67294,100.60627,กำลังดำเนินการ,6477.0,บางนา
+2026-HRL4FX,2026-08-26 20:50:17.319138,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.89104,100.58091,เสร็จสิ้น,10887.0,หลักสี่
+2026-9HHMJY,2026-08-26 20:56:22.111555,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.78938,100.50059,กำลังดำเนินการ,,บางพลัด
+2026-DWBN66,2026-08-26 21:02:07.995852,Congestion,4 Traffic jam,4 Traffic jam,0,13.76346,100.69774,เสร็จสิ้น,859.0,สะพานสูง
+2026-3K68WJ,2026-08-26 21:45:30.515706,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.66293,100.61551,กำลังดำเนินการ,,บางนา
+2026-4LPBVJ,2026-08-26 21:46:14.181976,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78455,100.61184,กำลังดำเนินการ,,วังทองหลาง
+2026-4EYNXH,2026-08-26 22:29:11.999834,Congestion,4 Traffic jam,4 Traffic jam,0,13.85927,100.69579,กำลังดำเนินการ,,คลองสามวา
+2026-XW7XDB,2026-08-26 22:33:57.533783,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.8472,100.69565,กำลังดำเนินการ,,คลองสามวา
+2026-TGGPCZ,2026-08-26 22:47:04.420090,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.72932,100.53663,กำลังดำเนินการ,598.0,บางรัก
+2026-LPRM8F,2026-08-26 22:57:00.583256,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.71498,100.57624,กำลังดำเนินการ,747.0,คลองเตย
+2026-U3F9AY,2026-08-26 23:01:49.520581,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.85907,100.69449,กำลังดำเนินการ,,คลองสามวา
+2026-RK624J,2026-08-27 00:03:59.900016,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.80204,100.50706,กำลังดำเนินการ,,บางพลัด
+2026-6CXGB9,2026-08-27 00:21:56.720561,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.8796,100.5793,กำลังดำเนินการ,2012.0,หลักสี่
+2026-Z4EFHM,2026-08-27 06:38:06.698324,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.78751,100.49918,เสร็จสิ้น,20343.0,บางพลัด
+2026-KWXX8K,2026-08-27 06:39:38.356941,Congestion,4 Traffic jam,4 Traffic jam,0,13.75787,100.59609,กำลังดำเนินการ,,ห้วยขวาง
+2026-MTYH69,2026-08-27 06:52:43.813169,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.88631,100.59791,เสร็จสิ้น,30796.0,บางเขน
+2026-GEHPKH,2026-08-27 06:58:48.582981,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",0,13.82473,100.67732,กำลังดำเนินการ,122.0,คันนายาว
+2026-342RV6,2026-08-27 07:08:46.355000,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.74341,100.42745,เสร็จสิ้น,6042.0,ตลิ่งชัน
+2026-WNBEZE,2026-08-27 07:12:13.763298,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.7138,100.48898,กำลังดำเนินการ,,ธนบุรี
+2026-UT8C9Z,2026-08-27 07:14:49.709091,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.72654,100.4921,กำลังดำเนินการ,,ธนบุรี
+2026-PJ7NK3,2026-08-27 07:15:36.655483,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.82661,100.56781,กำลังดำเนินการ,,จตุจักร
+2026-N7RBVD,2026-08-27 07:23:54.701374,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.82754,100.56724,กำลังดำเนินการ,387.0,จตุจักร
+2026-B7BL8J,2026-08-27 07:32:48.868369,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.72728,100.51571,กำลังดำเนินการ,,บางรัก
+2026-39BY7Y,2026-08-27 07:36:13.236793,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.72935,100.49412,เสร็จสิ้น,2885.0,ธนบุรี
+2026-82HGC4,2026-08-27 07:38:41.279114,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71976,100.55986,กำลังดำเนินการ,,คลองเตย
+2026-KH63YH,2026-08-27 07:41:20.481430,Congestion,4 Traffic jam,4 Traffic jam,1,13.73413,100.68668,กำลังดำเนินการ,,ประเวศ
+2026-C99MW3,2026-08-27 07:43:44.245117,Congestion,4 Traffic jam,4 Traffic jam,0,13.7373,100.65887,กำลังดำเนินการ,,ประเวศ
+2026-PA6H6P,2026-08-27 07:44:13.302707,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.67706,100.5001,เสร็จสิ้น,14362.0,ราษฎร์บูรณะ
+2026-4NCJW2,2026-08-27 07:44:46.930958,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.72367,100.5358,กำลังดำเนินการ,,บางรัก
+2026-MNZU24,2026-08-27 07:46:47.092382,Congestion,4 Traffic jam,4 Traffic jam,0,13.74452,100.67132,กำลังดำเนินการ,,สะพานสูง
+2026-UAF726,2026-08-27 07:50:47.820195,Congestion,4 Traffic jam,4 Traffic jam,1,13.74038,100.64627,กำลังดำเนินการ,,สวนหลวง
+2026-CA2Z34,2026-08-27 07:50:56.239974,Congestion,4 Traffic jam,4 Traffic jam,1,13.79021,100.54619,เสร็จสิ้น,42.0,พญาไท
+2026-ZJFT6T,2026-08-27 07:51:47.203221,Congestion,4 Traffic jam,4 Traffic jam,1,13.7903,100.54587,เสร็จสิ้น,39.0,พญาไท
+2026-BW4JBH,2026-08-27 07:53:31.468386,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.75767,100.53434,กำลังดำเนินการ,,ราชเทวี
+2026-3X34RL,2026-08-27 07:56:13.383090,Congestion,4 Traffic jam,4 Traffic jam,0,13.70614,100.4834,กำลังดำเนินการ,,ธนบุรี
+2026-HVLFBX,2026-08-27 07:56:18.880268,Congestion,4 Traffic jam,4 Traffic jam,1,13.74156,100.64067,กำลังดำเนินการ,,สวนหลวง
+2026-VA4FMW,2026-08-27 07:58:33.662691,Congestion,4 Traffic jam,4 Traffic jam,0,13.78957,100.69676,กำลังดำเนินการ,,สะพานสูง
+2026-ZDZRPR,2026-08-27 07:58:59.668488,Congestion,4 Traffic jam,4 Traffic jam,1,13.74201,100.63803,กำลังดำเนินการ,,สวนหลวง
+2026-N69W8V,2026-08-27 08:06:31.278125,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.72824,100.50051,กำลังดำเนินการ,,คลองสาน
+2026-8NRBAE,2026-08-27 08:14:47.728482,Congestion,4 Traffic jam,4 Traffic jam,1,13.743,100.61254,กำลังดำเนินการ,,สวนหลวง
+2026-BXNBCL,2026-08-27 08:16:34.312381,Congestion,4 Traffic jam,4 Traffic jam,1,13.74724,100.60593,กำลังดำเนินการ,,บางกะปิ
+2026-8V8ADY,2026-08-27 08:18:54.563429,Congestion,4 Traffic jam,4 Traffic jam,0,13.74773,100.60464,กำลังดำเนินการ,,บางกะปิ
+2026-ZBMEHT,2026-08-27 08:21:39.450088,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.68274,100.40694,กำลังดำเนินการ,,บางแค
+2026-JC3JWP,2026-08-27 08:22:19.846487,Congestion,4 Traffic jam,4 Traffic jam,1,13.74934,100.59983,กำลังดำเนินการ,,ห้วยขวาง
+2026-Y72AAM,2026-08-27 08:22:41.732458,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.83998,100.54178,กำลังดำเนินการ,128.0,จตุจักร
+2026-PJGZ7T,2026-08-27 08:26:20.360847,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 4 Traffic jam,0,13.72361,100.53657,กำลังดำเนินการ,,สาทร
+2026-6BVWKX,2026-08-27 08:27:19.309273,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.74903,100.56311,กำลังดำเนินการ,,ราชเทวี
+2026-LEVZAN,2026-08-27 08:27:55.580648,Congestion,4 Traffic jam,4 Traffic jam,0,13.75216,100.59121,กำลังดำเนินการ,,ห้วยขวาง
+2026-ZWHN7B,2026-08-27 08:29:40.272083,Congestion,4 Traffic jam,4 Traffic jam,1,13.75377,100.58615,กำลังดำเนินการ,,ห้วยขวาง
+2026-7P8M27,2026-08-27 08:30:26.821021,Congestion,4 Traffic jam,4 Traffic jam,0,13.69,100.54775,กำลังดำเนินการ,,ยานนาวา
+2026-E6AGUD,2026-08-27 08:30:33.406714,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.75297,100.63216,กำลังดำเนินการ,,บางกะปิ
+2026-NNPREK,2026-08-27 08:31:20.181332,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.83798,100.59383,กำลังดำเนินการ,,ลาดพร้าว
+2026-N9LABX,2026-08-27 08:32:00.164844,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.75532,100.62749,กำลังดำเนินการ,114.0,บางกะปิ
+2026-TM98J8,2026-08-27 08:37:11.774780,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.75652,100.55868,กำลังดำเนินการ,53.0,ดินแดง
+2026-339RC3,2026-08-27 08:39:07.540642,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,1,13.76013,100.55561,กำลังดำเนินการ,50.0,ดินแดง
+2026-UC3DZ2,2026-08-27 08:45:53.164447,Congestion,4 Traffic jam,4 Traffic jam,0,13.82881,100.55066,กำลังดำเนินการ,,จตุจักร
+2026-WUPXHC,2026-08-27 08:49:37.022351,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",0,13.74463,100.52056,กำลังดำเนินการ,,ปทุมวัน
+2026-FGF2GX,2026-08-27 08:52:17.167201,Congestion,4 Traffic jam,4 Traffic jam,0,13.65965,100.43424,กำลังดำเนินการ,,บางขุนเทียน
+2026-RYTK49,2026-08-27 08:53:29.050549,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.78564,100.49614,เสร็จสิ้น,20207.0,บางพลัด
+2026-CPFGVL,2026-08-27 09:00:31.761974,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.73206,100.52636,เสร็จสิ้น,1445.0,บางรัก
+2026-Y28WTL,2026-08-27 09:05:30.377387,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.81094,100.59594,เสร็จสิ้น,21768.0,ลาดพร้าว
+2026-GYFHT7,2026-08-27 09:10:45.357842,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.74954,100.48971,กำลังดำเนินการ,,พระนคร
+2026-DMLHJM,2026-08-27 09:23:03.325778,Congestion,4 Traffic jam,4 Traffic jam,0,13.83331,100.5998,เสร็จสิ้น,4594.0,ลาดพร้าว
+2026-X2EV8Z,2026-08-27 09:25:00.982132,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.75734,100.5156,กำลังดำเนินการ,,ป้อมปราบศัตรูพ่าย
+2026-8LRDB3,2026-08-27 09:26:15.264115,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.86684,100.64643,กำลังดำเนินการ,136.0,บางเขน
+2026-X86BFE,2026-08-27 09:34:08.743956,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.71361,100.592,เสร็จสิ้น,26045.0,คลองเตย
+2026-4TJHL9,2026-08-27 09:42:18.309516,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.85414,100.67399,กำลังดำเนินการ,1407.0,คลองสามวา
+2026-GDYUA4,2026-08-27 09:46:05.931200,Congestion,4 Traffic jam,4 Traffic jam,0,13.82254,100.56584,กำลังดำเนินการ,,จตุจักร
+2026-KZNAVT,2026-08-27 10:02:24.151865,Congestion,4 Traffic jam,4 Traffic jam,0,13.80728,100.52121,กำลังดำเนินการ,27691.0,บางซื่อ
+2026-ZFG4EN,2026-08-27 10:02:53.993662,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.75012,100.40027,กำลังดำเนินการ,,บางแค
+2026-CTNVX2,2026-08-27 10:22:35.272764,Traffic signal,2 Traffic light timing,2 Traffic light timing; 6 Intersection or U-turn problem,0,13.75218,100.6173,กำลังดำเนินการ,13.0,บางกะปิ
+2026-76B7XT,2026-08-27 10:28:38.875176,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.88549,100.66741,กำลังดำเนินการ,4.0,สายไหม
+2026-EUW9ZZ,2026-08-27 10:33:48.872103,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.83194,100.66675,กำลังดำเนินการ,,คันนายาว
+2026-JANLXZ,2026-08-27 10:58:17.284607,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.83928,100.56808,เสร็จสิ้น,351.0,จตุจักร
+2026-46XVJU,2026-08-27 11:06:59.561933,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 8 Red-light running,0,13.7654,100.55685,กำลังดำเนินการ,162.0,ดินแดง
+2026-AD3D87,2026-08-27 11:46:41.686667,Congestion,4 Traffic jam,4 Traffic jam,0,13.76523,100.33701,กำลังดำเนินการ,,ทวีวัฒนา
+2026-BPGFBX,2026-08-27 12:17:57.434525,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.7687,100.80182,เสร็จสิ้น,2706.0,ลาดกระบัง
+2026-B6PFTE,2026-08-27 12:42:52.958134,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 3 Request for new traffic light; 7 Pedestrian crossing problem; 8 Red-light running,0,13.76886,100.606,กำลังดำเนินการ,64.0,วังทองหลาง
+2026-BLXL22,2026-08-27 14:08:46.813357,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.76827,100.5514,เสร็จสิ้น,131.0,ดินแดง
+2026-KCM4W9,2026-08-27 14:09:45.044783,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.78824,100.56095,กำลังดำเนินการ,1140.0,พญาไท
+2026-96FCGG,2026-08-27 14:32:24.708264,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.70719,100.48637,เสร็จสิ้น,15898.0,ธนบุรี
+2026-ZHDHBU,2026-08-27 14:43:17.374185,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.78476,100.68745,เสร็จสิ้น,35768.0,สะพานสูง
+2026-24Z9AN,2026-08-27 14:53:36.328568,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams; 9 Parked vehicle or object blocking the road,0,13.75582,100.42663,กำลังดำเนินการ,,ตลิ่งชัน
+2026-KCEH3U,2026-08-27 15:54:02.893244,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.74975,100.54873,เสร็จสิ้น,1402.0,ราชเทวี
+2026-CLRC67,2026-08-27 15:59:51.879842,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.77921,100.54435,เสร็จสิ้น,11533.0,พญาไท
+2026-EKG7L7,2026-08-27 16:03:32.712697,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.68472,100.52881,กำลังดำเนินการ,,ยานนาวา
+2026-2U8N3T,2026-08-27 16:08:22.403397,Congestion,4 Traffic jam,4 Traffic jam,0,13.75518,100.45016,กำลังดำเนินการ,,ตลิ่งชัน
+2026-J42GYA,2026-08-27 16:11:29.816876,Traffic signal,2 Traffic light timing,2 Traffic light timing; 7 Pedestrian crossing problem,0,13.75994,100.5127,กำลังดำเนินการ,1239.0,ป้อมปราบศัตรูพ่าย
+2026-B9L3TG,2026-08-27 16:11:58.062841,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.71866,100.5188,กำลังดำเนินการ,1238.0,บางรัก
+2026-JZ93TF,2026-08-27 16:19:33.101761,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.83042,100.53911,เสร็จสิ้น,17271.0,บางซื่อ
+2026-V2MP7U,2026-08-27 16:20:39.022618,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",0,13.83076,100.53669,เสร็จสิ้น,303.0,บางซื่อ
+2026-K6NB4J,2026-08-27 16:21:02.791785,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.68994,100.50637,กำลังดำเนินการ,1228.0,บางคอแหลม
+2026-VTGP3C,2026-08-27 16:21:15.481323,Congestion,4 Traffic jam,4 Traffic jam,0,13.80954,100.53723,เสร็จสิ้น,1104.0,บางซื่อ
+2026-ZZ3F8R,2026-08-27 16:21:59.835979,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.81552,100.57159,กำลังดำเนินการ,,จตุจักร
+2026-7LA32L,2026-08-27 16:24:56.925540,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.71636,100.55674,กำลังดำเนินการ,,คลองเตย
+2026-4GW84F,2026-08-27 16:33:10.999835,Congestion,4 Traffic jam,4 Traffic jam,0,13.76971,100.55235,กำลังดำเนินการ,,ดินแดง
+2026-KTV3PB,2026-08-27 16:34:00.477305,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams; 6 Intersection or U-turn problem,0,13.75546,100.62789,กำลังดำเนินการ,3941.0,บางกะปิ
+2026-Y2E9NZ,2026-08-27 16:35:36.366389,Congestion,4 Traffic jam,4 Traffic jam,0,13.76471,100.50308,กำลังดำเนินการ,,พระนคร
+2026-JCAU96,2026-08-27 16:35:59.690198,Congestion,4 Traffic jam,4 Traffic jam,1,13.75238,100.57649,กำลังดำเนินการ,,ห้วยขวาง
+2026-MDJ7P2,2026-08-27 16:37:56.385457,Congestion,4 Traffic jam,4 Traffic jam,0,13.93015,100.67046,กำลังดำเนินการ,979.0,สายไหม
+2026-FAVRXL,2026-08-27 16:42:49.023664,Congestion,4 Traffic jam,4 Traffic jam,0,13.75051,100.5963,กำลังดำเนินการ,,ห้วยขวาง
+2026-RF6VJ8,2026-08-27 16:46:47.067815,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.76266,100.64429,กำลังดำเนินการ,,บางกะปิ
+2026-ZX6F9C,2026-08-27 16:47:44.981816,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,1,13.73682,100.62151,กำลังดำเนินการ,,สวนหลวง
+2026-NLJXMW,2026-08-27 16:52:12.640939,Congestion,4 Traffic jam,"4 Traffic jam; 7 Pedestrian crossing problem; 9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.72151,100.52657,กำลังดำเนินการ,,บางรัก
+2026-ZYTYCE,2026-08-27 16:54:56.244874,Congestion,4 Traffic jam,4 Traffic jam,0,13.92336,100.81526,เสร็จสิ้น,18555.0,หนองจอก
+2026-RH82GY,2026-08-27 16:55:27.547765,Congestion,4 Traffic jam,4 Traffic jam,0,13.92336,100.81526,กำลังดำเนินการ,915.0,หนองจอก
+2026-28A7GH,2026-08-27 17:10:04.883336,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.72556,100.51625,เสร็จสิ้น,11496.0,บางรัก
+2026-G33PFM,2026-08-27 17:27:18.997564,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",0,13.75056,100.65677,กำลังดำเนินการ,,บางกะปิ
+2026-AGUDUD,2026-08-27 17:29:58.980237,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.77551,100.67114,กำลังดำเนินการ,,สะพานสูง
+2026-P67R7T,2026-08-27 17:31:46.889040,Congestion,4 Traffic jam,4 Traffic jam,0,13.73677,100.62269,กำลังดำเนินการ,,สวนหลวง
+2026-8YUEBA,2026-08-27 17:35:10.772452,Congestion,4 Traffic jam,4 Traffic jam,0,13.77899,100.56616,เสร็จสิ้น,18617.0,ดินแดง
+2026-8BM2BG,2026-08-27 17:36:53.505863,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.7113,100.56359,เสร็จสิ้น,5498.0,คลองเตย
+2026-84MPWB,2026-08-27 17:37:38.265458,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.73078,100.74656,เสร็จสิ้น,11065.0,ลาดกระบัง
+2026-NMMMTY,2026-08-27 17:39:28.005146,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.73717,100.62861,กำลังดำเนินการ,,สวนหลวง
+2026-XKMG93,2026-08-27 17:39:31.570590,Congestion,4 Traffic jam,4 Traffic jam,0,13.71925,100.56138,กำลังดำเนินการ,,คลองเตย
+2026-73W3B2,2026-08-27 17:40:42.239114,Congestion,4 Traffic jam,4 Traffic jam,1,13.71956,100.56055,กำลังดำเนินการ,,คลองเตย
+2026-8F2XHB,2026-08-27 17:42:31.787725,Congestion,4 Traffic jam,4 Traffic jam,1,13.71956,100.56056,กำลังดำเนินการ,,คลองเตย
+2026-N38936,2026-08-27 17:44:44.536448,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.75791,100.53436,กำลังดำเนินการ,,ราชเทวี
+2026-2NYAE3,2026-08-27 17:45:34.185205,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,1,13.73659,100.63291,กำลังดำเนินการ,,สวนหลวง
+2026-9BKJPY,2026-08-27 17:46:31.089732,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.74683,100.63744,กำลังดำเนินการ,942.0,สวนหลวง
+2026-A8ZGNK,2026-08-27 17:49:51.029567,Congestion,4 Traffic jam,4 Traffic jam,0,13.73659,100.63291,กำลังดำเนินการ,,สวนหลวง
+2026-DZNTV7,2026-08-27 17:49:57.317975,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71923,100.48473,กำลังดำเนินการ,,ธนบุรี
+2026-DPARZ8,2026-08-27 17:50:43.173054,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.69,100.37065,เสร็จสิ้น,6732.0,หนองแขม
+2026-UX87J6,2026-08-27 17:52:21.004780,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73899,100.56896,กำลังดำเนินการ,,วัฒนา
+2026-T9UDB7,2026-08-27 17:53:01.103106,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.75811,100.52413,เสร็จสิ้น,35401.0,ราชเทวี
+2026-6C9H9Z,2026-08-27 17:56:21.281603,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.83887,100.72001,กำลังดำเนินการ,,คลองสามวา
+2026-3EPFF3,2026-08-27 18:03:02.122992,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.78127,100.50977,กำลังดำเนินการ,1140.0,ดุสิต
+2026-69E7CR,2026-08-27 18:03:21.996054,Congestion,4 Traffic jam,4 Traffic jam,1,13.7301,100.69921,กำลังดำเนินการ,,ประเวศ
+2026-646DEV,2026-08-27 18:09:41.710530,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.78388,100.54634,เสร็จสิ้น,1007.0,พญาไท
+2026-R2E3VF,2026-08-27 18:13:33.301065,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.67738,100.65707,กำลังดำเนินการ,,ประเวศ
+2026-7L6N4U,2026-08-27 18:17:24.006659,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.67723,100.65715,กำลังดำเนินการ,,ประเวศ
+2026-VPRK9D,2026-08-27 18:18:49.392612,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.621,100.37803,กำลังดำเนินการ,5492.0,บางขุนเทียน
+2026-974TGV,2026-08-27 18:19:07.587493,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.67476,100.59829,กำลังดำเนินการ,,บางนา
+2026-VJWNEG,2026-08-27 18:29:11.544717,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem; 8 Red-light running,0,13.75529,100.62733,กำลังดำเนินการ,67127.0,บางกะปิ
+2026-WCFPJB,2026-08-27 18:34:56.327764,Congestion,4 Traffic jam,4 Traffic jam; 7 Pedestrian crossing problem,0,13.74142,100.56186,กำลังดำเนินการ,892.0,วัฒนา
+2026-9M7HFE,2026-08-27 18:40:13.880984,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.7285,100.4806,กำลังดำเนินการ,,บางกอกใหญ่
+2026-YWHB22,2026-08-27 18:53:09.107928,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.80603,100.53368,เสร็จสิ้น,167.0,บางซื่อ
+2026-HJM6H6,2026-08-27 19:00:21.064924,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.71695,100.55962,กำลังดำเนินการ,,คลองเตย
+2026-48YBWY,2026-08-27 19:07:17.152929,Congestion,4 Traffic jam,4 Traffic jam,0,13.75346,100.54189,เสร็จสิ้น,31432.0,ราชเทวี
+2026-WZ87EP,2026-08-27 19:10:50.888155,Congestion,4 Traffic jam,4 Traffic jam,0,13.70482,100.54647,กำลังดำเนินการ,,ยานนาวา
+2026-WF2L8P,2026-08-27 19:10:56.293616,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.85303,100.6736,กำลังดำเนินการ,884.0,คลองสามวา
+2026-C2RGWX,2026-08-27 19:13:32.305311,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams; 6 Intersection or U-turn problem,1,13.75546,100.62787,เสร็จสิ้น,30429.0,บางกะปิ
+2026-XBBZ6M,2026-08-27 19:17:49.338274,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.72662,100.49244,กำลังดำเนินการ,131.0,ธนบุรี
+2026-Y4DMMF,2026-08-27 19:56:30.947221,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.79858,100.5591,เสร็จสิ้น,928.0,จตุจักร
+2026-AHMC2K,2026-08-27 19:56:53.123217,Congestion,4 Traffic jam,4 Traffic jam,0,13.76488,100.619,กำลังดำเนินการ,,วังทองหลาง
+2026-84RWB9,2026-08-27 19:57:14.121750,Congestion,4 Traffic jam,4 Traffic jam,0,13.74447,100.67107,เสร็จสิ้น,21060.0,สะพานสูง
+2026-BPNTWK,2026-08-27 19:59:51.340262,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.69293,100.53391,เสร็จสิ้น,20916.0,ยานนาวา
+2026-DKPRFR,2026-08-27 20:07:59.007945,Intersection and crossing,7 Pedestrian crossing problem,"7 Pedestrian crossing problem; 10 Traffic signs, markings, safety equipment",0,13.75845,100.61986,กำลังดำเนินการ,3778.0,บางกะปิ
+2026-RLTAT3,2026-08-27 20:09:12.518090,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.76501,100.61896,กำลังดำเนินการ,,วังทองหลาง
+2026-WVC69U,2026-08-27 20:10:28.765084,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74543,100.58544,กำลังดำเนินการ,,ห้วยขวาง
+2026-GW9TKV,2026-08-27 20:12:10.111731,Congestion,4 Traffic jam,4 Traffic jam,0,13.77507,100.54433,เสร็จสิ้น,52104.0,พญาไท
+2026-UFFJLF,2026-08-27 20:22:44.700040,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.75878,100.4694,กำลังดำเนินการ,,บางกอกน้อย
+2026-3P8RBF,2026-08-27 20:25:07.891383,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.75616,100.56364,เสร็จสิ้น,58396.0,ดินแดง
+2026-7AA2GT,2026-08-27 20:29:37.531415,Traffic signal,2 Traffic light timing,2 Traffic light timing; 3 Request for new traffic light,0,13.70969,100.6008,เสร็จสิ้น,81684.0,วัฒนา
+2026-3T46DP,2026-08-27 20:34:58.867034,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.71872,100.52008,กำลังดำเนินการ,,สาทร
+2026-4MUZJP,2026-08-27 20:37:57.269269,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.72295,100.50101,กำลังดำเนินการ,,คลองสาน
+2026-V6L6A4,2026-08-27 20:58:34.574708,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.72915,100.58606,เสร็จสิ้น,58689.0,วัฒนา
+2026-RZB7YA,2026-08-27 21:04:36.882505,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.91136,100.57211,เสร็จสิ้น,2875.0,ดอนเมือง
+2026-FM9NT2,2026-08-27 21:05:52.574162,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.75087,100.65113,กำลังดำเนินการ,700.0,บางกะปิ
+2026-KXHDCN,2026-08-27 21:13:20.488647,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem; 8 Red-light running,0,13.85571,100.85912,กำลังดำเนินการ,,หนองจอก
+2026-CZF89A,2026-08-27 21:22:13.246898,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.72835,100.4823,เสร็จสิ้น,1439.0,บางกอกใหญ่
+2026-G7CU6T,2026-08-27 21:38:27.209059,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.7345,100.60077,กำลังดำเนินการ,908.0,วัฒนา
+2026-R46TEX,2026-08-27 21:43:43.240961,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73508,100.60071,กำลังดำเนินการ,900.0,วัฒนา
+2026-8FCCLA,2026-08-27 21:50:54.879761,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73536,100.5997,กำลังดำเนินการ,892.0,วัฒนา
+2026-ZG2JCU,2026-08-27 21:55:55.994251,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73539,100.59859,กำลังดำเนินการ,887.0,วัฒนา
+2026-VWH6YE,2026-08-27 21:57:52.269851,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.71993,100.55881,กำลังดำเนินการ,,คลองเตย
+2026-HXMDXN,2026-08-27 22:14:08.099369,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.7927,100.49395,กำลังดำเนินการ,,บางพลัด
+2026-7XGPWH,2026-08-27 22:28:20.752304,Congestion,4 Traffic jam,4 Traffic jam,0,13.75614,100.5289,กำลังดำเนินการ,986.0,ราชเทวี
+2026-E7AEAD,2026-08-27 23:04:02.329148,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.72576,100.57975,กำลังดำเนินการ,592.0,วัฒนา
+2026-GFHVT9,2026-08-27 23:16:44.845565,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.71505,100.46483,กำลังดำเนินการ,,จอมทอง
+2026-ET9U3Y,2026-08-27 23:17:55.258202,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.68227,100.49199,กำลังดำเนินการ,,ราษฎร์บูรณะ
+2026-ZPWPTG,2026-08-28 00:18:48.373089,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 7 Pedestrian crossing problem,0,13.72176,100.78159,เสร็จสิ้น,69921.0,ลาดกระบัง
+2026-GEWD33,2026-08-28 06:19:38.825978,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.79617,100.49571,กำลังดำเนินการ,,บางพลัด
+2026-DNBXWD,2026-08-28 06:21:19.665007,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,1,13.78752,100.49922,กำลังดำเนินการ,381.0,บางพลัด
+2026-3E74EA,2026-08-28 06:57:52.441365,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.92167,100.65071,กำลังดำเนินการ,,สายไหม
+2026-C44BRR,2026-08-28 07:03:00.524950,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.82313,100.67869,กำลังดำเนินการ,127.0,คันนายาว
+2026-LXU9H6,2026-08-28 07:04:04.888902,Congestion,4 Traffic jam,4 Traffic jam,1,13.72948,100.69851,กำลังดำเนินการ,,ประเวศ
+2026-4TDC94,2026-08-28 07:05:29.635521,Congestion,4 Traffic jam,4 Traffic jam,0,13.67846,100.61926,กำลังดำเนินการ,,บางนา
+2026-K4XAPH,2026-08-28 07:08:30.601119,Congestion,4 Traffic jam,4 Traffic jam,1,13.73393,100.69715,กำลังดำเนินการ,,สะพานสูง
+2026-XF2RZZ,2026-08-28 07:14:00.801234,Congestion,4 Traffic jam,4 Traffic jam,0,13.73762,100.65735,กำลังดำเนินการ,,สวนหลวง
+2026-E72L9G,2026-08-28 07:18:24.034019,Congestion,4 Traffic jam,4 Traffic jam,0,13.74199,100.63844,กำลังดำเนินการ,,สวนหลวง
+2026-G3C4PT,2026-08-28 07:24:36.187007,Congestion,4 Traffic jam,4 Traffic jam,1,13.74828,100.60303,กำลังดำเนินการ,,บางกะปิ
+2026-47ZYWT,2026-08-28 07:27:53.177634,Traffic signal,2 Traffic light timing,2 Traffic light timing; 7 Pedestrian crossing problem,0,13.71388,100.48895,กำลังดำเนินการ,,ธนบุรี
+2026-VNPLXZ,2026-08-28 07:32:03.577461,Congestion,4 Traffic jam,4 Traffic jam,1,13.75411,100.5849,กำลังดำเนินการ,,ห้วยขวาง
+2026-TRYU6V,2026-08-28 07:34:13.129271,Congestion,4 Traffic jam,4 Traffic jam,0,13.75514,100.57247,กำลังดำเนินการ,308.0,ห้วยขวาง
+2026-DWT4XX,2026-08-28 07:34:17.895808,Congestion,4 Traffic jam,4 Traffic jam,0,13.7058,100.36073,กำลังดำเนินการ,9158.0,หนองแขม
+2026-W26XYY,2026-08-28 07:36:02.336750,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",0,13.72439,100.54871,กำลังดำเนินการ,,สาทร
+2026-MT9BJ2,2026-08-28 07:39:38.915139,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.82703,100.56839,กำลังดำเนินการ,,จตุจักร
+2026-XEZEVY,2026-08-28 07:42:26.387025,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.6504,100.48921,เสร็จสิ้น,571.0,ทุ่งครุ
+2026-X4X9WW,2026-08-28 07:42:41.276041,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.76597,100.445,เสร็จสิ้น,88091.0,ตลิ่งชัน
+2026-PMAJE3,2026-08-28 07:44:06.030513,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,1,13.75868,100.55662,กำลังดำเนินการ,297.0,ดินแดง
+2026-E3P38Z,2026-08-28 07:45:55.270711,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,1,13.76002,100.55574,กำลังดำเนินการ,294.0,ดินแดง
+2026-H287JR,2026-08-28 07:46:57.844777,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 6 Intersection or U-turn problem; 8 Red-light running,0,13.72156,100.55968,กำลังดำเนินการ,318.0,คลองเตย
+2026-2WM9ND,2026-08-28 07:47:10.318749,Congestion,4 Traffic jam,4 Traffic jam,0,13.79278,100.70203,กำลังดำเนินการ,3023.0,สะพานสูง
+2026-F6Y237,2026-08-28 07:50:39.504759,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,1,13.76084,100.55375,กำลังดำเนินการ,289.0,ดินแดง
+2026-D89M3G,2026-08-28 07:51:55.784758,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.79785,100.51828,กำลังดำเนินการ,,ดุสิต
+2026-LDC6M4,2026-08-28 07:56:41.958237,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.76678,100.53947,กำลังดำเนินการ,4301.0,พญาไท
+2026-V4D4GP,2026-08-28 08:00:07.385528,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.84523,100.60099,กำลังดำเนินการ,,ลาดพร้าว
+2026-UDVKLY,2026-08-28 08:00:11.882921,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.76682,100.53948,เสร็จสิ้น,36334.0,พญาไท
+2026-JY7YTW,2026-08-28 08:10:56.568088,Intersection and crossing,8 Red-light running,8 Red-light running,0,13.75546,100.57007,กำลังดำเนินการ,,ห้วยขวาง
+2026-P6ZKGY,2026-08-28 08:12:49.628545,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.82828,100.52843,กำลังดำเนินการ,,บางซื่อ
+2026-YWGH7E,2026-08-28 08:22:43.790617,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.86021,100.70323,กำลังดำเนินการ,,คลองสามวา
+2026-P3EKG2,2026-08-28 08:23:51.453696,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.88733,100.60214,กำลังดำเนินการ,2967.0,บางเขน
+2026-JP6R4F,2026-08-28 08:30:51.557432,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,1,13.75058,100.53953,กำลังดำเนินการ,29639.0,ราชเทวี
+2026-HLHVLL,2026-08-28 08:32:31.797755,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,1,13.74989,100.54195,กำลังดำเนินการ,29636.0,ราชเทวี
+2026-TLJZVE,2026-08-28 08:35:56.673711,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.65063,100.48852,เสร็จสิ้น,517.0,ทุ่งครุ
+2026-AU9428,2026-08-28 08:44:36.369262,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.74241,100.54359,กำลังดำเนินการ,,ปทุมวัน
+2026-6YU7U8,2026-08-28 08:48:08.047902,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 7 Pedestrian crossing problem,0,13.65054,100.48868,เสร็จสิ้น,505.0,ทุ่งครุ
+2026-RCNBBB,2026-08-28 08:48:21.829682,Traffic signal,2 Traffic light timing,2 Traffic light timing; 3 Request for new traffic light; 4 Traffic jam; 6 Intersection or U-turn problem; 8 Red-light running,0,13.75029,100.56332,กำลังดำเนินการ,,ราชเทวี
+2026-EM4J2B,2026-08-28 08:48:41.464946,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,1,13.73972,100.54312,กำลังดำเนินการ,,ปทุมวัน
+2026-F6EDB4,2026-08-28 08:51:22.673947,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,1,13.73773,100.54278,กำลังดำเนินการ,,ปทุมวัน
+2026-WUNHUG,2026-08-28 08:57:19.548300,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.72062,100.55317,กำลังดำเนินการ,,สาทร
+2026-KDWWD2,2026-08-28 09:01:12.881311,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.90514,100.5817,เสร็จสิ้น,7242.0,ดอนเมือง
+2026-8KNFW8,2026-08-28 09:18:57.113775,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78448,100.8284,เสร็จสิ้น,1878.0,หนองจอก
+2026-NRA2YP,2026-08-28 09:19:53.185959,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.72992,100.54535,กำลังดำเนินการ,,ปทุมวัน
+2026-R7FL2D,2026-08-28 09:24:37.711563,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78853,100.44031,กำลังดำเนินการ,,ตลิ่งชัน
+2026-D6T3M4,2026-08-28 09:28:26.599545,Congestion,5 Road works or closure causing jams,5 Road works or closure causing jams; 9 Parked vehicle or object blocking the road,0,13.82088,100.66383,กำลังดำเนินการ,78.0,คันนายาว
+2026-MNRCL3,2026-08-28 09:32:07.805546,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74072,100.51347,กำลังดำเนินการ,10.0,ป้อมปราบศัตรูพ่าย
+2026-CZYTE8,2026-08-28 09:49:00.505539,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.82169,100.53255,กำลังดำเนินการ,15.0,บางซื่อ
+2026-CX8B7G,2026-08-28 09:49:46.513773,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.85127,100.90086,เสร็จสิ้น,1751.0,หนองจอก
+2026-T4BNC9,2026-08-28 09:52:53.844620,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78434,100.82847,เสร็จสิ้น,1840.0,หนองจอก
+2026-E7LYYP,2026-08-28 09:53:04.965588,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.79359,100.872,เสร็จสิ้น,4695.0,หนองจอก
+2026-M7773K,2026-08-28 09:57:36.269413,Congestion,4 Traffic jam,4 Traffic jam,0,13.7643,100.53941,เสร็จสิ้น,10145.0,ราชเทวี
+2026-HMC97A,2026-08-28 09:58:39.807742,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.75833,100.56584,กำลังดำเนินการ,,ห้วยขวาง
+2026-44ZU8E,2026-08-28 10:08:29.153938,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.74814,100.36388,เสร็จสิ้น,1609.0,บางแค
+2026-AYBA8A,2026-08-28 10:09:49.221138,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.65054,100.48873,เสร็จสิ้น,424.0,ทุ่งครุ
+2026-CVCCA6,2026-08-28 10:10:03.212352,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71848,100.51992,กำลังดำเนินการ,,สาทร
+2026-TH3B8T,2026-08-28 10:19:46.594305,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.66518,100.44741,กำลังดำเนินการ,753.0,บางขุนเทียน
+2026-K3VK7R,2026-08-28 10:22:16.777038,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",0,13.82868,100.699,กำลังดำเนินการ,,คลองสามวา
+2026-86EAU9,2026-08-28 10:29:04.133322,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 3 Request for new traffic light; 7 Pedestrian crossing problem,0,13.7563,100.50493,กำลังดำเนินการ,4519.0,พระนคร
+2026-TXG4KC,2026-08-28 10:34:42.166477,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.79905,100.58601,กำลังดำเนินการ,4513.0,ห้วยขวาง
+2026-7D8CB8,2026-08-28 10:40:38.476552,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 7 Pedestrian crossing problem,0,13.65048,100.48886,เสร็จสิ้น,6157.0,ทุ่งครุ
+2026-UWJZYL,2026-08-28 10:41:06.760642,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.71968,100.59647,เสร็จสิ้น,54950.0,วัฒนา
+2026-J9XUN9,2026-08-28 10:46:15.100965,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.7401,100.47812,เสร็จสิ้น,5814.0,บางกอกใหญ่
+2026-7NEX2Z,2026-08-28 10:46:45.979752,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 3 Request for new traffic light; 7 Pedestrian crossing problem,0,13.75342,100.50195,กำลังดำเนินการ,2816.0,พระนคร
+2026-3BE8WK,2026-08-28 10:50:53.133584,Congestion,4 Traffic jam,4 Traffic jam,0,13.89924,100.66321,เสร็จสิ้น,4321.0,สายไหม
+2026-EVVU89,2026-08-28 10:52:57.741799,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.69924,100.49927,เสร็จสิ้น,1769.0,บางคอแหลม
+2026-L4YN22,2026-08-28 11:01:54.207909,Congestion,4 Traffic jam,4 Traffic jam,0,13.86022,100.70318,เสร็จสิ้น,5734.0,คลองสามวา
+2026-968CXL,2026-08-28 11:07:52.953084,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.74203,100.57297,เสร็จสิ้น,36741.0,วัฒนา
+2026-VPMF8V,2026-08-28 11:08:25.091181,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 2 Traffic light timing; 7 Pedestrian crossing problem,0,13.65057,100.48868,เสร็จสิ้น,6130.0,ทุ่งครุ
+2026-Y6XDPW,2026-08-28 11:12:56.410788,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.73946,100.57251,เสร็จสิ้น,36713.0,วัฒนา
+2026-LDUWPT,2026-08-28 11:13:20.571456,Congestion,4 Traffic jam,4 Traffic jam,0,13.72478,100.5606,กำลังดำเนินการ,,คลองเตย
+2026-RCF3R2,2026-08-28 11:20:14.920336,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73998,100.57255,กำลังดำเนินการ,2782.0,วัฒนา
+2026-EDL8BM,2026-08-28 11:23:36.605777,Congestion,4 Traffic jam,4 Traffic jam,0,13.74439,100.58589,เสร็จสิ้น,21592.0,ห้วยขวาง
+2026-ETF99R,2026-08-28 11:25:39.725687,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73315,100.51752,เสร็จสิ้น,1340.0,บางรัก
+2026-22XRXL,2026-08-28 11:26:55.449331,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.83159,100.59832,กำลังดำเนินการ,,ลาดพร้าว
+2026-83R37D,2026-08-28 11:33:21.979788,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.69436,100.36114,เสร็จสิ้น,4709.0,หนองแขม
+2026-BUUC2Y,2026-08-28 11:34:54.212619,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.79797,100.62257,กำลังดำเนินการ,24728.0,วังทองหลาง
+2026-8RDXTL,2026-08-28 11:52:44.411056,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.80324,100.54968,เสร็จสิ้น,346.0,จตุจักร
+2026-XJ9F6J,2026-08-28 12:04:36.624425,Traffic signal,1 Faulty traffic light,"1 Faulty traffic light; 3 Request for new traffic light; 7 Pedestrian crossing problem; 10 Traffic signs, markings, safety equipment",0,13.74082,100.55888,กำลังดำเนินการ,71.0,วัฒนา
+2026-7VCYUK,2026-08-28 12:08:30.570827,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.77776,100.33387,กำลังดำเนินการ,,ทวีวัฒนา
+2026-ZPM32Y,2026-08-28 12:11:32.398119,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.73904,100.53951,กำลังดำเนินการ,,ปทุมวัน
+2026-YPA74N,2026-08-28 12:11:59.231987,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.79656,100.69084,เสร็จสิ้น,136.0,คันนายาว
+2026-3VFRKG,2026-08-28 12:38:26.476449,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.64643,100.48731,เสร็จสิ้น,275.0,ทุ่งครุ
+2026-UV86TJ,2026-08-28 12:39:00.064615,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.72399,100.52179,กำลังดำเนินการ,46.0,บางรัก
+2026-UT24YT,2026-08-28 13:05:57.964952,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.75709,100.52471,เสร็จสิ้น,8471.0,ราชเทวี
+2026-A4JL6X,2026-08-28 13:26:30.675919,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71321,100.64351,กำลังดำเนินการ,,สวนหลวง
+2026-ZVWKZ8,2026-08-28 14:05:12.828737,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.73399,100.52764,กำลังดำเนินการ,,ปทุมวัน
+2026-M63LFM,2026-08-28 14:10:30.696538,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.65027,100.50324,เสร็จสิ้น,12528.0,ทุ่งครุ
+2026-FM3FHN,2026-08-28 14:28:12.275641,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.71721,100.55866,กำลังดำเนินการ,,คลองเตย
+2026-6JCFPZ,2026-08-28 14:45:45.694144,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.8729,100.55569,กำลังดำเนินการ,4038.0,หลักสี่
+2026-YWFEBG,2026-08-28 14:57:54.254141,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.71349,100.42824,กำลังดำเนินการ,2591.0,ภาษีเจริญ
+2026-WYHP7L,2026-08-28 14:59:36.403114,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.72162,100.53059,กำลังดำเนินการ,,สาทร
+2026-N66U6F,2026-08-28 15:04:12.143331,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.8042,100.51235,กำลังดำเนินการ,,บางพลัด
+2026-ZDZZUX,2026-08-28 15:06:23.148519,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.81576,100.60363,กำลังดำเนินการ,69236.0,ลาดพร้าว
+2026-HMZWX6,2026-08-28 15:24:30.988410,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.6651,100.60339,กำลังดำเนินการ,4216.0,บางนา
+2026-CX3ZFW,2026-08-28 15:25:21.547213,Congestion,4 Traffic jam,4 Traffic jam,0,13.70338,100.54593,กำลังดำเนินการ,,ยานนาวา
+2026-P3978F,2026-08-28 15:26:26.296319,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 7 Pedestrian crossing problem; 10 Traffic signs, markings, safety equipment",0,13.6651,100.60339,กำลังดำเนินการ,,บางนา
+2026-KALKM8,2026-08-28 15:33:56.049649,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.78094,100.4282,เสร็จสิ้น,382.0,ตลิ่งชัน
+2026-XMAW7M,2026-08-28 15:34:27.458863,Congestion,4 Traffic jam,4 Traffic jam,0,13.75228,100.53483,เสร็จสิ้น,3928.0,ราชเทวี
+2026-A7C9J8,2026-08-28 15:38:50.916126,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 6 Intersection or U-turn problem,0,13.77986,100.62065,กำลังดำเนินการ,4201.0,วังทองหลาง
+2026-YJNRPW,2026-08-28 15:38:57.258910,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.85063,100.61664,กำลังดำเนินการ,11433.0,บางเขน
+2026-FA4G26,2026-08-28 15:56:56.444344,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.73233,100.50227,เสร็จสิ้น,38462.0,คลองสาน
+2026-NKJZU9,2026-08-28 16:03:38.136058,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.72968,100.5452,กำลังดำเนินการ,,ปทุมวัน
+2026-VJLAK2,2026-08-28 16:06:05.790139,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73299,100.37219,กำลังดำเนินการ,,บางแค
+2026-VB8FLW,2026-08-28 16:08:07.368832,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.74555,100.5346,กำลังดำเนินการ,,ปทุมวัน
+2026-UUXAUY,2026-08-28 16:12:03.065885,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.67412,100.67625,เสร็จสิ้น,4021.0,ประเวศ
+2026-7EYTZZ,2026-08-28 16:12:14.191211,Congestion,4 Traffic jam,4 Traffic jam,0,13.73202,100.36829,กำลังดำเนินการ,,บางแค
+2026-NBR8H3,2026-08-28 16:19:58.306339,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73296,100.37227,กำลังดำเนินการ,,บางแค
+2026-CHRB87,2026-08-28 16:26:08.026604,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.75574,100.54294,กำลังดำเนินการ,,ราชเทวี
+2026-EYKMA8,2026-08-28 16:26:37.295610,Congestion,4 Traffic jam,4 Traffic jam,0,13.76875,100.55195,กำลังดำเนินการ,,ดินแดง
+2026-DTCVCD,2026-08-28 16:31:01.205147,Congestion,4 Traffic jam,4 Traffic jam,1,13.75574,100.56961,กำลังดำเนินการ,,ห้วยขวาง
+2026-XYWT7E,2026-08-28 16:35:08.073147,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.74078,100.46199,กำลังดำเนินการ,,บางกอกใหญ่
+2026-W6CE73,2026-08-28 16:35:17.123040,Congestion,4 Traffic jam,4 Traffic jam,1,13.75432,100.58394,กำลังดำเนินการ,,ห้วยขวาง
+2026-7AHC44,2026-08-28 16:37:38.685559,Congestion,4 Traffic jam,4 Traffic jam,1,13.74977,100.59837,กำลังดำเนินการ,,ห้วยขวาง
+2026-X4CRB6,2026-08-28 16:39:41.284379,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 7 Pedestrian crossing problem,0,13.68764,100.49218,กำลังดำเนินการ,4139.0,ราษฎร์บูรณะ
+2026-V26UD8,2026-08-28 16:42:59.307578,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.66404,100.51748,เสร็จสิ้น,19700.0,ราษฎร์บูรณะ
+2026-4EEJZX,2026-08-28 16:43:32.544811,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.687,100.4928,กำลังดำเนินการ,4133.0,ราษฎร์บูรณะ
+2026-HYBALL,2026-08-28 16:48:37.751338,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,1,13.73722,100.62872,กำลังดำเนินการ,,สวนหลวง
+2026-HLDDUG,2026-08-28 16:56:48.808571,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73762,100.58481,กำลังดำเนินการ,3858.0,วัฒนา
+2026-WNUML7,2026-08-28 17:12:20.632531,Congestion,4 Traffic jam,4 Traffic jam,0,13.73711,100.62586,กำลังดำเนินการ,,สวนหลวง
+2026-DZ7YYE,2026-08-28 17:16:49.639827,Congestion,4 Traffic jam,4 Traffic jam,1,13.74216,100.6145,กำลังดำเนินการ,,สวนหลวง
+2026-FDM6LL,2026-08-28 17:17:57.288830,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.67805,100.63377,เสร็จสิ้น,6649.0,บางนา
+2026-TNV7DR,2026-08-28 17:21:13.546003,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.67485,100.42697,กำลังดำเนินการ,,บางบอน
+2026-W2HEZW,2026-08-28 17:21:46.595611,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,1,13.7369,100.62243,กำลังดำเนินการ,,สวนหลวง
+2026-RYBJMA,2026-08-28 17:23:30.229760,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78839,100.51374,เสร็จสิ้น,5364.0,ดุสิต
+2026-M4UAF8,2026-08-28 17:27:48.652913,Congestion,4 Traffic jam,4 Traffic jam,0,13.73714,100.62936,กำลังดำเนินการ,,สวนหลวง
+2026-D23TUA,2026-08-28 17:29:27.726115,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,1,13.73714,100.62936,กำลังดำเนินการ,,สวนหลวง
+2026-89VLAA,2026-08-28 17:31:26.775691,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,1,13.73664,100.6324,กำลังดำเนินการ,,สวนหลวง
+2026-MEX4Z7,2026-08-28 17:34:21.876965,Congestion,4 Traffic jam,4 Traffic jam,1,13.73398,100.64592,กำลังดำเนินการ,,สวนหลวง
+2026-J6G9JZ,2026-08-28 17:37:40.138978,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.74327,100.41914,เสร็จสิ้น,4263.0,ภาษีเจริญ
+2026-V7RUBT,2026-08-28 17:43:25.896612,Congestion,4 Traffic jam,4 Traffic jam,0,13.72288,100.55303,เสร็จสิ้น,14309.0,คลองเตย
+2026-DM832J,2026-08-28 17:48:30.046813,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.67793,100.63347,เสร็จสิ้น,6623.0,บางนา
+2026-2FPPCB,2026-08-28 17:53:33.242650,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.73018,100.70091,กำลังดำเนินการ,,ประเวศ
+2026-ZWYFMT,2026-08-28 17:55:27.825583,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,1,13.72981,100.69882,กำลังดำเนินการ,,ประเวศ
+2026-4YL9CR,2026-08-28 17:56:41.355355,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 4 Traffic jam,0,13.84174,100.72042,เสร็จสิ้น,6878.0,คลองสามวา
+2026-J68NMZ,2026-08-28 18:05:38.185432,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.88847,100.62106,กำลังดำเนินการ,,สายไหม
+2026-4MHMWE,2026-08-28 18:12:49.428725,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.71286,100.43502,กำลังดำเนินการ,2362.0,ภาษีเจริญ
+2026-MCFN7G,2026-08-28 18:12:56.100677,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.71029,100.49753,กำลังดำเนินการ,,คลองสาน
+2026-FCKH86,2026-08-28 18:14:32.002015,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.82536,100.53767,เสร็จสิ้น,13917.0,บางซื่อ
+2026-7NX783,2026-08-28 18:15:53.022479,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.75345,100.58003,กำลังดำเนินการ,,ห้วยขวาง
+2026-8TXGGU,2026-08-28 18:24:54.798074,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.71061,100.47037,กำลังดำเนินการ,,จอมทอง
+2026-62YUYP,2026-08-28 18:25:35.318022,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.73028,100.53682,กำลังดำเนินการ,8369.0,ปทุมวัน
+2026-VHW7F4,2026-08-28 18:27:45.801676,Congestion,4 Traffic jam,4 Traffic jam,0,13.71393,100.59961,กำลังดำเนินการ,,วัฒนา
+2026-CDLC6E,2026-08-28 18:36:03.249850,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.72033,100.49384,กำลังดำเนินการ,,คลองสาน
+2026-UACBT7,2026-08-28 18:38:02.618222,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.85783,100.68658,กำลังดำเนินการ,4007.0,คลองสามวา
+2026-A23CBD,2026-08-28 18:46:22.291439,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.68569,100.54698,กำลังดำเนินการ,,ยานนาวา
+2026-ENF3VL,2026-08-28 18:47:10.187988,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.68448,100.62382,เสร็จสิ้น,17993.0,พระโขนง
+2026-BL6L2E,2026-08-28 19:21:16.332675,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.73557,100.64106,กำลังดำเนินการ,,สวนหลวง
+2026-KJFWTB,2026-08-28 19:36:16.688941,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.72057,100.49381,กำลังดำเนินการ,,คลองสาน
+2026-WZXG8J,2026-08-28 19:53:24.784955,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.83246,100.59179,กำลังดำเนินการ,,ลาดพร้าว
+2026-HFWCL8,2026-08-28 19:56:32.234298,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.8377,100.59406,กำลังดำเนินการ,,ลาดพร้าว
+2026-8K233Y,2026-08-28 19:59:47.895481,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 7 Pedestrian crossing problem,0,13.80596,100.53214,กำลังดำเนินการ,3923.0,บางซื่อ
+2026-DCT7KA,2026-08-28 20:01:56.970947,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.76973,100.55429,กำลังดำเนินการ,3920.0,ดินแดง
+2026-G87AXY,2026-08-28 20:40:03.458986,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.71499,100.59493,กำลังดำเนินการ,3627.0,วัฒนา
+2026-MYUEYU,2026-08-28 20:42:58.770312,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.75371,100.42446,กำลังดำเนินการ,,ตลิ่งชัน
+2026-PLBEN6,2026-08-28 21:15:59.398618,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",0,13.92149,100.65219,เสร็จสิ้น,11573.0,สายไหม
+2026-Y4KEPA,2026-08-28 21:46:24.392821,Congestion,4 Traffic jam,"4 Traffic jam; 10 Traffic signs, markings, safety equipment",1,13.79532,100.60621,เสร็จสิ้น,5267.0,ลาดพร้าว
+2026-6ZHBHV,2026-08-28 21:55:05.111196,Traffic signal,2 Traffic light timing,2 Traffic light timing; 6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.71407,100.59256,กำลังดำเนินการ,3805.0,คลองเตย
+2026-YUUWG6,2026-08-28 22:07:29.840110,Congestion,4 Traffic jam,4 Traffic jam,0,13.68604,100.51863,เสร็จสิ้น,5042.0,บางคอแหลม
+2026-9WC98G,2026-08-28 22:16:46.199295,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.85279,100.81896,เสร็จสิ้น,7894.0,หนองจอก
+2026-F9VCYD,2026-08-28 22:48:29.623671,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.61952,100.39294,กำลังดำเนินการ,15.0,บางขุนเทียน
+2026-VVRJAR,2026-08-29 01:41:21.487330,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.73772,100.44731,กำลังดำเนินการ,405.0,ภาษีเจริญ
+2026-622WHZ,2026-08-29 06:51:48.042037,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.73349,100.53421,กำลังดำเนินการ,,ปทุมวัน
+2026-P7FTM8,2026-08-29 07:19:34.016218,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.78332,100.60487,เสร็จสิ้น,627.0,วังทองหลาง
+2026-EDGKCE,2026-08-29 07:49:17.000283,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71966,100.57275,กำลังดำเนินการ,,คลองเตย
+2026-JHDUD6,2026-08-29 07:50:11.195472,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.76906,100.42611,กำลังดำเนินการ,1577.0,ตลิ่งชัน
+2026-NZX7CE,2026-08-29 07:56:13.262937,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73926,100.51138,กำลังดำเนินการ,,สัมพันธวงศ์
+2026-BEWNZK,2026-08-29 08:15:54.761020,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.72485,100.66297,กำลังดำเนินการ,,ประเวศ
+2026-WXTD9X,2026-08-29 08:20:53.086426,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.78943,100.59967,เสร็จสิ้น,758.0,วังทองหลาง
+2026-T3GA28,2026-08-29 08:45:35.622642,Congestion,4 Traffic jam,4 Traffic jam,0,13.84384,100.54668,กำลังดำเนินการ,,จตุจักร
+2026-EMBR8P,2026-08-29 08:45:39.524991,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.6897,100.60387,กำลังดำเนินการ,,พระโขนง
+2026-U4UEV9,2026-08-29 08:46:14.459552,Intersection and crossing,7 Pedestrian crossing problem,"7 Pedestrian crossing problem; 10 Traffic signs, markings, safety equipment",0,13.91424,100.58304,เสร็จสิ้น,18748.0,ดอนเมือง
+2026-3AEJPH,2026-08-29 09:13:09.467318,Congestion,4 Traffic jam,4 Traffic jam,0,13.70771,100.61818,เสร็จสิ้น,2941.0,สวนหลวง
+2026-2P4A4P,2026-08-29 09:21:39.862817,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.85524,100.67518,กำลังดำเนินการ,,คลองสามวา
+2026-NU6F4G,2026-08-29 09:23:14.561728,Congestion,4 Traffic jam,4 Traffic jam,0,13.60392,100.39455,กำลังดำเนินการ,728.0,บางขุนเทียน
+2026-V7N2Z6,2026-08-29 09:23:39.652837,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.70773,100.61824,เสร็จสิ้น,2931.0,สวนหลวง
+2026-43H7WZ,2026-08-29 09:26:44.395450,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.67366,100.51321,เสร็จสิ้น,683.0,ราษฎร์บูรณะ
+2026-XCPCT7,2026-08-29 09:28:49.341794,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.72542,100.4279,กำลังดำเนินการ,1584.0,ภาษีเจริญ
+2026-RWZB32,2026-08-29 09:35:54.035406,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.79141,100.37796,เสร็จสิ้น,36078.0,ทวีวัฒนา
+2026-H2Z7PD,2026-08-29 09:37:47.978902,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.80877,100.60066,เสร็จสิ้น,21661.0,ลาดพร้าว
+2026-69CGWW,2026-08-29 09:59:12.675868,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,1,13.68097,100.61729,กำลังดำเนินการ,,บางนา
+2026-FFTPFJ,2026-08-29 09:59:22.981232,Congestion,4 Traffic jam,4 Traffic jam,0,13.73189,100.53016,กำลังดำเนินการ,,บางรัก
+2026-L3MF2N,2026-08-29 10:30:22.857527,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73815,100.52216,กำลังดำเนินการ,,ปทุมวัน
+2026-2CA68A,2026-08-29 10:38:18.027276,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.72007,100.51572,กำลังดำเนินการ,2926.0,บางรัก
+2026-J7FD99,2026-08-29 10:39:42.650077,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73288,100.52458,เสร็จสิ้น,8990.0,บางรัก
+2026-XTG4L2,2026-08-29 10:55:14.533107,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.76861,100.69139,กำลังดำเนินการ,2823.0,สะพานสูง
+2026-2C6W3C,2026-08-29 11:10:57.490530,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71237,100.42621,กำลังดำเนินการ,1522.0,ภาษีเจริญ
+2026-6VC2M9,2026-08-29 11:19:16.911993,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.70707,100.60498,กำลังดำเนินการ,,วัฒนา
+2026-HZDL2C,2026-08-29 11:30:17.644073,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.67579,100.6746,เสร็จสิ้น,1379.0,ประเวศ
+2026-KJ9KGN,2026-08-29 11:34:10.971155,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.70972,100.51397,เสร็จสิ้น,53270.0,บางคอแหลม
+2026-HJWMAH,2026-08-29 11:35:32.467565,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.68069,100.53201,กำลังดำเนินการ,,ยานนาวา
+2026-FBRJ3D,2026-08-29 11:36:59.002388,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,1,13.8942,100.60895,กำลังดำเนินการ,1314.0,บางเขน
+2026-X8MDJD,2026-08-29 11:44:56.964368,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.93094,100.56804,เสร็จสิ้น,2771.0,ดอนเมือง
+2026-JGZEED,2026-08-29 11:48:11.038049,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.65644,100.64094,กำลังดำเนินการ,,บางนา
+2026-R9LMDF,2026-08-29 11:49:57.734184,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 7 Pedestrian crossing problem,0,13.91565,100.59844,กำลังดำเนินการ,2832.0,ดอนเมือง
+2026-P9YEA9,2026-08-29 11:50:13.264564,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 7 Pedestrian crossing problem; 10 Traffic signs, markings, safety equipment",0,13.75923,100.53507,เสร็จสิ้น,67928.0,ราชเทวี
+2026-MLR4R8,2026-08-29 11:57:43.921791,Congestion,4 Traffic jam,4 Traffic jam,0,13.75489,100.47131,กำลังดำเนินการ,,บางกอกน้อย
+2026-YKKUAG,2026-08-29 12:04:44.443332,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.74609,100.44754,กำลังดำเนินการ,,ตลิ่งชัน
+2026-H9KVNX,2026-08-29 12:08:54.843194,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78676,100.58611,เสร็จสิ้น,24462.0,ห้วยขวาง
+2026-68JWNX,2026-08-29 12:24:11.548202,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.74093,100.51764,กำลังดำเนินการ,,ปทุมวัน
+2026-3XWD84,2026-08-29 12:26:41.018959,Congestion,4 Traffic jam,4 Traffic jam,0,13.78609,100.44338,กำลังดำเนินการ,,ตลิ่งชัน
+2026-AEWXMU,2026-08-29 12:31:26.756083,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.75345,100.62708,กำลังดำเนินการ,,บางกะปิ
+2026-RFEXR7,2026-08-29 12:35:39.333560,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.78871,100.54799,เสร็จสิ้น,271.0,พญาไท
+2026-3KPZF3,2026-08-29 12:52:45.042632,Traffic signal,3 Request for new traffic light,3 Request for new traffic light,0,13.7834,100.61429,เสร็จสิ้น,8953.0,วังทองหลาง
+2026-9GW8PB,2026-08-29 12:55:30.319933,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 2 Traffic light timing; 7 Pedestrian crossing problem,0,13.67798,100.63349,เสร็จสิ้น,2895.0,บางนา
+2026-DRVKG2,2026-08-29 13:01:18.566687,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.66363,100.43601,เสร็จสิ้น,11717.0,บางขุนเทียน
+2026-X76DTD,2026-08-29 13:09:40.604831,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.83639,100.60527,กำลังดำเนินการ,,ลาดพร้าว
+2026-G38PAN,2026-08-29 13:16:50.041574,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.79519,100.62748,กำลังดำเนินการ,,บางกะปิ
+2026-PF4XBX,2026-08-29 13:21:37.782566,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.72835,100.53313,กำลังดำเนินการ,,บางรัก
+2026-UPV3WW,2026-08-29 13:25:20.923053,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,1,13.72925,100.53155,กำลังดำเนินการ,,บางรัก
+2026-D4TDZM,2026-08-29 13:26:03.749142,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.7221,100.50781,กำลังดำเนินการ,,คลองสาน
+2026-CXU7D8,2026-08-29 13:30:32.951277,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,1,13.727,100.53232,เสร็จสิ้น,6669.0,บางรัก
+2026-ZYKEC7,2026-08-29 13:35:26.183506,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.62759,100.49115,เสร็จสิ้น,2652.0,ทุ่งครุ
+2026-4LDRYC,2026-08-29 13:35:49.577761,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,1,13.71363,100.51568,กำลังดำเนินการ,,สาทร
+2026-6LKTJT,2026-08-29 13:41:41.901447,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.74361,100.61125,เสร็จสิ้น,2621.0,สวนหลวง
+2026-VFGRCP,2026-08-29 13:42:24.356844,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71983,100.53169,กำลังดำเนินการ,,สาทร
+2026-RU6PLP,2026-08-29 13:51:39.430792,Congestion,4 Traffic jam,4 Traffic jam,0,13.73867,100.51946,เสร็จสิ้น,25760.0,ปทุมวัน
+2026-UVLBZR,2026-08-29 13:53:20.427736,Congestion,4 Traffic jam,4 Traffic jam; 7 Pedestrian crossing problem,0,13.72891,100.47341,กำลังดำเนินการ,,บางกอกใหญ่
+2026-PNXWTR,2026-08-29 13:55:10.967026,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam,0,13.82884,100.62313,กำลังดำเนินการ,2697.0,ลาดพร้าว
+2026-6BVBXH,2026-08-29 13:59:00.640583,Congestion,4 Traffic jam,4 Traffic jam,0,13.7444,100.61029,กำลังดำเนินการ,,บางกะปิ
+2026-BGDAMZ,2026-08-29 13:59:50.544409,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.76358,100.73452,กำลังดำเนินการ,224.0,ลาดกระบัง
+2026-EPJ3DW,2026-08-29 14:03:26.334287,Congestion,4 Traffic jam,4 Traffic jam,1,13.75002,100.59769,กำลังดำเนินการ,,ห้วยขวาง
+2026-GL9YA6,2026-08-29 14:05:50.322539,Congestion,4 Traffic jam,4 Traffic jam,0,13.75002,100.59767,กำลังดำเนินการ,2683.0,ห้วยขวาง
+2026-L6UFZN,2026-08-29 14:07:44.945590,Congestion,4 Traffic jam,4 Traffic jam,1,13.75168,100.59271,กำลังดำเนินการ,,ห้วยขวาง
+2026-FD6FD2,2026-08-29 14:12:45.943553,Congestion,4 Traffic jam,4 Traffic jam,1,13.7534,100.58746,กำลังดำเนินการ,,ห้วยขวาง
+2026-JNFCZM,2026-08-29 14:13:14.273458,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 7 Pedestrian crossing problem; 8 Red-light running,0,13.72023,100.47483,กำลังดำเนินการ,2673.0,ธนบุรี
+2026-XCKY8C,2026-08-29 14:25:26.607928,Congestion,4 Traffic jam,4 Traffic jam,0,13.76644,100.57286,กำลังดำเนินการ,,ห้วยขวาง
+2026-KKXVKH,2026-08-29 14:37:14.790003,Congestion,4 Traffic jam,4 Traffic jam,0,13.76251,100.55527,เสร็จสิ้น,4340.0,ดินแดง
+2026-EBB4PC,2026-08-29 14:41:31.883696,Congestion,4 Traffic jam,4 Traffic jam,0,13.82874,100.64576,กำลังดำเนินการ,,บึงกุ่ม
+2026-G26REA,2026-08-29 14:47:22.966772,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.69375,100.45606,เสร็จสิ้น,49400.0,จอมทอง
+2026-RLVFTG,2026-08-29 14:49:16.932933,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.76077,100.73265,กำลังดำเนินการ,176.0,ลาดกระบัง
+2026-UPGA9B,2026-08-29 15:05:26.316983,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77156,100.56292,กำลังดำเนินการ,1168.0,ดินแดง
+2026-8W3TGM,2026-08-29 15:09:35.756056,Congestion,4 Traffic jam,4 Traffic jam,0,13.78585,100.3835,เสร็จสิ้น,27482.0,ทวีวัฒนา
+2026-TGFP8T,2026-08-29 15:11:36.868036,Congestion,4 Traffic jam,4 Traffic jam,0,13.72994,100.59952,กำลังดำเนินการ,,วัฒนา
+2026-W4887P,2026-08-29 15:41:17.272166,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71274,100.5841,กำลังดำเนินการ,,คลองเตย
+2026-4MWBJW,2026-08-29 15:55:06.476846,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.75646,100.54255,กำลังดำเนินการ,,ราชเทวี
+2026-WE7AKG,2026-08-29 16:09:05.143058,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.81174,100.5379,กำลังดำเนินการ,8623.0,บางซื่อ
+2026-Y9DFJ2,2026-08-29 16:20:04.659164,Traffic signal,2 Traffic light timing,2 Traffic light timing; 3 Request for new traffic light; 6 Intersection or U-turn problem,0,13.72161,100.70291,เสร็จสิ้น,6292.0,ประเวศ
+2026-X7VF4D,2026-08-29 16:20:54.897968,Congestion,4 Traffic jam,4 Traffic jam,0,13.73929,100.52277,กำลังดำเนินการ,,ปทุมวัน
+2026-26NJA2,2026-08-29 16:29:18.403160,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.67902,100.49711,เสร็จสิ้น,931.0,ราษฎร์บูรณะ
+2026-R4CWX7,2026-08-29 16:32:35.595582,Congestion,4 Traffic jam,4 Traffic jam,0,13.7889,100.57452,กำลังดำเนินการ,,ห้วยขวาง
+2026-UP3F8L,2026-08-29 16:36:15.361337,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.78782,100.57398,เสร็จสิ้น,24193.0,ดินแดง
+2026-92PWJX,2026-08-29 16:41:55.506794,Congestion,4 Traffic jam,4 Traffic jam,0,13.76686,100.50112,เสร็จสิ้น,8227.0,พระนคร
+2026-92964X,2026-08-29 16:49:10.920998,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.75214,100.44453,กำลังดำเนินการ,,ตลิ่งชัน
+2026-ZCCB7R,2026-08-29 16:54:31.242810,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.75969,100.49923,กำลังดำเนินการ,,พระนคร
+2026-6P9DLL,2026-08-29 16:59:04.074285,Congestion,4 Traffic jam,4 Traffic jam,0,13.72258,100.45741,กำลังดำเนินการ,,ภาษีเจริญ
+2026-MY8TV2,2026-08-29 16:59:27.845725,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.71334,100.47852,กำลังดำเนินการ,,ธนบุรี
+2026-FCAN8H,2026-08-29 17:01:05.723148,Congestion,4 Traffic jam,4 Traffic jam,0,13.8193,100.53225,เสร็จสิ้น,2749.0,บางซื่อ
+2026-WYPJH3,2026-08-29 17:04:09.755750,Congestion,4 Traffic jam,4 Traffic jam,0,13.72226,100.73859,กำลังดำเนินการ,161.0,ลาดกระบัง
+2026-JRHNEV,2026-08-29 17:06:26.716633,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.78089,100.43194,เสร็จสิ้น,96.0,ตลิ่งชัน
+2026-FX2GXL,2026-08-29 17:13:38.437377,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.76914,100.64735,กำลังดำเนินการ,,บางกะปิ
+2026-MGGFYT,2026-08-29 17:16:59.948641,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73083,100.47166,กำลังดำเนินการ,,บางกอกใหญ่
+2026-Y9NBCU,2026-08-29 17:25:42.284265,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.7444,100.50717,เสร็จสิ้น,5655.0,สัมพันธวงศ์
+2026-RWXB9J,2026-08-29 17:27:34.202644,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.78271,100.49153,กำลังดำเนินการ,2452.0,บางพลัด
+2026-3FKC6K,2026-08-29 17:29:34.245323,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.81195,100.6603,กำลังดำเนินการ,42.0,บึงกุ่ม
+2026-VFTJKP,2026-08-29 17:32:36.950501,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.76491,100.62043,กำลังดำเนินการ,1736.0,วังทองหลาง
+2026-UBF9VL,2026-08-29 17:42:41.166735,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.75076,100.46979,กำลังดำเนินการ,,บางกอกน้อย
+2026-YFAK94,2026-08-29 17:44:06.096155,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.71901,100.4517,เสร็จสิ้น,11576.0,ภาษีเจริญ
+2026-E2EURE,2026-08-29 17:50:22.005893,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.767,100.47182,กำลังดำเนินการ,2428.0,บางกอกน้อย
+2026-J4B2TB,2026-08-29 17:56:51.968729,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.71297,100.46882,กำลังดำเนินการ,3799.0,ธนบุรี
+2026-PLK86X,2026-08-29 18:01:40.984131,Traffic signal,2 Traffic light timing,2 Traffic light timing; 7 Pedestrian crossing problem,0,13.76727,100.53343,กำลังดำเนินการ,6933.0,ราชเทวี
+2026-ML2G8B,2026-08-29 18:12:26.208262,Congestion,4 Traffic jam,4 Traffic jam; 7 Pedestrian crossing problem,0,13.75094,100.51141,เสร็จสิ้น,25768.0,ป้อมปราบศัตรูพ่าย
+2026-8BAKXD,2026-08-29 18:17:06.703118,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.7739,100.53461,เสร็จสิ้น,24274.0,พญาไท
+2026-LFX2YB,2026-08-29 18:23:33.119045,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.66426,100.44207,กำลังดำเนินการ,,บางขุนเทียน
+2026-9G8727,2026-08-29 18:35:50.458761,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.78434,100.68723,กำลังดำเนินการ,2382.0,สะพานสูง
+2026-UAB82M,2026-08-29 18:41:40.667566,Congestion,4 Traffic jam,4 Traffic jam,0,13.72028,100.55986,กำลังดำเนินการ,,คลองเตย
+2026-6G3RJ7,2026-08-29 19:29:05.292248,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.72705,100.54413,เสร็จสิ้น,2217.0,ปทุมวัน
+2026-T8BMLF,2026-08-29 19:41:19.029691,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.74555,100.53556,กำลังดำเนินการ,,ปทุมวัน
+2026-AYW32Y,2026-08-29 20:01:05.638827,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 7 Pedestrian crossing problem,0,13.80359,100.59552,เสร็จสิ้น,12386.0,ลาดพร้าว
+2026-PE4LGP,2026-08-29 20:01:14.075359,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73767,100.56144,กำลังดำเนินการ,2288.0,วัฒนา
+2026-6E4BZY,2026-08-29 20:35:04.396264,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.66362,100.61879,เสร็จสิ้น,5276.0,บางนา
+2026-98YRYJ,2026-08-29 20:35:44.519191,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.77354,100.64646,กำลังดำเนินการ,761.0,บางกะปิ
+2026-9MNMGT,2026-08-29 20:47:15.757688,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.66874,100.51346,เสร็จสิ้น,4083.0,ราษฎร์บูรณะ
+2026-GX2LVG,2026-08-29 21:07:18.295439,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.78906,100.51508,เสร็จสิ้น,1298.0,ดุสิต
+2026-WUG2DN,2026-08-29 21:20:56.126985,Congestion,4 Traffic jam,4 Traffic jam,0,13.81289,100.56307,กำลังดำเนินการ,,จตุจักร
+2026-FGZ87H,2026-08-29 21:22:33.455575,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.77574,100.48378,กำลังดำเนินการ,582.0,บางพลัด
+2026-KPN2H7,2026-08-29 21:49:16.755294,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.73294,100.52891,เสร็จสิ้น,7998.0,ปทุมวัน
+2026-RNWKM9,2026-08-29 22:04:17.573899,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.68599,100.54802,เสร็จสิ้น,2571.0,ยานนาวา
+2026-HBMCEB,2026-08-29 22:41:03.579349,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.6995,100.36142,กำลังดำเนินการ,849.0,หนองแขม
+2026-H3ZDDN,2026-08-29 23:07:03.870790,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74547,100.53549,กำลังดำเนินการ,,ปทุมวัน
+2026-CP4WX2,2026-08-29 23:11:45.287642,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.82239,100.53235,กำลังดำเนินการ,83.0,บางซื่อ
+2026-CUY7KF,2026-08-29 23:27:34.673835,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,1,13.79274,100.49393,กำลังดำเนินการ,,บางพลัด
+2026-LUKC6G,2026-08-30 00:00:28.219501,Congestion,4 Traffic jam,4 Traffic jam,0,13.72435,100.4159,เสร็จสิ้น,2499.0,บางแค
+2026-E2PUCY,2026-08-30 00:05:16.966852,Intersection and crossing,7 Pedestrian crossing problem,"7 Pedestrian crossing problem; 10 Traffic signs, markings, safety equipment",0,13.76828,100.55141,เสร็จสิ้น,1114.0,ดินแดง
+2026-BHNY9K,2026-08-30 00:20:10.970994,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.89451,100.61501,กำลังดำเนินการ,1619.0,สายไหม
+2026-JH6CME,2026-08-30 01:22:42.204144,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.70689,100.41575,กำลังดำเนินการ,22786.0,บางแค
+2026-HFYGXP,2026-08-30 06:12:57.027893,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.77846,100.56674,เสร็จสิ้น,2036.0,ดินแดง
+2026-CCM94P,2026-08-30 06:14:01.398686,Congestion,4 Traffic jam,4 Traffic jam,0,13.69186,100.66206,กำลังดำเนินการ,1886.0,ประเวศ
+2026-828GFT,2026-08-30 07:22:52.234998,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.78375,100.49615,กำลังดำเนินการ,,บางพลัด
+2026-3A3ZGD,2026-08-30 07:25:07.146467,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",1,13.78362,100.49624,กำลังดำเนินการ,,บางพลัด
+2026-MV7BJJ,2026-08-30 07:50:39.356096,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.73259,100.54531,เสร็จสิ้น,1664.0,ปทุมวัน
+2026-MNJYRG,2026-08-30 07:55:04.617786,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.84954,100.82536,กำลังดำเนินการ,,หนองจอก
+2026-ZD4ADT,2026-08-30 08:15:08.042829,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.76538,100.55683,เสร็จสิ้น,3743.0,ดินแดง
+2026-PZLUHN,2026-08-30 08:18:00.998115,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.79934,100.55765,เสร็จสิ้น,1589.0,จตุจักร
+2026-D94DH7,2026-08-30 08:33:08.201370,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.79163,100.49235,กำลังดำเนินการ,,บางพลัด
+2026-RVJF7U,2026-08-30 08:34:52.583602,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,1,13.7925,100.48607,กำลังดำเนินการ,,บางพลัด
+2026-J7M8D9,2026-08-30 08:38:41.833725,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.78737,100.48644,กำลังดำเนินการ,,บางพลัด
+2026-NEETLT,2026-08-30 08:43:32.268798,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,1,13.79612,100.49584,กำลังดำเนินการ,,บางพลัด
+2026-7Z74CZ,2026-08-30 09:11:42.762171,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73329,100.58825,กำลังดำเนินการ,,วัฒนา
+2026-XWDJTM,2026-08-30 09:13:59.464046,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.7687,100.80182,เสร็จสิ้น,4276.0,ลาดกระบัง
+2026-RJ9GLD,2026-08-30 09:16:45.972085,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.81148,100.56439,กำลังดำเนินการ,358.0,จตุจักร
+2026-4ZL9TR,2026-08-30 09:28:08.368832,Congestion,4 Traffic jam,4 Traffic jam,0,13.82172,100.53256,เสร็จสิ้น,8780.0,บางซื่อ
+2026-2ZGEAZ,2026-08-30 09:53:51.392693,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.82645,100.80957,เสร็จสิ้น,3080.0,หนองจอก
+2026-KNVVPR,2026-08-30 10:08:38.783562,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.67426,100.51341,เสร็จสิ้น,9874.0,ราษฎร์บูรณะ
+2026-MKJ3RE,2026-08-30 10:19:48.933020,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73249,100.56508,กำลังดำเนินการ,1314.0,คลองเตย
+2026-E9XHGF,2026-08-30 10:36:45.704487,Congestion,4 Traffic jam,4 Traffic jam; 7 Pedestrian crossing problem,0,13.72577,100.59607,กำลังดำเนินการ,1405.0,วัฒนา
+2026-LBJ4YW,2026-08-30 10:38:17.888020,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.83938,100.55219,กำลังดำเนินการ,,จตุจักร
+2026-DFZ2PZ,2026-08-30 10:59:15.509819,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.8033,100.57832,เสร็จสิ้น,14484.0,จตุจักร
+2026-UVNFYW,2026-08-30 11:01:25.226538,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.71019,100.53032,กำลังดำเนินการ,646.0,สาทร
+2026-KN9KDF,2026-08-30 11:10:41.298343,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.85236,100.67398,กำลังดำเนินการ,1371.0,คลองสามวา
+2026-TRWFW8,2026-08-30 11:13:06.901463,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.81819,100.58545,เสร็จสิ้น,86260.0,จตุจักร
+2026-PZK7T8,2026-08-30 11:17:24.588759,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.87999,100.59859,เสร็จสิ้น,31916.0,บางเขน
+2026-MZBTA7,2026-08-30 11:18:48.598846,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.73337,100.56539,เสร็จสิ้น,4253.0,คลองเตย
+2026-PCNCJX,2026-08-30 11:21:14.827631,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.89789,100.66168,กำลังดำเนินการ,,สายไหม
+2026-AF2HWE,2026-08-30 11:25:38.952050,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.85496,100.85485,เสร็จสิ้น,11419.0,หนองจอก
+2026-GP2YMH,2026-08-30 11:37:50.836988,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 7 Pedestrian crossing problem,0,13.69898,100.4991,กำลังดำเนินการ,1338.0,บางคอแหลม
+2026-8FJPKG,2026-08-30 11:38:54.247961,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.70605,100.52669,กำลังดำเนินการ,,สาทร
+2026-NFKLHJ,2026-08-30 11:48:05.362864,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.87918,100.62919,กำลังดำเนินการ,,บางเขน
+2026-RZTURE,2026-08-30 11:50:33.245959,Traffic signal,1 Faulty traffic light,1 Faulty traffic light,0,13.85305,100.81884,เสร็จสิ้น,1780.0,หนองจอก
+2026-8UWKR8,2026-08-30 12:10:39.007091,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.76812,100.6147,กำลังดำเนินการ,,วังทองหลาง
+2026-MBJLGU,2026-08-30 13:02:37.465325,Congestion,4 Traffic jam,4 Traffic jam,0,13.7582,100.54619,กำลังดำเนินการ,1599.0,ราชเทวี
+2026-8F2PL7,2026-08-30 13:36:29.661478,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.70662,100.60038,กำลังดำเนินการ,1214.0,คลองเตย
+2026-HJCNCM,2026-08-30 13:44:46.539855,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73424,100.52759,กำลังดำเนินการ,,ปทุมวัน
+2026-AYBU6R,2026-08-30 13:46:48.189724,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.76072,100.55443,กำลังดำเนินการ,,ดินแดง
+2026-79ZB44,2026-08-30 14:08:14.791624,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.92411,100.684,เสร็จสิ้น,2557.0,สายไหม
+2026-RLP8WP,2026-08-30 14:17:08.917483,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73366,100.58473,เสร็จสิ้น,12942.0,วัฒนา
+2026-7FFUXG,2026-08-30 14:24:55.652894,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.67082,100.5933,กำลังดำเนินการ,2644.0,บางนา
+2026-MWKUAR,2026-08-30 14:33:05.367552,Congestion,4 Traffic jam,4 Traffic jam,0,13.8345,100.66666,กำลังดำเนินการ,,คันนายาว
+2026-ZFLDMZ,2026-08-30 14:35:35.424284,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.74903,100.56311,กำลังดำเนินการ,,ราชเทวี
+2026-CPNG8W,2026-08-30 14:58:47.992866,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",1,13.67088,100.59338,กำลังดำเนินการ,2609.0,บางนา
+2026-C7XBUM,2026-08-30 20:31:42.482095,Congestion,4 Traffic jam,4 Traffic jam,0,13.85999,100.70408,เสร็จสิ้น,2570.0,คลองสามวา
+2026-YGMACX,2026-08-30 21:36:26.097152,Congestion,4 Traffic jam,4 Traffic jam,0,13.78053,100.33892,เสร็จสิ้น,10929.0,ทวีวัฒนา
+2026-8FHT34,2026-08-30 21:59:11.655144,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.91023,100.58174,เสร็จสิ้น,4945.0,ดอนเมือง
+2026-8VG92L,2026-08-31 00:41:09.259749,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams; 6 Intersection or U-turn problem,0,13.75126,100.59362,กำลังดำเนินการ,,ห้วยขวาง
+2026-WVB4KA,2026-08-31 04:44:32.289558,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.69989,100.49417,เสร็จสิ้น,24769.0,บางคอแหลม
+2026-P6M4RK,2026-08-31 07:26:57.222815,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74145,100.448,กำลังดำเนินการ,,ตลิ่งชัน
+2026-2MJ26E,2026-08-31 07:54:03.421395,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.67668,100.60833,เสร็จสิ้น,5095.0,บางนา
+2026-GF92LG,2026-08-31 08:15:01.597997,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.80077,100.63398,กำลังดำเนินการ,,บางกะปิ
+2026-4E3GEK,2026-08-31 08:33:36.415469,Congestion,4 Traffic jam,4 Traffic jam,0,13.8926,100.69609,กำลังดำเนินการ,,คลองสามวา
+2026-7JHKFY,2026-08-31 08:33:46.467453,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.76035,100.56101,กำลังดำเนินการ,24.0,ดินแดง
+2026-URNVKJ,2026-08-31 08:34:21.759601,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.76035,100.56101,กำลังดำเนินการ,25.0,ดินแดง
+2026-F4KP2C,2026-08-31 09:38:50.687844,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.75135,100.52952,กำลังดำเนินการ,,ราชเทวี
+2026-R9LKE9,2026-08-31 09:57:53.311655,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.79461,100.63333,เสร็จสิ้น,13271.0,บางกะปิ
+2026-6XJAZP,2026-08-31 10:44:17.817476,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.8737,100.5965,เสร็จสิ้น,4467.0,บางเขน
+2026-XMH9CY,2026-08-31 11:02:10.956696,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.72312,100.48652,กำลังดำเนินการ,,ธนบุรี
+2026-XNPTXX,2026-08-31 11:32:10.167844,Congestion,4 Traffic jam,4 Traffic jam,0,13.62658,100.45898,เสร็จสิ้น,1634.0,บางขุนเทียน
+2026-PERUBL,2026-08-31 11:49:43.721467,Congestion,4 Traffic jam,4 Traffic jam,0,13.7816,100.60595,เสร็จสิ้น,1697.0,วังทองหลาง
+2026-KLWFKE,2026-08-31 12:05:36.635451,Traffic signal,1 Faulty traffic light,1 Faulty traffic light; 7 Pedestrian crossing problem,0,13.75939,100.54109,เสร็จสิ้น,10111.0,ราชเทวี
+2026-X7LADL,2026-08-31 12:12:18.508236,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.70669,100.48269,เสร็จสิ้น,31542.0,ธนบุรี
+2026-ZJYAZG,2026-08-31 12:35:38.397948,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73845,100.55823,กำลังดำเนินการ,,คลองเตย
+2026-MJRZNP,2026-08-31 12:37:04.624241,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.83279,100.57127,กำลังดำเนินการ,123.0,จตุจักร
+2026-NJ374D,2026-08-31 13:02:19.639013,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.69639,100.59957,กำลังดำเนินการ,141.0,พระโขนง
+2026-G6TDGL,2026-08-31 13:08:43.494731,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.6132,100.51017,เสร็จสิ้น,180.0,ทุ่งครุ
+2026-FWLPYA,2026-08-31 13:09:49.511111,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.69001,100.60449,กำลังดำเนินการ,18.0,พระโขนง
+2026-4WFNLZ,2026-08-31 13:24:22.566662,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.64309,100.4423,เสร็จสิ้น,2937.0,บางขุนเทียน
+2026-WG2HT6,2026-08-31 13:59:12.518714,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.7243,100.57936,กำลังดำเนินการ,,วัฒนา
+2026-TNUHA3,2026-08-31 14:01:35.621831,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.70904,100.59962,กำลังดำเนินการ,,วัฒนา
+2026-VKU4HP,2026-08-31 14:07:14.720819,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.77467,100.48089,เสร็จสิ้น,12594.0,บางพลัด
+2026-NEZTFP,2026-08-31 14:09:19.470988,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73743,100.66257,กำลังดำเนินการ,1170.0,ประเวศ
+2026-9TF8Z8,2026-08-31 14:11:44.714622,Traffic signal,3 Request for new traffic light,3 Request for new traffic light,0,13.75213,100.63466,กำลังดำเนินการ,6835.0,บางกะปิ
+2026-HV249E,2026-08-31 14:12:41.434494,Congestion,4 Traffic jam,"4 Traffic jam; 5 Road works or closure causing jams; 10 Traffic signs, markings, safety equipment",0,13.77585,100.4565,กำลังดำเนินการ,,ตลิ่งชัน
+2026-BCGVTY,2026-08-31 14:37:13.553539,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.8522,100.67304,กำลังดำเนินการ,79.0,คันนายาว
+2026-LLF2W2,2026-08-31 14:43:29.816915,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.77908,100.53018,เสร็จสิ้น,1328.0,พญาไท
+2026-XW2MXL,2026-08-31 14:49:14.285810,Congestion,4 Traffic jam,4 Traffic jam,0,13.8452,100.56543,เสร็จสิ้น,17791.0,จตุจักร
+2026-GWXFR2,2026-08-31 14:51:29.829077,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.82425,100.54834,กำลังดำเนินการ,,จตุจักร
+2026-HF8TVK,2026-08-31 14:52:59.311518,Congestion,4 Traffic jam,4 Traffic jam,1,13.84522,100.56545,เสร็จสิ้น,17787.0,จตุจักร
+2026-4XKY7K,2026-08-31 15:07:25.315888,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.75524,100.62658,กำลังดำเนินการ,,บางกะปิ
+2026-7TDHNA,2026-08-31 15:08:41.706389,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.79752,100.45022,กำลังดำเนินการ,1619.0,ตลิ่งชัน
+2026-2K6BLE,2026-08-31 15:20:22.300873,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73298,100.37217,กำลังดำเนินการ,,บางแค
+2026-HVH7J9,2026-08-31 15:47:17.090604,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73247,100.37219,กำลังดำเนินการ,,บางแค
+2026-87LLA6,2026-08-31 15:52:01.302402,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.7664,100.47742,กำลังดำเนินการ,1015.0,บางกอกน้อย
+2026-J8GRCC,2026-08-31 15:52:01.521753,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.76765,100.63275,เสร็จสิ้น,322.0,บางกะปิ
+2026-9MG83J,2026-08-31 15:52:10.480567,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.73295,100.3722,กำลังดำเนินการ,,บางแค
+2026-L2MKF4,2026-08-31 15:55:54.571387,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.72083,100.77614,เสร็จสิ้น,3882.0,ลาดกระบัง
+2026-TAVNUH,2026-08-31 16:08:12.578326,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.75596,100.49442,เสร็จสิ้น,29815.0,พระนคร
+2026-J8ZZGZ,2026-08-31 16:09:35.098073,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.6217,100.50858,กำลังดำเนินการ,,ทุ่งครุ
+2026-CMPZ7K,2026-08-31 16:09:55.812747,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.75723,100.5001,กำลังดำเนินการ,,พระนคร
+2026-M6JTP8,2026-08-31 16:13:13.162420,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 10 Traffic signs, markings, safety equipment",0,13.77436,100.54252,เสร็จสิ้น,989.0,พญาไท
+2026-37JH6N,2026-08-31 16:21:30.800980,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 7 Pedestrian crossing problem; 10 Traffic signs, markings, safety equipment",0,13.71074,100.42082,เสร็จสิ้น,84551.0,บางแค
+2026-7C6YUL,2026-08-31 16:24:14.492388,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.59468,100.48978,กำลังดำเนินการ,281.0,ทุ่งครุ
+2026-PYLJVU,2026-08-31 16:29:32.833022,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.78943,100.70322,เสร็จสิ้น,4040.0,สะพานสูง
+2026-UJFGB9,2026-08-31 16:36:07.471853,Congestion,4 Traffic jam,4 Traffic jam,0,13.76619,100.5523,เสร็จสิ้น,86052.0,ดินแดง
+2026-2XMALX,2026-08-31 16:38:32.589571,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.75973,100.59584,กำลังดำเนินการ,8816.0,ห้วยขวาง
+2026-RUXZKD,2026-08-31 16:40:39.244786,Congestion,4 Traffic jam,4 Traffic jam,1,13.7482,100.60239,กำลังดำเนินการ,,บางกะปิ
+2026-ENJ2C6,2026-08-31 16:41:25.234333,Congestion,4 Traffic jam,4 Traffic jam,0,13.73097,100.36791,กำลังดำเนินการ,,บางแค
+2026-LCMP7H,2026-08-31 16:44:20.221929,Congestion,4 Traffic jam,4 Traffic jam,1,13.7482,100.60239,กำลังดำเนินการ,,บางกะปิ
+2026-DMCHEP,2026-08-31 16:50:20.842897,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,1,13.73685,100.62145,กำลังดำเนินการ,,สวนหลวง
+2026-ZMNVN3,2026-08-31 17:12:28.726500,Traffic signal,2 Traffic light timing,2 Traffic light timing,0,13.80594,100.71316,กำลังดำเนินการ,,มีนบุรี
+2026-CFVGYD,2026-08-31 17:13:05.712852,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.85612,100.69311,กำลังดำเนินการ,,คลองสามวา
+2026-CVYX8D,2026-08-31 17:14:24.406810,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem; 8 Red-light running,0,13.65632,100.64263,กำลังดำเนินการ,,บางนา
+2026-Y7HNXD,2026-08-31 17:15:56.756072,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.75787,100.50138,กำลังดำเนินการ,,พระนคร
+2026-PNV2RL,2026-08-31 17:18:31.485497,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.72073,100.68982,กำลังดำเนินการ,,ประเวศ
+2026-H848NF,2026-08-31 17:18:59.800646,Intersection and crossing,6 Intersection or U-turn problem,"6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.70641,100.59172,กำลังดำเนินการ,3960.0,คลองเตย
+2026-FXVNTX,2026-08-31 17:23:47.070724,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.68815,100.65794,เสร็จสิ้น,327.0,ประเวศ
+2026-H7GXEA,2026-08-31 17:32:08.807749,Congestion,4 Traffic jam,4 Traffic jam,0,13.72808,100.52843,เสร็จสิ้น,24358.0,บางรัก
+2026-HDJRBT,2026-08-31 17:32:29.265340,Blocked road,9 Parked vehicle or object blocking the road,"9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.723,100.5148,เสร็จสิ้น,6003.0,บางรัก
+2026-AEWLD2,2026-08-31 17:33:20.050371,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.77775,100.67495,เสร็จสิ้น,5203.0,สะพานสูง
+2026-THJXPW,2026-08-31 17:38:36.394814,Traffic signal,2 Traffic light timing,2 Traffic light timing; 4 Traffic jam; 6 Intersection or U-turn problem,0,13.7372,100.62829,กำลังดำเนินการ,,สวนหลวง
+2026-ZYW3RU,2026-08-31 17:44:29.735501,Congestion,4 Traffic jam,4 Traffic jam,1,13.73635,100.63427,กำลังดำเนินการ,,สวนหลวง
+2026-7CENG8,2026-08-31 18:00:29.231169,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem,0,13.73243,100.6998,กำลังดำเนินการ,,ประเวศ
+2026-BRHLD3,2026-08-31 18:06:00.670800,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.71427,100.64804,กำลังดำเนินการ,,สวนหลวง
+2026-XLJ9GX,2026-08-31 18:12:37.699470,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.7007,100.50087,เสร็จสิ้น,847.0,บางคอแหลม
+2026-JUJ9YV,2026-08-31 18:15:20.868087,Intersection and crossing,8 Red-light running,8 Red-light running,0,13.76663,100.64793,เสร็จสิ้น,3626.0,บางกะปิ
+2026-LZA9L3,2026-08-31 18:15:28.333663,Congestion,4 Traffic jam,4 Traffic jam; 6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.70534,100.34327,กำลังดำเนินการ,,หนองแขม
+2026-JNMEMK,2026-08-31 18:26:27.504637,Intersection and crossing,7 Pedestrian crossing problem,"7 Pedestrian crossing problem; 10 Traffic signs, markings, safety equipment",0,13.69269,100.34179,กำลังดำเนินการ,40053.0,หนองแขม
+2026-XC3CMR,2026-08-31 18:32:33.639136,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.7267,100.49245,เสร็จสิ้น,9606.0,ธนบุรี
+2026-322W83,2026-08-31 18:33:11.942667,Congestion,5 Road works or closure causing jams,5 Road works or closure causing jams; 9 Parked vehicle or object blocking the road,0,13.82376,100.51445,กำลังดำเนินการ,,บางซื่อ
+2026-9WBTZY,2026-08-31 18:35:32.742361,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.75866,100.52467,เสร็จสิ้น,4664.0,ราชเทวี
+2026-NZMXKM,2026-08-31 18:49:57.727756,Traffic signal,2 Traffic light timing,2 Traffic light timing; 7 Pedestrian crossing problem; 8 Red-light running,0,13.72884,100.52827,กำลังดำเนินการ,2649.0,บางรัก
+2026-RHHVGB,2026-08-31 18:53:44.254240,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.66318,100.50736,เสร็จสิ้น,3768.0,ราษฎร์บูรณะ
+2026-A7WNYW,2026-08-31 18:57:06.914300,Congestion,4 Traffic jam,4 Traffic jam; 9 Parked vehicle or object blocking the road,0,13.82408,100.55367,กำลังดำเนินการ,,จตุจักร
+2026-AFZTJL,2026-08-31 18:59:28.283377,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.67045,100.69529,กำลังดำเนินการ,2649.0,ประเวศ
+2026-DD44CJ,2026-08-31 19:05:14.671185,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.75336,100.43037,กำลังดำเนินการ,,ตลิ่งชัน
+2026-FDDHU8,2026-08-31 19:06:13.550237,Traffic signal,3 Request for new traffic light,3 Request for new traffic light; 4 Traffic jam,0,13.84024,100.69648,เสร็จสิ้น,32721.0,คลองสามวา
+2026-L9MJW9,2026-08-31 19:07:33.857697,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.84425,100.60102,กำลังดำเนินการ,818.0,ลาดพร้าว
+2026-6HPTLG,2026-08-31 19:08:08.190741,Congestion,4 Traffic jam,4 Traffic jam,0,13.59041,100.38813,กำลังดำเนินการ,8679.0,บางขุนเทียน
+2026-UEWWW4,2026-08-31 19:09:30.262376,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.82632,100.58326,กำลังดำเนินการ,,จตุจักร
+2026-MPW74N,2026-08-31 19:16:13.027503,Congestion,4 Traffic jam,4 Traffic jam,0,13.68899,100.6247,เสร็จสิ้น,2211.0,พระโขนง
+2026-Y6EBHT,2026-08-31 19:16:19.902124,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73434,100.37253,กำลังดำเนินการ,,บางแค
+2026-9W4AXK,2026-08-31 19:46:36.524975,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.73209,100.37218,กำลังดำเนินการ,,บางแค
+2026-ZKJPTJ,2026-08-31 20:01:00.172552,Congestion,4 Traffic jam,4 Traffic jam,0,13.72748,100.52767,กำลังดำเนินการ,,บางรัก
+2026-VBBTGT,2026-08-31 20:17:28.885643,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem,0,13.77953,100.44277,กำลังดำเนินการ,1309.0,ตลิ่งชัน
+2026-XYGUBZ,2026-08-31 20:20:38.603348,Signs and markings,"10 Traffic signs, markings, safety equipment","10 Traffic signs, markings, safety equipment",0,13.7174,100.66052,เสร็จสิ้น,2634.0,ประเวศ
+2026-WY8XR9,2026-08-31 20:25:14.326431,Congestion,4 Traffic jam,4 Traffic jam,0,13.79134,100.35318,เสร็จสิ้น,11007.0,ทวีวัฒนา
+2026-UR99TK,2026-08-31 20:28:54.168077,Traffic signal,2 Traffic light timing,2 Traffic light timing; 3 Request for new traffic light; 6 Intersection or U-turn problem; 7 Pedestrian crossing problem,0,13.60543,100.50689,เสร็จสิ้น,6868.0,ทุ่งครุ
+2026-M2F6HR,2026-08-31 20:29:25.415848,Congestion,4 Traffic jam,"4 Traffic jam; 6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road; 10 Traffic signs, markings, safety equipment",0,13.60542,100.50689,กำลังดำเนินการ,,ทุ่งครุ
+2026-3J9Z2A,2026-08-31 20:59:46.862380,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.75988,100.46744,กำลังดำเนินการ,,บางกอกน้อย
+2026-WR2CZH,2026-08-31 21:29:57.597259,Congestion,4 Traffic jam,4 Traffic jam; 5 Road works or closure causing jams,0,13.74226,100.67517,เสร็จสิ้น,13776.0,สะพานสูง
+2026-7NH7AK,2026-08-31 21:35:10.401354,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.80849,100.82324,กำลังดำเนินการ,742.0,หนองจอก
+2026-VD73EK,2026-08-31 21:36:24.825119,Intersection and crossing,7 Pedestrian crossing problem,7 Pedestrian crossing problem,0,13.75842,100.77628,กำลังดำเนินการ,2218.0,ลาดกระบัง
+2026-8WPTTE,2026-08-31 22:11:04.027165,Intersection and crossing,6 Intersection or U-turn problem,6 Intersection or U-turn problem; 9 Parked vehicle or object blocking the road,0,13.81355,100.70206,กำลังดำเนินการ,338.0,มีนบุรี
+2026-Z3W2X9,2026-08-31 23:44:24.419090,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.7974,100.62094,กำลังดำเนินการ,,วังทองหลาง
+2026-VM6TPN,2026-08-31 23:53:47.394306,Blocked road,9 Parked vehicle or object blocking the road,9 Parked vehicle or object blocking the road,0,13.74226,100.5229,กำลังดำเนินการ,,ปทุมวัน
