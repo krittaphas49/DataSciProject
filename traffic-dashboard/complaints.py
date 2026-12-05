@@ -9,7 +9,7 @@ from statistics import median
 
 import plotly.graph_objects as go
 from dash import dcc, html
-from analysis import BANGKOK, INVENTORY, ROOT, STUDY_START, STUDY_END
+from analysis import BANGKOK, INVENTORY, ROOT, STUDY_START, STUDY_END, selected_day
 
 RADIUS_M = 500
 TRAFFY_PATH = ROOT / "data/traffic_complaints_2026-08-25_to_31.csv"
@@ -112,8 +112,6 @@ def load():
 def layout():
     return html.Section([
         html.Div([
-            dcc.RadioItems([ALL, "Weekdays", "Weekends"], ALL, id="report-days",
-                           inline=True, className="segments"),
             dcc.Checklist([{"label": "Hide repeated text", "value": "Exclude repeated text"}],
                           [], id="report-repeat"),
         ], className="report-filters"),
@@ -171,7 +169,7 @@ def geography(rows):
 
 
 def render(rows, day, mode, hour_category, status_filter, table):
-    rows=[r for r in rows if day==ALL or (day=="Weekends")==(datetime.fromisoformat(r["time"]).weekday()>=5)]
+    rows=[r for r in rows if day == ALL or selected_day(datetime.fromisoformat(r["time"]), day)]
     signals=[r for r in rows if r["category"] in SIGNALS]
     progress=sum(r["status"]=="In progress" for r in rows)
     durations=[r["days"] for r in rows if r["days"] is not None]

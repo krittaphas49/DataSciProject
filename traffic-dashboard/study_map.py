@@ -30,14 +30,30 @@ def location_options(group, district=DISTRICTS):
             [{"label": f"{c['name']} · #{c['id']}", "value": c['id']} for c in cams])
 
 
-def range_inputs(label, options, first, last, suffix):
+def range_inputs(unit, options, first, last):
     return html.Div([
         html.Div([html.Label(title, htmlFor=field), dcc.Dropdown(
             options, value, id=field, searchable=False, clearable=False)])
         for title, field, value in [
-            ("From " + label, "map-start-" + suffix, first),
-            ("Through " + label, "map-end-" + suffix, last)]
-    ], className="map-range-inputs", id="map-" + suffix + "-range", hidden=True)
+            ("From " + unit, "map-start-" + unit, first),
+            ("Through " + unit, "map-end-" + unit, last)]
+    ], className="map-range-inputs", id=f"map-{unit}-range", hidden=True)
+
+
+def filter_popup(label, unit, summary, choices, fields):
+    return html.Details([
+        html.Summary([html.Span(label, className="map-filter-label"),
+                      html.Span([html.Span(summary, id=f"map-{unit}-summary"),
+                                 html.I(className="filter-chevron", **{"aria-hidden": "true"})],
+                                className="map-filter-value")]),
+        html.Div([
+            html.Div([html.Strong(f"Choose {label.lower()}"),
+                      html.Button("Done", type="button", className="map-filter-done")],
+                     className="map-filter-head"),
+            choices, fields,
+            html.Small(id=f"map-{unit}-hint", className="map-filter-hint")
+        ], className="map-filter-popup")
+    ], id=f"map-{unit}-filter", className="map-filter")
 
 
 def layout():
@@ -46,12 +62,12 @@ def layout():
             html.Div([html.Span("Show"), dcc.RadioItems(
                 [{"label": label, "value": key} for key, label in LAYER_LABELS.items()],
                 TRAFFIC, id="map-layer", className="segments", inline=True)]),
-            html.Div([html.Span("Dates"), dcc.RadioItems(["All days", "Date range"], "All days",
-                id="map-days", inline=True, className="segments"),
-                range_inputs("date", DATE_OPTIONS, DAYS[0].isoformat(), DAYS[-1].isoformat(), "date")]),
-            html.Div([html.Span("Hours"), dcc.RadioItems([ALL_HOURS, RUSH, OFF, CUSTOM], ALL_HOURS,
-                id="map-period", inline=True, className="segments"),
-                range_inputs("hour", HOUR_OPTIONS, HOURS[0], HOURS[-1], "hour")])
+            filter_popup("Dates", "date", "All days",
+                         dcc.RadioItems(["All days", "Date range"], "All days", id="map-days", className="segments"),
+                         range_inputs("date", DATE_OPTIONS, DAYS[0].isoformat(), DAYS[-1].isoformat())),
+            filter_popup("Hours", "hour", "All hours",
+                         dcc.RadioItems([ALL_HOURS, RUSH, OFF, CUSTOM], ALL_HOURS, id="map-period", className="segments"),
+                         range_inputs("hour", HOUR_OPTIONS, HOURS[0], HOURS[-1]))
         ], className="map-toolbar"),
         html.Details([
             html.Summary([html.Strong("Location & cameras"), html.Small(id="map-selection")]),

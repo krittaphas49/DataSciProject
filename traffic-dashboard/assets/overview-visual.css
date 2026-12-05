@@ -56,3 +56,35 @@
 @media(max-width:1050px){#overview-page .sketch-overview {grid-template-columns:repeat(2,minmax(0,1fr))}#overview-page .comparison-mini {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);column-gap:24px}#overview-page .comparison-mini h3 {grid-column:1/-1}#overview-page .comparison-mini #ratio-compare {border:0;margin-bottom:0}}
 @media(max-width:860px){#overview-page .coverage-hero {grid-template-columns:1fr}.rank-columns,.rank-visual li {gap:8px}}
 @media(max-width:650px){#overview-page .sketch-overview,.guide-examples {grid-template-columns:1fr}#overview-page .comparison-mini {display:block}#overview-page .sketch-overview li {padding:7px 0}.rank-columns {display:none}.rank-visual li {grid-template-columns:20px minmax(0,1fr) auto;gap:8px}.rank-bars {grid-column:2/4;grid-row:2}.rank-ratio {grid-row:1;grid-column:3}.rank-visual li {padding:12px 2px}.rank-number {align-self:start}.rank-toolbar .legend {font-size:12px}#overview-page .camera-figure {gap:14px}}
+
+#overview-page .coverage-hero {
+  grid-template-columns: minmax(200px, .85fr) minmax(0, 1.65fr);
+  gap: clamp(18px, 3vw, 42px);
+  padding: clamp(18px, 2vw, 30px);
+  background: linear-gradient(105deg, #eff7f2 0, #fff 55%);
+  border: 1px solid #dce7df;
+}
+#overview-page .scope-main {display:block}
+#overview-page .scope-main h2 {font-size:clamp(20px,2vw,26px)}
+#overview-page .scope-number {margin:10px 0 2px; gap:8px}
+#overview-page .scope-number strong {font-size:clamp(46px,4vw,62px); color:#287d61}
+#overview-page .scope-number span {font-size:15px; letter-spacing:0}
+#overview-page .scope-main p {font-size:14px; color:var(--ink); margin:0 0 8px}
+#overview-page .scope-main small, .coverage-grid-key small {font-size:11px; color:var(--muted)}
+#overview-page .camera-figure {display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(14px,2vw,28px); padding:0; border:0}
+.coverage-grid-key {text-align:center}
+.coverage-grid-key small {display:block; margin-top:5px}
+#overview-page .camera-matrix {width:clamp(100px,8.4vw,125px)}
+#overview-page .camera-figure ul {display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0}
+#overview-page .camera-figure li {grid-template-columns:12px 1fr; gap:1px 7px; padding:8px 10px; border:1px solid #e1e8e1; border-radius:9px; background:#fff}
+#overview-page .camera-figure li b {font-size:20px; line-height:1.1}
+#overview-page .camera-figure li span {grid-column:1/-1; color:#4f5e55; font-size:12px}
+@media(max-width:950px) {
+  #overview-page .coverage-hero {grid-template-columns:1fr}
+}
+@media(max-width:500px) {
+  #overview-page .camera-figure {gap:12px}
+  #overview-page .camera-matrix {width:90px;gap:2px}
+  #overview-page .camera-figure li {padding:6px}
+  #overview-page .camera-figure li span {font-size:11px}
+}

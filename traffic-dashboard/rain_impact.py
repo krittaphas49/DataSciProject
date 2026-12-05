@@ -7,7 +7,7 @@ from statistics import mean
 import plotly.graph_objects as go
 from dash import dcc, html
 
-from analysis import ADAPT, NON, INVENTORY, SIGNAL_TRAFFIC
+from analysis import ADAPT, NON, INVENTORY, SIGNAL_TRAFFIC, selected_day
 
 GROUPS = (ADAPT, NON)
 ALL = "All signal groups"
@@ -35,10 +35,6 @@ class Pair:
     dry: float
     rain: float
     dry_hours: int = 0
-
-
-def selected_day(t, day):
-    return day == "All days" or (day == "Weekends") == (t.weekday() >= 5)
 
 
 def rush(hour):
@@ -271,7 +267,7 @@ def render(result, groups, upload, day):
     method = [
         html.Summary("How the comparisons work"),
         html.P("One camera-hour is one hour of traffic readings from one camera. Busy means the camera rated traffic moderate or heavy. A dry hour has 0 mm of rain at its gauge. A rainy hour has more than 0 mm."),
-        html.P("Each rainy hour is compared with dry hours at the same camera and clock hour. Weekdays are matched to weekdays, and weekends to weekends. Each camera counts equally. A rise from 20% to 30% is 10 percentage points."),
+        html.P("Each rainy hour is compared with dry hours on other dates in the study week, at the same camera and clock hour. Weekdays are matched to weekdays, and weekends to weekends. Each camera counts equally. A rise from 20% to 30% is 10 percentage points."),
         html.P("The timeline includes rain starting after two dry hours, with readings from two hours before through four hours after. A storm observed at several cameras counts once per camera. Other changes during the week may also affect traffic.")
     ]
     if total["dry"] and total["gap"] is not None:

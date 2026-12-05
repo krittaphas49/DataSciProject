@@ -80,14 +80,25 @@ STUDY_END = max(t for _, t, _ in ALL_ROWS) + timedelta(hours=1)
 
 
 RUSH_HOURS = frozenset((*range(7, 10), *range(16, 20)))
+DAY_PRESETS = ("All days", "Weekdays", "Weekends")
+
+
+def selected_day(stamp, day):
+    """Match a Bangkok-local observation to a day preset or an ISO calendar date."""
+    if day == "All days":
+        return True
+    if day == "Weekdays":
+        return stamp.weekday() < 5
+    if day == "Weekends":
+        return stamp.weekday() >= 5
+    return stamp.date().isoformat() == day
 
 
 def summarize(day):
     periods = defaultdict(lambda: [[], []])
     hours = defaultdict(list)
     for cam, time, value in ROWS:
-        weekend = time.weekday() >= 5
-        if (day == "Weekdays" and weekend) or (day == "Weekends" and not weekend):
+        if not selected_day(time, day):
             continue
         peak = time.hour in RUSH_HOURS
         periods[cam][int(peak)].append(value)

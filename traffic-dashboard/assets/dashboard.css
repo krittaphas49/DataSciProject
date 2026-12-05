@@ -180,6 +180,12 @@ body {background:#e3e5e2;font-family:Inter,-apple-system,BlinkMacSystemFont,"Seg
 .topbar {background:transparent;border:0;padding:24px 28px 26px;min-height:100px}
 .topbar h1 {font-size:32px;font-weight:550;letter-spacing:-1.3px}
 .date {background:white;padding:12px 15px;border-radius:14px;font-size:12px;color:#3e4942}
+.study-date-picker {display:flex; align-items:center; gap:10px; max-width:100%}
+.study-date-picker label {display:inline-flex; align-items:center; gap:5px; color:var(--muted); font-size:13px; white-space:nowrap}
+.study-date-picker .icon {width:16px; height:16px}
+.study-date-picker > div {width:235px; max-width:100%; min-width:0; font-size:13px}
+.study-date-picker:not([hidden]) + .study-period {display:none}
+@media(max-width:550px){.topbar .header-controls{width:100%}.study-date-picker{width:100%}.study-date-picker > div{flex:1}}
 .day {padding:0;border:0;background:white;border-radius:14px}.day>label {display:none}.day>div {width:140px}
 .workspace {max-width:1640px;padding:0 28px 24px}
 .panel,.chart,.card,.rain-kpi {border:1px solid #f6f7f5;border-radius:23px;background:white;box-shadow:0 8px 24px #23332604;padding:24px}
