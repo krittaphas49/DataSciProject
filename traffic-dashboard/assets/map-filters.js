@@ -3,32 +3,48 @@
         day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
     });
 
-    function summarize(days, period, startDate, endDate, startHour, endHour, dateOptions, hourOptions) {
+    function selectedHours(hours, days, dateWindow, swaps) {
+        if (days === "Date range" && dateWindow[0] < dateWindow[1] && swaps % 2 === 1) {
+            return [hours[1], hours[0]];
+        }
+        return hours;
+    }
+
+    function formatHours([start, end]) {
+        const from = String(start).padStart(2, "0") + ":00";
+        const through = String(end).padStart(2, "0") + ":59";
+        return from + (start > end ? " → " : "–") + through;
+    }
+
+    function hourReadout(dragHours, hours, days, dateWindow, swaps) {
+        return formatHours(selectedHours(dragHours ?? hours, days, dateWindow, swaps));
+    }
+
+    function summarize(days, period, dateWindow, hours, swaps, dates, minHour, maxHour) {
         const allDays = days === "All days";
         const customHours = period === "Custom interval";
-        const first = allDays ? dateOptions[0].value : startDate;
-        const last = allDays ? dateOptions[dateOptions.length - 1].value : endDate;
-        const begin = customHours ? startHour : hourOptions[0].value;
-        const finish = customHours ? endHour : hourOptions[hourOptions.length - 1].value;
-        const times = String(begin).padStart(2, "0") + ":00–" + String(finish).padStart(2, "0") + ":59";
-        const invalidHours = customHours && (allDays || first === last) && begin > finish;
+        const first = dates[allDays ? 0 : dateWindow[0]];
+        const last = dates[allDays ? dates.length - 1 : dateWindow[1]];
+        const endpoints = customHours ? selectedHours(hours, days, dateWindow, swaps) : [minHour, maxHour];
+        const times = formatHours(endpoints);
         const windows = {
             "All hours": times, "Rush hour": "07:00–09:59 and 16:00–19:59",
             "Off-peak": "06:00–06:59, 10:00–15:59 and 20:00–21:59"
         };
         const dateText = first > last ? "Check date range" : dateFormat.formatRange(new Date(first), new Date(last));
-        const hourText = invalidHours ? "Check hours" : (customHours || period === "All hours" ? times : period);
+        const hourText = customHours || period === "All hours" ? times : period;
         const dateHint = first > last ? "Choose an end date on or after the start date." : (allDays ? "Full study week" : "");
         let hourHint = windows[period] + " daily · Bangkok time";
         if (customHours) {
-            hourHint = invalidHours ? "Choose an end hour on or after the start hour."
-                : (allDays ? "These hours repeat each day." : "From the first date and hour through the last date and hour.");
+            hourHint = allDays ? "These hours repeat each day." : (first === last ? "Bangkok time" :
+                "From the first date and hour through the last date and hour.");
         }
-        return [allDays, !customHours, dateText, hourText, dateHint, hourHint];
+        return [allDays, !customHours, dateText, hourText, dateHint, hourHint,
+                !customHours || allDays || first === last, endpoints];
     }
 
     window.dash_clientside = window.dash_clientside || {};
-    window.dash_clientside.mapFilters = { summarize };
+    window.dash_clientside.mapFilters = { summarize, hourReadout };
 
     function closePopup(popup) {
         popup.open = false;

@@ -282,22 +282,30 @@ app.clientside_callback(
     Output("map-date-range", "hidden"), Output("map-hour-range", "hidden"),
     Output("map-date-summary", "children"), Output("map-hour-summary", "children"),
     Output("map-date-hint", "children"), Output("map-hour-hint", "children"),
+    Output("map-hour-swap", "hidden"), Output("map-selected-hours", "data"),
     Input("map-days", "value"), Input("map-period", "value"),
-    Input("map-start-date", "value"), Input("map-end-date", "value"),
-    Input("map-start-hour", "value"), Input("map-end-hour", "value"),
-    State("map-start-date", "options"), State("map-start-hour", "options"))
+    Input("map-date-window", "value"), Input("map-hour-window", "value"), Input("map-hour-swap", "n_clicks"),
+    State("map-study-dates", "data"), State("map-hour-window", "min"), State("map-hour-window", "max"))
+
+app.clientside_callback(
+    ClientsideFunction(namespace="mapFilters", function_name="hourReadout"),
+    Output("map-hour-readout", "children"),
+    Input("map-hour-window", "drag_value"), Input("map-hour-window", "value"),
+    Input("map-days", "value"), Input("map-date-window", "value"), Input("map-hour-swap", "n_clicks"))
 
 
 @app.callback(Output("map-data", "data"), Output("map-status", "children"), Output("map-detail", "children"), Output("map-complaint-note","children"),
-              Input("map-site", "value"), Input("map-group", "value"), Input("map-start-date", "value"),
-              Input("map-start-hour", "value"), Input("map-end-date", "value"), Input("map-end-hour", "value"),
+              Input("map-site", "value"), Input("map-group", "value"), Input("map-date-window", "value"),
+              Input("map-selected-hours", "data"),
               Input("map-layer", "value"), Input("location-url", "pathname"),
               Input("map-district","value"), Input("report-repeat","value"), Input("map-complaint-toggle","value"),
               Input("map-days","value"), Input("map-period","value"))
-def refresh_map(location, group, start_date, start_hour, end_date, end_hour, layer, view, district, exclude_repeats, toggle, days, period):
+def refresh_map(location, group, date_window, hours, layer, view, district, exclude_repeats, toggle, days, period):
     if (view or "/").rstrip("/") != "/map":
         return no_update, no_update, no_update, no_update
     reports = active_reports(exclude_repeats)
+    start_date, end_date = (study_map.DAYS[i].isoformat() for i in date_window)
+    start_hour, end_hour = hours
     payload, status, rows = study_map.render(location, group, start_date, start_hour, end_date, end_hour, layer, default_rain, district, reports, bool(toggle), days, period)
     detail = html.Details([html.Summary(f"Readings by camera ({len(rows)})"),
                            table(["Camera", "Location", "Nearby signals", "Busy hours (%)", "Average hourly rain", "Heavy traffic hours (%)"], rows)],

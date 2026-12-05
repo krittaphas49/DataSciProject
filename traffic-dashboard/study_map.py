@@ -15,9 +15,7 @@ RAIN = "Rainfall"
 GROUP_LABELS = {ADAPT: "Near adaptive signals", NON: "Other signal locations", OUTSIDE: "Outside signal areas"}
 LAYER_LABELS = {TRAFFIC: "Busy hours", RAIN: "Rainfall", CONGESTION: "Heavy traffic"}
 DAYS = sorted({stamp.date() for _, stamp, _ in ALL_ROWS})
-DATE_OPTIONS = [{"label": d.strftime("%d %b %Y"), "value": d.isoformat()} for d in DAYS]
 HOURS = sorted({stamp.hour for _, stamp, _ in ALL_ROWS})
-HOUR_OPTIONS = [{"label": f"{h:02}:00", "value": h} for h in HOURS]
 ALL_HOURS, RUSH, OFF, CUSTOM = "All hours", "Rush hour", "Off-peak", "Custom interval"
 
 
@@ -30,14 +28,29 @@ def location_options(group, district=DISTRICTS):
             [{"label": f"{c['name']} · #{c['id']}", "value": c['id']} for c in cams])
 
 
-def range_inputs(unit, options, first, last):
-    return html.Div([
-        html.Div([html.Label(title, htmlFor=field), dcc.Dropdown(
-            options, value, id=field, searchable=False, clearable=False)])
-        for title, field, value in [
-            ("From " + unit, "map-start-" + unit, first),
-            ("Through " + unit, "map-end-" + unit, last)]
-    ], className="map-range-inputs", id=f"map-{unit}-range", hidden=True)
+def date_range():
+    same_month = DAYS[0].strftime("%Y-%m") == DAYS[-1].strftime("%Y-%m")
+    tick_format = "%d" if same_month else "%d %b"
+    return html.Fieldset([
+        html.Legend(f"First and last day · {DAYS[0]:%b %Y}" if same_month else "First and last day"),
+        dcc.RangeSlider(id="map-date-window", min=0, max=len(DAYS) - 1, step=1,
+                        value=[0, len(DAYS) - 1], marks={i: d.strftime(tick_format) for i, d in enumerate(DAYS)},
+                        allowCross=False, allow_direct_input=False, updatemode="mouseup"),
+        dcc.Store(id="map-study-dates", data=[d.isoformat() for d in DAYS])
+    ], id="map-date-range", className="map-window", hidden=True,
+       **{"aria-describedby": "map-date-summary"})
+
+
+def hour_range():
+    marks = {h: f"{h:02d}" for h in HOURS if h in (HOURS[0], HOURS[-1]) or h % 3 == 0}
+    bounds = [HOURS[0], HOURS[-1]]
+    return html.Fieldset([
+        html.Legend(["Selected hours", html.Output(id="map-hour-readout")]),
+        dcc.RangeSlider(id="map-hour-window", min=bounds[0], max=bounds[1], step=1, marks=marks,
+                        value=bounds, allowCross=False, allow_direct_input=False, updatemode="mouseup"),
+        html.Button("Swap start and end", id="map-hour-swap", n_clicks=0, type="button", hidden=True),
+        dcc.Store(id="map-selected-hours", data=bounds)
+    ], id="map-hour-range", className="map-window", hidden=True)
 
 
 def filter_popup(label, unit, summary, choices, fields):
@@ -64,10 +77,10 @@ def layout():
                 TRAFFIC, id="map-layer", className="segments", inline=True)]),
             filter_popup("Dates", "date", "All days",
                          dcc.RadioItems(["All days", "Date range"], "All days", id="map-days", className="segments"),
-                         range_inputs("date", DATE_OPTIONS, DAYS[0].isoformat(), DAYS[-1].isoformat())),
+                         date_range()),
             filter_popup("Hours", "hour", "All hours",
                          dcc.RadioItems([ALL_HOURS, RUSH, OFF, CUSTOM], ALL_HOURS, id="map-period", className="segments"),
-                         range_inputs("hour", HOUR_OPTIONS, HOURS[0], HOURS[-1]))
+                         hour_range())
         ], className="map-toolbar"),
         html.Details([
             html.Summary([html.Strong("Location & cameras"), html.Small(id="map-selection")]),
