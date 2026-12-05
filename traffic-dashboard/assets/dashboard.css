@@ -180,12 +180,23 @@ body {background:#e3e5e2;font-family:Inter,-apple-system,BlinkMacSystemFont,"Seg
 .topbar {background:transparent;border:0;padding:24px 28px 26px;min-height:100px}
 .topbar h1 {font-size:32px;font-weight:550;letter-spacing:-1.3px}
 .date {background:white;padding:12px 15px;border-radius:14px;font-size:12px;color:#3e4942}
-.study-date-picker {display:flex; align-items:center; gap:10px; max-width:100%}
-.study-date-picker label {display:inline-flex; align-items:center; gap:5px; color:var(--muted); font-size:13px; white-space:nowrap}
-.study-date-picker .icon {width:16px; height:16px}
-.study-date-picker > div {width:235px; max-width:100%; min-width:0; font-size:13px}
+.study-date-picker {display:flex;align-items:center;gap:20px;max-width:100%}
+.study-date-picker fieldset {min-width:0;margin:0;padding:0;border:0}
+.study-date-picker legend {width:100%;margin:0 0 5px;padding:0;color:#536159;font-size:12px;font-weight:600}
+.study-day-types .segments {width:max-content;max-width:100%}
+.study-day-types .segments label {white-space:nowrap}
+.study-day-types .segments label:focus-within {outline:2px solid #397a65;outline-offset:1px}
+.study-date-track {width:clamp(215px,21vw,315px);--Dash-Fill-Interactive-Strong:#347557}
+.study-date-track legend {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.study-date-track output {color:#28553c;font-size:12px;font-weight:600;white-space:nowrap}
+#study-date-slider {padding:0 9px}
+.study-date-track .dash-slider-thumb {background:white;border:2px solid #347557}
 .study-date-picker:not([hidden]) + .study-period {display:none}
-@media(max-width:550px){.topbar .header-controls{width:100%}.study-date-picker{width:100%}.study-date-picker > div{flex:1}}
+@media(max-width:1050px){.topbar {flex-wrap:wrap}.topbar .header-controls {max-width:100%}}
+@media(max-width:550px){
+  .topbar .header-controls,.study-date-picker,.study-date-track {width:100%}
+  .study-date-picker {display:grid;gap:12px}
+}
 .day {padding:0;border:0;background:white;border-radius:14px}.day>label {display:none}.day>div {width:140px}
 .workspace {max-width:1640px;padding:0 28px 24px}
 .panel,.chart,.card,.rain-kpi {border:1px solid #f6f7f5;border-radius:23px;background:white;box-shadow:0 8px 24px #23332604;padding:24px}

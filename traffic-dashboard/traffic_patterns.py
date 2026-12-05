@@ -53,7 +53,8 @@ def layout():
                                    id="tp-group", clearable=False, searchable=False)]),
             html.Div([html.Label("Intersection or camera", htmlFor="tp-site"),
                       dcc.Dropdown(locations(ALL), ALL, id="tp-site", clearable=False)]),
-            html.Small(id="tp-sample")
+            html.Div([html.Small(id="tp-sample"), html.A("Rush-hour ranking ↓", href="#rank-page")],
+                     className="tp-filter-summary")
         ], className="tp-filters panel", **{"aria-label": "Traffic filters"}),
         html.Section([
             html.Div([html.Div([html.H2("Traffic by hour"), html.P("Busy includes moderate and heavy traffic. Each camera counts equally.")]),
@@ -78,6 +79,18 @@ def layout():
                 html.Div(id="tp-ranking")
             ], className="panel")
         ], className="tp-lower"),
+        html.Section([
+            html.H2("Rush-hour intersection ranking"),
+            html.P("Locations with the largest increase in busy hours relative to off-peak hours."),
+            html.Div([html.Span(id="rank-caption"),
+                      html.Div([html.Span("Rush hour", className="period-key rush"),
+                                html.Span("Off-peak", className="period-key off")], className="legend")],
+                     className="rank-toolbar"),
+            html.Details([html.Summary("How to read the ranking"),
+                          html.P("A rise from 20% busy off-peak to 40% at rush hour gives 2×. Rush hours are 07:00–09:59 and 16:00–19:59.")],
+                         className="compact-help"),
+            html.Div(id="ranking"), dcc.Checklist(["Show all rows"], [], id="show-all")
+        ], id="rank-page", className="panel"),
         dcc.Store(id="tp-scope")
     ], id="traffic-page", hidden=True)
 
