@@ -5,10 +5,11 @@ from functools import lru_cache
 from collections import Counter, defaultdict
 from datetime import datetime
 from statistics import correlation, median
+from urllib.parse import parse_qs
 from flask import Response
 
 import plotly.graph_objects as go
-from dash import Dash, Input, Output, State, ClientsideFunction, dcc, html, no_update
+from dash import ALL, Dash, Input, Output, State, ClientsideFunction, ctx, dcc, html, no_update, set_props
 
 import complaints
 import investigation_data
@@ -16,6 +17,7 @@ import investigation_view
 import investigation_timeline
 import rain_impact
 import study_map
+import traffic_patterns as patterns
 from analysis import ADAPT, CAMERAS, DAY_PRESETS, INVENTORY, INVALID_CAMERAS, NON, ROOT, ROWS, SIGNAL_TRAFFIC, TRAFFIC_IDS, MISSING_CLASS, parse_rain, selected_day, summarize
 
 app = Dash(__name__, title="Intersection review | Bangkok traffic", update_title=None)
@@ -164,7 +166,7 @@ method = html.Section([
 ], id="method-page", className="panel method", hidden=True)
 
 PAGES = [
-    ("/", "Overview", "overview"), ("/map", "Camera map", "map"),
+    ("/", "Overview", "overview"), ("/traffic", "Traffic patterns", "pulse"), ("/map", "Camera map", "map"),
     ("/rankings", "Intersection ranking", "ranking"), ("/rainfall", "Rainfall analysis", "rain"),
     ("/complaints", "Citizen complaints", "flag"), ("/methodology", "Methodology", "book")
 ]
@@ -235,6 +237,7 @@ app.layout = html.Div([
         ], className="topbar"),
         html.Div([
         overview_layout(),
+        patterns.layout(),
         html.Section([html.Div([html.H2("Where does traffic rise most at rush hour?"), dcc.RadioItems(
                 [{"label":"All","value":"All"},{"label":"Installation candidates","value":NON},{"label":"Near adaptive signals","value":ADAPT}],
                 "All", id="cohort", inline=True, className="segments")], className="panelhead"),
@@ -253,6 +256,7 @@ app.layout = html.Div([
 
 
 @app.callback(Output("overview-page", "hidden"), Output("map-page", "hidden"),
+              Output("traffic-page", "hidden"),
               Output("rank-page", "hidden"), Output("rain-page", "hidden"), Output("method-page", "hidden"),
               Output("citizen-page","hidden"), Output("investigation-page", "hidden"), Output("day-filter", "hidden"), Output("coverage", "hidden"), Output("page-title", "children"),
               *[Output("nav-"+symbol, "className") for _, _, symbol in PAGES],
@@ -263,18 +267,78 @@ def navigate(path):
     detail = path == "/investigate"
     if path not in titles and not detail:
         path = "/"
-    return (path != "/", path != "/map", path != "/rankings", path != "/rainfall",
+    return (path != "/", path != "/map", path != "/traffic", path != "/rankings", path != "/rainfall",
             path != "/methodology", path != "/complaints", not detail, path in ("/map", "/methodology"),
-            detail or path in ("/map", "/methodology", "/rainfall","/complaints"),
+            detail or path in ("/map", "/methodology", "/rainfall", "/complaints", "/traffic"),
             "Field investigations" if detail else titles[path],
             *["nav-link current" if path == url or (detail and url == "/") else "nav-link" for url in titles])
 
 
 @app.callback(Output("map-site", "options"), Output("map-site", "value"),
-              Input("map-group", "value"), Input("map-district", "value"), State("map-site", "value"))
-def available_locations(group, district, location):
+              Input("map-group", "value"), Input("map-district", "value"), Input("location-url", "search"),
+              Input("location-url", "pathname"), State("map-site", "value"))
+def available_locations(group, district, search, path, location):
     options = study_map.location_options(group,district)
+    if path == "/map" and search and ctx.triggered_id in (None, "location-url"):
+        query = parse_qs(search.lstrip("?"))
+        target = query.get("location", [None])[0]
+        if target in {o["value"] for o in options}:
+            location = target
+            layer = study_map.TRAFFIC if query.get("view") == ["busy"] else study_map.CONGESTION
+            set_props("map-layer", {"value": layer})
+            dates = [d.isoformat() for d in study_map.DAYS]
+            day = query.get("date", [None])[0]
+            if day in dates:
+                idx = dates.index(day)
+                set_props("map-days", {"value":"Date range"})
+                set_props("map-date-window", {"value":[idx,idx]})
+                hour = query.get("hour", [""])[0]
+                if hour in {str(h) for h in study_map.HOURS}:
+                    set_props("map-period", {"value":study_map.CUSTOM})
+                    set_props("map-hour-window", {"value":[int(hour),int(hour)]})
     return options, location if any(o["value"] == location for o in options) else study_map.ALL
+
+
+@app.callback(Output("tp-site", "options"), Output("tp-site", "value"),
+              Input("tp-group", "value"), State("tp-site", "value"))
+def traffic_locations(group, location):
+    options = patterns.locations(group)
+    return options, location if any(o["value"] == location for o in options) else patterns.ALL
+
+
+@app.callback(Output("tp-hourly", "figure"), Output("tp-peak", "children"), Output("tp-heat", "children"),
+              Output("tp-sample", "children"), Output("tp-scope", "data"),
+              Input("location-url", "pathname"), Input("day", "value"), Input("tp-group", "value"),
+              Input("tp-site", "value"))
+def traffic_charts(path, day, group, location):
+    if (path or "").rstrip("/") != "/traffic":
+        return (no_update,) * 5
+    scope = [day, group, location]
+    rows = patterns.observations(*scope)
+    fig, peak = patterns.hourly_chart(rows)
+    cameras = len({cam for cam, _, _ in rows})
+    sample = f"{cameras} rated camera{'s' if cameras != 1 else ''} · {len(rows):,} camera-hours"
+    return fig, peak, patterns.heatmap(rows, day, scope), sample, scope
+
+
+slot_ids = {"type":"tp-slot", "stamp":ALL}
+
+
+@app.callback(Output("tp-ranking-title", "children"), Output("tp-ranking-period", "children"),
+              Output("tp-ranking", "children"), Output("tp-clear", "hidden"), Output(slot_ids, "aria-pressed"),
+              Input("tp-scope", "data"), Input(slot_ids, "n_clicks_timestamp"), Input("tp-clear", "n_clicks_timestamp"),
+              State(slot_ids, "id"))
+def traffic_ranking(scope, times, cleared, ids):
+    if not scope:
+        return no_update, no_update, no_update, True, ["false"] * len(ids)
+    day, group, location = scope
+    latest, stamp = max(((ts or -1, item["stamp"]) for ts, item in zip(times, ids)), default=(-1, None))
+    selected = stamp if latest > (cleared or -1) else None
+    rows = patterns.observations(*scope)
+    named = any(c["site"] and group in (patterns.ALL, c["group"]) and location in (patterns.ALL, "site/" + c["site"])
+                for c in patterns.SITES.values())
+    title, period, bars = patterns.ranking(rows, datetime.fromisoformat(selected) if selected else None, day, named)
+    return title, period, bars, selected is None, ["true" if item["stamp"] == selected else "false" for item in ids]
 
 
 app.clientside_callback(
