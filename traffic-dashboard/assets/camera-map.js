@@ -1,28 +1,10 @@
-/* Local zoom-13 OpenMapTiles geometry is redrawn at the current screen resolution. */
+/* Leaflet moves the basemap and the last heat image together during navigation. */
 (() => {
-  const publicTiles = new Map();
-  const tileZoom = 13, extent = 4096;
-  const west = 6379, east = 6386, north = 3777, south = 3782;
   const trafficRamp = [[0,[75,166,105]],[50,[244,196,76]],[100,[175,43,54]]];
   const rainRamp = [[0,[235,246,253]],[.25,[145,202,237]],[.6,[64,143,206]],[1,[16,69,135]]];
   function metric(){return state.layer==="Rainfall"?"rain":state.layer==="High only"?"congestion":"traffic";}
   function currentRamp(){return {rain:rainRamp,traffic:trafficRamp,congestion:trafficRamp}[metric()];}
-  const cameraGray = "#9e9e9e";
-  let map, canvas, markerLayer, markers = [], frame = 0, state, fitKey, activePopup, observer;
-
-  function tile(x,y) {
-    const key = x+"-"+y;
-    if (!publicTiles.has(key)) {
-      publicTiles.set(key, fetch("/assets/streets/"+key+".json").then(r => {
-        if (!r.ok) throw Error("Unavailable street tile");
-        return r.json();
-      }).then(data => { publicTiles.set(key,data); schedule(); }).catch(() => {
-        publicTiles.delete(key);
-      }));
-    }
-    const data = publicTiles.get(key);
-    return Array.isArray(data) ? data : null;
-  }
+  let map, canvas, markerLayer, frame = 0, state, fitKey, activePopup, observer;
 
   function rgb(value, isTraffic) {
     const n = isTraffic ? value : value/state.maxRain;
@@ -37,56 +19,12 @@
     return ramp[ramp.length-1][1];
   }
 
-  function drawStreets(ctx, tiles, w, h) {
-    const zoom=map.getZoom(), minor=Math.max(.7, Math.min(4,1.25*2**((zoom-13)*.48)));
-    const styles=[
-      ["campus","#f2e9de"],["park","#d5e5ce"],["water","#c3dfeb"],
-      ["waterway","#b5d9e7",minor*1.1],["rail","#bcb4aa",minor*1.1],
-      ["street","#dcdcdc",minor+1],["street","#fff",minor],
-      ["tertiary","#d6d6d6",minor*1.8+1],["tertiary","#fff",minor*1.8],
-      ["secondary","#d6c8b1",minor*2+1],["secondary","#f8f5ec",minor*2],
-      ["primary","#dbc99f",minor*2.5+1],["primary","#f5e8c6",minor*2.5],
-      ["trunk","#cbbd9c",minor*2.8+1],["trunk","#f3dfb0",minor*2.8],
-      ["motorway","#c6b398",minor*3+1],["motorway","#ebcd98",minor*3]
-    ];
-    ctx.lineJoin="round";ctx.lineCap="round";
-    for(const [kind,color,width] of styles) {
-      if(kind==="street" && zoom<11)continue;
-      ctx.beginPath();
-      for(const t of tiles) for(const path of (t.data[0][kind] || [])) {
-        ctx.moveTo(t.x+path[0]*t.r,t.y+path[1]*t.r);
-        for(let i=2;i<path.length;i+=2) ctx.lineTo(t.x+path[i]*t.r,t.y+path[i+1]*t.r);
-        if(!width)ctx.closePath();
-      }
-      if(width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
-      else{ctx.fillStyle=color;ctx.fill();}
-    }
-    const labels=tiles.flatMap(t=>t.data[1].map(([name,x,y,priority,angle])=>({name,x:t.x+x*t.r,y:t.y+y*t.r,priority,angle})))
-                      .sort((a,b)=>a.priority-b.priority);
-    const boxes=[], last=new Map();
-    for(const l of labels) {
-      const {x,y,name,priority}=l;
-      if(x<10||y<12||x>w-10||y>h-12||(zoom<12&&priority>2))continue;
-      const prev=last.get(name);
-      if(prev && Math.hypot(prev.x-x,prev.y-y)<250)continue;
-      const area=priority<3;
-      ctx.font=(area?"600 ":"")+" "+(area?12:10)+"px Arial";
-      const half=ctx.measureText(name).width/2+5, angle=area?0:l.angle;
-      const dx=Math.abs(Math.cos(angle))*half+Math.abs(Math.sin(angle))*7,dy=Math.abs(Math.sin(angle))*half+Math.abs(Math.cos(angle))*7;
-      if(boxes.some(b=>Math.abs(b.x-x)<b.dx+dx && Math.abs(b.y-y)<b.dy+dy))continue;
-      boxes.push({x,y,dx,dy});last.set(name,{x,y});
-      ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.textAlign="center";ctx.textBaseline="middle";
-      ctx.lineWidth=3;ctx.strokeStyle="#fcfcfc";ctx.strokeText(name,0,0);
-      ctx.fillStyle=area?"#5e5e5e":"#707070";ctx.fillText(name,0,0);ctx.restore();
-    }
-  }
-
   // Weighted means preserve the measurement scale. Opacity fades with distance;
   // coincident cameras do not become a hot spot simply because there are more of them.
   function drawHeat(ctx,w,h) {
     if(!state)return;
     const prop=metric(),isTraffic=prop!=="rain";
-    const stride=2,W=Math.ceil(w/stride),H=Math.ceil(h/stride);
+    const stride=4,W=Math.ceil(w/stride),H=Math.ceil(h/stride);
     const weights=new Float32Array(W*H), sums=new Float32Array(W*H), support=new Float32Array(W*H);
     const sigma=Math.max(10,Math.min(38,18*2**((map.getZoom()-12)*.26)))/stride;
     const radius=3*sigma, maxD=radius*radius;
@@ -108,9 +46,11 @@
     if(!any)return;
     const overlay=document.createElement("canvas");overlay.width=W;overlay.height=H;
     const o=overlay.getContext("2d"),image=o.createImageData(W,H);
+    const limit=isTraffic?100:state.maxRain;
+    const palette=Array.from({length:256},(_,i)=>rgb(limit*i/255,isTraffic));
     for(let i=0;i<weights.length;i++) {
       if(!weights[i])continue;
-      const c=rgb(sums[i]/weights[i],isTraffic),n=i*4;
+      const c=palette[Math.min(255,Math.round(255*sums[i]/weights[i]/limit))],n=i*4;
       image.data[n]=c[0];image.data[n+1]=c[1];image.data[n+2]=c[2];image.data[n+3]=Math.round(192*support[i]);
     }
     o.putImageData(image,0,0);ctx.drawImage(overlay,0,0,W*stride,H*stride);
@@ -118,38 +58,56 @@
 
   function paint() {
     frame=0;
-    const size=map.getSize(),dpr=Math.min(2,window.devicePixelRatio||1);
-    if(!size.x||!size.y)return;
-    canvas.width=size.x*dpr;canvas.height=size.y*dpr;
-    canvas.style.width=size.x+"px";canvas.style.height=size.y+"px";
+    const size=map.getSize();
+    if(!size.x||!size.y||!map.getContainer().clientWidth)return;
+    canvas.width=size.x;canvas.height=size.y;
     L.DomUtil.setPosition(canvas,map.containerPointToLayerPoint([0,0]));
-    const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);ctx.fillStyle="#f8f5ec";ctx.fillRect(0,0,size.x,size.y);
-    const bounds=map.getBounds(),nw=map.project(bounds.getNorthWest(),tileZoom),se=map.project(bounds.getSouthEast(),tileZoom);
-    const factor=map.getZoomScale(map.getZoom(),tileZoom), visible=[];
-    for(let x=Math.max(west,Math.floor(nw.x/256));x<=Math.min(east,Math.floor(se.x/256));x++)
-      for(let y=Math.max(north,Math.floor(nw.y/256));y<=Math.min(south,Math.floor(se.y/256));y++) {
-        const data=tile(x,y);
-        if(data)visible.push({data,x:(x*256-nw.x)*factor,y:(y*256-nw.y)*factor,r:256*factor/extent});
-      }
-    drawStreets(ctx,visible,size.x,size.y);drawHeat(ctx,size.x,size.y);
+    drawHeat(canvas.getContext("2d"),size.x,size.y);
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(paint);}
   function createMap() {
-    map=L.map("street-map",{zoomControl:false,minZoom:10,maxZoom:18,zoomSnap:.25,zoomDelta:1,
-      zoomAnimation:false,preferCanvas:true,attributionControl:true}).setView([13.76,100.52],12);
-    map.setMaxBounds([map.unproject([west*256,north*256],tileZoom), map.unproject([(east+1)*256,(south+1)*256],tileZoom)]);
+    map=L.map("street-map",{zoomControl:false,minZoom:2,maxZoom:19,
+      zoomAnimation:false,preferCanvas:true}).setView([13.76,100.52],12);
     map.attributionControl.setPrefix(false);
-    map.attributionControl.addAttribution('<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>');
+    // A local district map stays visible beneath missing or slow street tiles.
+    const context=map.createPane("districtContext");
+    context.style.zIndex=150;context.style.pointerEvents="none";
+    L.imageOverlay("/assets/bangkok-map-context.svg",[[13.493800000000002, 100.3279], [13.9546, 100.9385]],{pane:"districtContext",interactive:false}).addTo(map);
+    const streets=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+      maxZoom:19,updateWhenIdle:true,keepBuffer:2,
+      attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+    }).addTo(map);
+    const failed=new Set();
+    const note=L.control({position:"bottomleft"});
+    note.onAdd=()=>{const label=L.DomUtil.create("div","map-tile-note");
+      label.textContent="Some streets could not load";label.hidden=true;return label;};
+    note.addTo(map);
+    function tileStatus(event){
+      if(event.type==="tileerror")failed.add(event.tile);else failed.delete(event.tile);
+      note.getContainer().hidden=!failed.size;
+    }
+    streets.on("tileerror tileload tileunload",tileStatus);
     L.control.zoom({position:"bottomright"}).addTo(map);
     L.control.scale({imperial:false,position:"bottomleft"}).addTo(map);
     const fit=L.control({position:"bottomright"});
     fit.onAdd=()=>{const b=L.DomUtil.create("button","map-fit");b.textContent="Zoom to cameras";L.DomEvent.disableClickPropagation(b);
       b.onclick=()=>fitPoints();return b;}; fit.addTo(map);
-    canvas=L.DomUtil.create("canvas","camera-streets",map.getPane("tilePane"));
+    const heatPane=map.createPane("cameraHeat");
+    heatPane.style.zIndex=350;heatPane.style.pointerEvents="none";
+    canvas=L.DomUtil.create("canvas","camera-streets",heatPane);
     markerLayer=L.layerGroup().addTo(map);
-    observer=new ResizeObserver(()=>{map.invalidateSize();schedule();});observer.observe(map.getContainer());
-    map.on("move zoom resize viewreset",schedule);
+    observer=new ResizeObserver(()=>{
+      if(!map.getContainer().clientWidth)return;
+      map.invalidateSize({pan:false});fitSelection();schedule();
+    });observer.observe(map.getContainer());
+    map.on("moveend zoomend resize",schedule);
     map.on("popupclose",()=>{activePopup=null;});
+  }
+  function fitSelection(){
+    const key=JSON.stringify([state.focus,state.group,state.district]);
+    if(fitKey!==key && state.points.length && map.getContainer().clientWidth){
+      fitKey=key;fitPoints();
+    }
   }
   function fitPoints(){
     if(!state.points.length)return;
@@ -163,7 +121,7 @@
     return p[key].toFixed(2)+unit+" ("+hours+" recorded "+(hours===1?"hour":"hours")+")";
   }
   function addMarkers() {
-    const prior=activePopup;markerLayer.clearLayers();markers=[];
+    const prior=activePopup;markerLayer.clearLayers();
     const isTraffic=metric()!=="rain";
     state.points.forEach(p=>{
       const v=p[metric()], fill=v===null?"#fff":"rgb("+rgb(v,isTraffic).join(",")+")";
@@ -179,7 +137,6 @@
       }
       const hint=document.createElement("span");hint.textContent="Camera #"+p.id+" · "+p.name;
       marker.bindTooltip(hint).bindPopup(popup).on("popupopen",()=>{activePopup=p.id;});
-      markers.push([p.id,marker]);
       if(prior===p.id)marker.openPopup();
     });
     for(const report of state.complaints){
@@ -233,8 +190,7 @@
     if(!data)return "";
     state=data;
     if(!map)createMap();
-    map.invalidateSize();const key=data.focus+"|"+data.group+"|"+data.district;
-    if(fitKey!==key&&data.points.length){fitPoints();fitKey=key;}
+    map.invalidateSize({pan:false});fitSelection();
     addMarkers();legend();schedule();return String(data.points.length);
   }}});
 })();

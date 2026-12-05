@@ -67,3 +67,5 @@
   #map-page #street-map {height: 48vh; min-height: 320px}
   .map-location-controls > summary small {font-size: 11px}
 }
+
+.map-tile-note {background: white; color: #48594c; padding: 3px 7px; border-radius: 3px; font-size: 11px}
