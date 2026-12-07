@@ -11,6 +11,7 @@ from dash import dcc, html
 
 from analysis import ADAPT, INVENTORY, NON, SIGNAL_TRAFFIC, selected_day
 from study_map import DAYS, HOURS
+from signal_labels import signal_badge
 
 ALL = "All"
 CLASSES = [("Busy", "Busy traffic", "#bb5737"), ("Light", "Light traffic", "#a9cdbb")]
@@ -57,7 +58,7 @@ def layout():
                      className="tp-filter-summary")
         ], className="tp-filters panel", **{"aria-label": "Traffic filters"}),
         html.Section([
-            html.Div([html.Div([html.H2("Traffic by hour"), html.P("Busy includes moderate and heavy traffic. Each camera counts equally.")]),
+            html.Div([html.Div([html.H2("Traffic by hour"), html.P("Share of rated hours, averaged across cameras. Busy includes moderate and heavy traffic.")]),
                       html.Div([html.Span([html.I(style={"background": color}), label]) for _, label, color in CLASSES],
                                className="tp-series-key")], className="tp-head"),
             dcc.Graph(id="tp-hourly", config={"displayModeBar": False, "responsive": True}, responsive=True,
@@ -66,21 +67,24 @@ def layout():
         ], className="panel tp-profile"),
         html.Div([
             html.Section([html.H2("Busy traffic by day and hour"),
-                          html.P("Cells show the % of cameras with busy traffic. Choose an hour to rank locations."),
-                          html.Div(id="tp-heat", className="tp-heat-scroll"),
+                          html.P("Select a cell to see which locations were busy at that time. Each cell shows the percentage of rated cameras with busy traffic."),
+                          html.Div(id="tp-heat", className="tp-heat-scroll", tabIndex=0, role="region",
+                                   **{"aria-label": "Traffic by date and hour"}),
                           html.Div([html.Span([html.I(style={"background": color}), label])
                                     for label, color in HEAT_KEY] + [html.Span([html.I(className="tp-no-data"), "No reading"])],
-                                   className="tp-heat-key")], className="panel"),
+                                   className="tp-heat-key"),
+                          html.Div([html.Small("Scroll across for more hours"), html.A("View ranked locations ↓", href="#tp-ranked-locations")],
+                                   className="tp-heat-actions")], className="panel"),
             html.Section([
                 html.H2(id="tp-ranking-title", children="Where is traffic busy most often?"),
                 html.Div([html.Span(id="tp-ranking-period", role="status"),
                           html.Button("Clear selection", id="tp-clear", n_clicks_timestamp=-1, hidden=True)],
                          className="tp-rank-toolbar"),
                 html.Div(id="tp-ranking")
-            ], className="panel")
+            ], id="tp-ranked-locations", className="panel", tabIndex=-1)
         ], className="tp-lower"),
         html.Section([
-            html.H2("Rush-hour intersection ranking"),
+            html.H2("Rush-hour location ranking"),
             html.P("Locations with the largest increase in busy hours relative to off-peak hours."),
             html.Div([html.Span(id="rank-caption"),
                       html.Div([html.Span("Rush hour", className="period-key rush"),
@@ -190,13 +194,16 @@ def ranking(rows, stamp, day, named):
         elif day not in ("All days", "Weekdays", "Weekends"):
             query["date"] = day
         label = location_name(key)
-        bars.append(html.Li(html.A([
-            html.Div([html.Strong(label), html.B(f"{share:.1f}%")], className="tp-rank-line"),
+        bars.append(html.Li(dcc.Link([
+            html.Div([html.Span([html.Strong(label), signal_badge(by_location[key])], className="signal-location"),
+                      html.B(f"{share:.1f}%")], className="tp-rank-line"),
             html.Span(html.I(style={"width":f"{share:.3f}%"}), className="tp-track", **{"aria-hidden":"true"}),
             html.Small(f"{busy} of {total:,} camera-hours busy · {cameras} camera" + ("s" if cameras!=1 else "")),
-            html.Span(" ↗", **{"aria-hidden":"true"})
-        ], href="/map?" + urlencode(query), title="Open on camera map", **{"aria-label":f"Open {label} on the camera map, {share:.1f}% busy"})))
+            html.Span("Map →", className="tp-map-link")
+        ], href="/map?" + urlencode(query), title=f"View {label} on the camera map")))
     note = "Named intersections · each camera has equal weight." if named else "Individual cameras without an assigned intersection."
+    if stamp is None and day in ("Weekdays", "Weekends"):
+        note += " Map links open the full study week."
     if len(records)>5 and records[4][1]==records[5][1]:
         note += " Ties use more rated hours, then name."
     return title, period, [html.Ol(bars, className="tp-bars"), html.Small(note, className="tp-rank-note")]

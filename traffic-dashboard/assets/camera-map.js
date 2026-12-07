@@ -2,12 +2,12 @@
 (() => {
   const trafficRamp = [[0,[75,166,105]],[50,[244,196,76]],[100,[175,43,54]]];
   const rainRamp = [[0,[235,246,253]],[.25,[145,202,237]],[.6,[64,143,206]],[1,[16,69,135]]];
-  function metric(){return state.layer==="Rainfall"?"rain":state.layer==="High only"?"congestion":"traffic";}
-  function currentRamp(){return {rain:rainRamp,traffic:trafficRamp,congestion:trafficRamp}[metric()];}
+  function metric(){return state.layer==="Rainfall"?"rain":"traffic";}
+  function currentRamp(){return metric()==="rain"?rainRamp:trafficRamp;}
   let map, canvas, markerLayer, frame = 0, state, fitKey, activePopup, observer;
 
   function rgb(value, isTraffic) {
-    const n = isTraffic ? value : value/state.maxRain;
+    const n = isTraffic ? value : value/(state.maxRain || 1);
     const ramp = currentRamp();
     for(let i=1; i<ramp.length; i++) {
       if(n<=ramp[i][0]) {
@@ -46,7 +46,7 @@
     if(!any)return;
     const overlay=document.createElement("canvas");overlay.width=W;overlay.height=H;
     const o=overlay.getContext("2d"),image=o.createImageData(W,H);
-    const limit=isTraffic?100:state.maxRain;
+    const limit=isTraffic?100:(state.maxRain || 1);
     const palette=Array.from({length:256},(_,i)=>rgb(limit*i/255,isTraffic));
     for(let i=0;i<weights.length;i++) {
       if(!weights[i])continue;
@@ -90,7 +90,7 @@
     L.control.zoom({position:"bottomright"}).addTo(map);
     L.control.scale({imperial:false,position:"bottomleft"}).addTo(map);
     const fit=L.control({position:"bottomright"});
-    fit.onAdd=()=>{const b=L.DomUtil.create("button","map-fit");b.textContent="Zoom to cameras";L.DomEvent.disableClickPropagation(b);
+    fit.onAdd=()=>{const b=L.DomUtil.create("button","map-fit");b.textContent="Fit map";L.DomEvent.disableClickPropagation(b);
       b.onclick=()=>fitPoints();return b;}; fit.addTo(map);
     const heatPane=map.createPane("cameraHeat");
     heatPane.style.zIndex=350;heatPane.style.pointerEvents="none";
@@ -104,15 +104,17 @@
     map.on("popupclose",()=>{activePopup=null;});
   }
   function fitSelection(){
-    const key=JSON.stringify([state.focus,state.group,state.district]);
-    if(fitKey!==key && state.points.length && map.getContainer().clientWidth){
+    const key=JSON.stringify([state.focus,state.group,state.district,Boolean(state.showReports)]);
+    if(fitKey!==key && (state.points.length || state.complaints.length) && map.getContainer().clientWidth){
       fitKey=key;fitPoints();
     }
   }
   function fitPoints(){
-    if(!state.points.length)return;
-    const bounds=L.latLngBounds(state.points.map(p=>[p.lat,p.lon]));
-    map.fitBounds(bounds,{padding:[30,30],maxZoom:state.points.length===1?16:15,animate:false});
+    const points=(state.focus==="All locations" && state.group==="All") || !state.points.length
+      ? state.points.concat(state.complaints) : state.points;
+    if(!points.length)return;
+    const bounds=L.latLngBounds(points.map(p=>[p.lat,p.lon]));
+    map.fitBounds(bounds,{padding:[30,30],maxZoom:points.length===1?16:15,animate:false});
   }
   function reading(p,key){
     if(p[key]===null)return "No reading";
@@ -122,6 +124,7 @@
   }
   function addMarkers() {
     const prior=activePopup;markerLayer.clearLayers();
+    addReports();
     const isTraffic=metric()!=="rain";
     state.points.forEach(p=>{
       const v=p[metric()], fill=v===null?"#fff":"rgb("+rgb(v,isTraffic).join(",")+")";
@@ -139,10 +142,40 @@
       marker.bindTooltip(hint).bindPopup(popup).on("popupopen",()=>{activePopup=p.id;});
       if(prior===p.id)marker.openPopup();
     });
+  }
+
+  function addReports() {
+    const byPlace=new Map();
     for(const report of state.complaints){
-      const tip=document.createElement("span");tip.textContent="Complaint "+report.id+" · "+report.time.slice(0,16).replace("T"," ")+" Bangkok time · Nearby camera #"+report.cam;
-      L.circleMarker([report.lat,report.lon],{radius:3.5,color:"#fff",weight:1,fillColor:"#dc182e",fillOpacity:1})
-        .bindTooltip(tip).addTo(markerLayer);
+      const key=report.lat+","+report.lon;
+      if(!byPlace.has(key)) byPlace.set(key,[]);
+      byPlace.get(key).push(report);
+    }
+    for(const reports of byPlace.values()){
+      const first=reports[0], n=reports.length;
+      const counts=new Map();
+      for(const report of reports) counts.set(report.group,1+(counts.get(report.group)||0));
+      const leading=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b))[0];
+      const label=n===1 ? "1 report" : n+" reports";
+      const popup=()=>{
+        const box=document.createElement("div");
+        const head=document.createElement("strong");
+        head.textContent=label+" · "+first.district;box.appendChild(head);
+        const list=document.createElement("ul");list.className="map-report-records";
+        for(const report of reports){
+          const item=document.createElement("li");
+          const title=document.createElement("b");title.textContent=report.category.replace(/^\d+[.\s]+/,"");
+          const date=document.createElement("div");date.textContent=report.time.slice(0,16).replace("T"," ")+" · Bangkok";
+          const camera=document.createElement("small");
+          camera.textContent=report.cam?"Near camera #"+report.cam:"No study camera within 500 m";
+          item.append(title,date,camera);list.appendChild(item);
+        }
+        box.appendChild(list);return box;
+      };
+      const hint=document.createElement("span");hint.textContent=label+" · "+leading;
+      L.circleMarker([first.lat,first.lon],{radius:Math.min(10,4+Math.sqrt(n)),weight:1.2,color:"white",
+        fillColor:state.topicColors[leading]||"#758394",fillOpacity:.92})
+        .bindTooltip(hint).bindPopup(popup).addTo(markerLayer);
     }
   }
   function legend(){
@@ -151,14 +184,19 @@
     const scale=document.createElement("div");
     scale.className="map-key-scale";
     const title=document.createElement("strong");
-    title.textContent={traffic:"Busy hours · moderate or heavy",rain:"Average hourly rain",congestion:"Heavy traffic hours"}[metric()];
+    title.textContent=traffic?"Busy hours · moderate or heavy":"Average hourly rain";
     scale.appendChild(title);
     const bar=document.createElement("div");
     bar.className="map-ramp";
     bar.style.background="linear-gradient(90deg,"+currentRamp().map(([v,c])=>"rgb("+c.join(",")+") "+(traffic?v:v*100)+"%").join(",")+")";
     const ends=document.createElement("div");
     ends.className="map-key-range";
-    ends.append(traffic?"0%":"0",bar,traffic?"100%":state.maxRain+" mm/h");
+    if(!traffic && state.maxRain===0) {
+      ends.textContent="Dry at all measured cameras";
+    } else {
+      const upper=traffic?"100%":state.maxRain.toLocaleString("en",{maximumSignificantDigits:3})+" mm/h";
+      ends.append(traffic?"0%":"0",bar,upper);
+    }
     if(state.points.some(p=>p[metric()]!==null)) scale.appendChild(ends);
     node.appendChild(scale);
 
@@ -166,16 +204,27 @@
     symbols.className="map-key-symbols";
     const keys=[["★","Near adaptive signals"],["●","Other signal locations"],["•","Outside signal areas"]];
     if(state.points.some(p=>p[metric()]===null)) keys.push(["◌","No reading"]);
-    if(state.complaints.length) keys.push(["●","Complaint"]);
+
     for(const [symbol,label] of keys){
       const item=document.createElement("span"),icon=document.createElement("b");
       icon.textContent=symbol;
       icon.setAttribute("aria-hidden","true");
-      if(label==="Complaint") icon.className="complaint-key";
+
       item.append(icon,label);
       symbols.appendChild(item);
     }
     node.appendChild(symbols);
+    if(state.showReports && state.complaints.length){
+      const topics=document.createElement("div");topics.className="map-report-key";
+      const name=document.createElement("strong");name.textContent="Report topics";topics.append(name);
+      const present=new Set(state.complaints.map(r=>r.group));
+      for(const [group,color] of Object.entries(state.topicColors)){
+        if(!present.has(group))continue;
+        const item=document.createElement("span"), dot=document.createElement("i");
+        dot.style.backgroundColor=color;item.append(dot,group);topics.append(item);
+      }
+      node.appendChild(topics);
+    }
 
     const location=document.getElementById("map-selection");
     const active=[];

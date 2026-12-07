@@ -51,7 +51,8 @@
 .map-key-symbols {display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 11px; color: var(--muted)}
 .map-key-symbols b {margin-right: 4px; color: #304939}
 .map-key-symbols .complaint-key {color: #d02236}
-#map-page .map-status {margin: 6px 0 0; background: transparent; color: var(--muted); padding: 4px 0; font-size: 12px}
+#map-page .map-status {margin:0 0 10px;padding:0;color:#44584e;font-size:12px;line-height:1.5}
+#map-page .map-status:empty {display:none}
 .map-help {margin: 0; border-bottom: 1px solid var(--line)}
 .map-help p {margin: 0 0 8px}
 @media (max-width: 1080px){
@@ -110,3 +111,16 @@
 @media(max-width:580px) {
   #map-page .map-toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.map-report-layer {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px}
+.map-report-layer label {font-size:13px;font-weight:600}
+.map-report-layer small {color:#43584b;font-size:12px}
+.map-topic-filter {display:flex;align-items:center;gap:6px}
+#map-report-topic {min-width:165px}
+.map-report-layer:not(:has(input:checked)) .map-topic-filter {display:none}
+.workspace:has(#map-page:not([hidden])):not(:has(#map-complaint-toggle input:checked)) #report-filters {display:none}
+.map-report-key {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;width:100%;font-size:12px}
+.map-report-key span {display:inline-flex;align-items:center;gap:5px}
+.map-report-key i {display:inline-block;width:9px;height:9px;border-radius:50%}
+.map-report-records {list-style:none;margin:5px 0;padding:0;max-height:180px;overflow:auto}
+.map-report-records li+li {margin-top:5px;border-top:1px solid var(--line);padding-top:5px}

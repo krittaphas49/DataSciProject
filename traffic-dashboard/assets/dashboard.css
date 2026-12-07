@@ -256,3 +256,34 @@ th {background:#f3f5f1;color:#6e786f;font-weight:500}td {border-color:#edf0ea}.m
 #overview-page .comparison-mini #rain-result>b {font-size:12px;font-weight:550}
 #overview-page .chart .panelhead {margin-bottom:16px}
 @media(max-width:760px){#overview-page .coverage-hero,#overview-page .sketch-overview .panel {border-radius:19px;padding:18px}#overview-page .sketch-overview {gap:12px;margin:14px 0}}
+
+/* Application navigation and keyboard access */
+.skip-content {position:fixed;z-index:10000;left:16px;top:-100px;padding:12px 18px;background:#183e30;color:white;border-radius:10px}
+.skip-content:focus {top:12px}
+#mobile-pages {display:none}
+#page-title {scroll-margin-top:12px}
+:where(a,button,summary,select,[role="slider"]):focus-visible {outline:3px solid #226d96;outline-offset:3px}
+.study-date-picker .segments label:has(input:focus-visible) {outline:2px solid #226d96;outline-offset:1px}
+.study-date-track {--Dash-Text-Primary:#2b4a3b}
+#method-page summary {padding-block:10px}
+#method-page .guide-topic p {max-width:85ch;font-size:14px;line-height:1.55}
+@media(max-width:760px){
+  .sidebar {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px}
+  .sidebar .brand {padding:4px 8px}
+  #mobile-pages {display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 13px;border:1px solid #d1dbd2;border-radius:10px;background:#fff;color:#274b37;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .menu-chevron {width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+  #mobile-pages[aria-expanded="true"] .menu-chevron {transform:translateY(2px) rotate(225deg)}
+  #dashboard-nav {display:none;grid-column:1/-1;padding:8px 0 0}
+  #mobile-pages[aria-expanded="true"] ~ #dashboard-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  #dashboard-nav .nav-link {min-height:44px;white-space:normal;padding:8px;line-height:1.25}
+  #dashboard-nav .icon {flex:none}
+}
+.study-day-types legend {display:flex;align-items:baseline;justify-content:space-between}
+#study-reset {border:0;background:transparent;color:#276348;padding:2px 5px;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#study-reset:disabled {visibility:hidden}
+#dashboard-nav .nav-link.current {background:#dfede4;border-color:#c7ddcf;color:#1d4f36}
+@media(max-width:760px){
+  .study-date-picker {background:#fff;border:1px solid #e0e7e1;border-radius:14px;padding:12px 14px}
+  .study-day-types .segments {width:100%}
+  .study-day-types .segments label {flex:1;text-align:center}
+}

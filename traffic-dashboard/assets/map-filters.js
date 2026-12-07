@@ -21,7 +21,7 @@
     }
 
     function summarize(days, period, dateWindow, hours, swaps, dates, minHour, maxHour) {
-        const allDays = days === "All days";
+        const allDays = days !== "Date range";
         const customHours = period === "Custom interval";
         const first = dates[allDays ? 0 : dateWindow[0]];
         const last = dates[allDays ? dates.length - 1 : dateWindow[1]];
@@ -31,9 +31,9 @@
             "All hours": times, "Rush hour": "07:00–09:59 and 16:00–19:59",
             "Off-peak": "06:00–06:59, 10:00–15:59 and 20:00–21:59"
         };
-        const dateText = first > last ? "Check date range" : dateFormat.formatRange(new Date(first), new Date(last));
+        const dateText = ["Weekdays", "Weekends"].includes(days) ? days : first > last ? "Check date range" : dateFormat.formatRange(new Date(first), new Date(last));
         const hourText = customHours || period === "All hours" ? times : period;
-        const dateHint = first > last ? "Choose an end date on or after the start date." : (allDays ? "Full study week" : "");
+        const dateHint = first > last ? "Choose an end date on or after the start date." : (allDays ? (days === "All days" ? "Full study week" : dateFormat.formatRange(new Date(first), new Date(last))) : "");
         let hourHint = windows[period] + " daily · Bangkok time";
         if (customHours) {
             hourHint = allDays ? "These hours repeat each day." : (first === last ? "Bangkok time" :

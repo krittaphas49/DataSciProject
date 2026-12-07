@@ -1,11 +1,11 @@
 """Overview links and site-level evidence for field investigations."""
 from collections import Counter
 from datetime import date, datetime
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlencode
 
 from dash import dcc, html
 
-from analysis import ADAPT, INVENTORY, TRAFFIC_CLASSES
+from analysis import ADAPT, DAY_PRESETS, INVENTORY, TRAFFIC_CLASSES
 from investigation_data import CASES, MIN_RAIN_DATES, MIN_RAIN_HOURS, dates, rank_locations
 
 
@@ -76,7 +76,7 @@ def daily_readings(case):
 
 
 def ranked_list(cases, mode, compact=False, week=None):
-    rows = []
+    rows, unranked = [], []
     ranking_cases = week if week is not None else cases
     for key, rank, score in rank_locations(ranking_cases, mode):
         if compact and (rank is None or rank > 3):
@@ -105,15 +105,58 @@ def ranked_list(cases, mode, compact=False, week=None):
                    html.Small(note) if week is None else html.Small(daily_readings(cases[key]))]
         if week is not None and mode == "rain":
             content.append(html.Small(f"Full week · {note}"))
-        rows.append(html.Li(dcc.Link(content, href=f"/investigate?site={key}&rank={mode}", className="case-link")))
+        row = html.Li(dcc.Link(content, href=f"/investigate?site={key}&rank={mode}", className="case-link"))
+        (rows if rank is not None else unranked).append(row)
+    if unranked:
+        return html.Div([
+            html.Ul(rows, className="case-shortlist field-ranks") if rows else None,
+            html.Details([html.Summary(f"Unranked locations ({len(unranked)})"),
+                          html.Ul(unranked, className="case-shortlist field-ranks")],
+                         className="unranked-cases", open=not rows)
+        ])
     if not rows:
         return html.P("No locations meet this rule for the full study week." if week is not None
                       else "No locations meet this rule on the selected days.")
     return html.Ul(rows, className="case-shortlist" if compact else "case-shortlist field-ranks")
 
 
+def priority_table(cases, week=None):
+    source = week if week is not None else cases
+    rows = []
+    for key, rank, score in rank_locations(source, "watch"):
+        if rank is None or rank > 3:
+            break
+        case = source[key]
+        name = CASES[key]["name"]
+        rows.append(html.Tr([
+            html.Td(rank), html.Th(dcc.Link(name + " →", href=f"/investigate?site={key}&rank=watch",
+                                           title=f"Open field investigation for {name}"), scope="row"),
+            html.Td(f"{case['dry_busy']:.1f}%"),
+            html.Td(f"{case['stats']['gap']:+.1f} pp"),
+            html.Td(len(case["reports"])),
+            html.Td(html.Strong(f"{score[0]:.1f}"))
+        ]))
+    if not rows:
+        return html.P("No locations have enough matched observations to rank in this period.")
+    return html.Div(html.Table([
+        html.Caption("Full-week scores and inputs" if week is not None else "Priority scores and inputs"),
+        html.Thead(html.Tr([html.Th(label, scope="col") for label in
+                            ("Rank", "Location", "Busy in dry hours", "Change in rain",
+                             "Nearby reports", "Score / 100")])),
+        html.Tbody(rows)
+    ]), className="priority-table-wrap", role="region", tabIndex=0,
+        **{"aria-label": "Field priorities and their three criteria"})
+
+
 def shortlist(cases, mode, day, week=None):
-    return [*ranking_criteria(mode, day, week is not None), ranked_list(cases, mode, compact=True, week=week),
+    criteria = ranking_criteria(mode, day, week is not None)
+    if mode == "watch":
+        if week is not None:
+            criteria[0] = html.P("The score and its three inputs use the full study week. Open a location for readings on the selected date.", className="case-rule")
+        result = [priority_table(cases, week), html.Small("pp = percentage points. Change in rain compares busy hours in rainy and matched dry conditions.")]
+    else:
+        result = [ranked_list(cases, mode, compact=True, week=week)]
+    return [*criteria, *result,
             dcc.Link(f"Browse all {len(cases)} locations →", href=f"/investigate?rank={mode}")]
 
 
@@ -186,6 +229,13 @@ def evidence(key, case, day, mode, weekly_case=None):
     location = CASES[key]
     cams = location["cameras"]
     group = "Near adaptive signals" if cams and INVENTORY[cams[0]]["group"] == ADAPT else "Other signal location"
+    target = location["preferred_camera"]
+    if cams and INVENTORY[cams[0]]["site"]:
+        target = "site/" + INVENTORY[cams[0]]["site"]
+    query = {"location": target, "view": "busy"}
+    if day not in DAY_PRESETS:
+        query["date"] = day
+    map_label = "Find on camera map · full week →" if day in ("Weekdays", "Weekends") else "Find on camera map →"
     n = len(case["reports"])
     if n:
         timing = f"{case['busy_rain']} of {n} filed in hours with both recorded rain and busy traffic."
@@ -194,7 +244,9 @@ def evidence(key, case, day, mode, weekly_case=None):
     return html.Article([
         dcc.Link("← Back to ranked locations", href=f"/investigate?rank={mode}", className="case-back"),
         html.Div([
-            html.Div([html.H2(location["name"]), html.Small(f"{group} · {quantity(len(cams), 'camera')} · {day}")]),
+            html.Div([html.H2(location["name"]), html.Small(f"{group} · {quantity(len(cams), 'camera')} · {day}"),
+                      dcc.Link(map_label, href="/map?" + urlencode(query),
+                             className="case-map-link") if cams else None]),
             html.Div([html.Small("Suggested field check"), html.Strong(location["action"])], className="case-next") if location["action"] else None
         ], className="case-evidence-head"),
         watch_breakdown(weekly_case if weekly_case is not None else case, weekly_case is not None) if mode == "watch" else None,

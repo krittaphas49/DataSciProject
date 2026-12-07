@@ -71,3 +71,12 @@
 .watch-row {display:grid; grid-template-columns:minmax(0, 215px) minmax(30px, 190px) auto; gap:10px; align-items:center; margin:7px 0; font-size:13px}
 .watch-row b {font-variant-numeric:tabular-nums}
 .watch-row .case-rate-track i {background:#438568}
+
+.case-map-link {display:block;width:fit-content;margin-top:6px;padding:5px 0;font-size:13px;font-weight:600;color:#206245;text-underline-offset:3px}
+.unranked-cases {border-top:1px solid var(--line);margin-top:12px}
+.unranked-cases > summary {cursor:pointer;padding:12px 0;font-weight:600;font-size:14px}
+.unranked-cases .case-shortlist {margin-top:0}
+@media (max-width:600px) {
+  .case-link-title {flex-wrap:wrap}
+  .case-link-title strong {flex:1 1 9em}
+}

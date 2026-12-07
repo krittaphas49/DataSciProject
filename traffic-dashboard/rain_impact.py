@@ -7,12 +7,16 @@ from statistics import mean
 import plotly.graph_objects as go
 from dash import dcc, html
 
-from analysis import ADAPT, NON, INVENTORY, SIGNAL_TRAFFIC, selected_day
+from analysis import ADAPT, NON, INVENTORY, SIGNAL_TRAFFIC, read_rows, selected_day
+from signal_labels import signal_badge
 
 GROUPS = (ADAPT, NON)
 ALL = "All signal groups"
 STEP = timedelta(hours=1)
 OFFSETS = tuple(range(-2, 5))
+INTERVALS = {"Hourly": 1, "3 hours": 3, "Daily": 24}
+GAUGE_DISTANCES = {(row["camera_id"], row["nearest_station"]): float(row["distance_m"])
+                   for row in read_rows("rain_gauge_distances.csv")}
 
 
 def layout():
@@ -23,7 +27,22 @@ def layout():
                 ("All", ALL), ("Near adaptive signals", ADAPT), ("Other signals", NON)]],
                 ALL, id="rain-group", inline=True, className="segments"),
         ], className="rv-filter"),
-        html.Div(id="rain-content"),
+        html.Div([
+            html.Div(id="rain-summary"),
+            html.Section([
+                html.Div([html.H2("Traffic and rainfall over time"),
+                          html.Fieldset([html.Legend("Time interval"), dcc.RadioItems(
+                              list(INTERVALS), "Daily", id="rain-interval", className="segments",
+                              inline=True)], className="rv-interval")], className="rv-trend-head"),
+                html.P("Each interval uses camera-hours with both a traffic rating and a gauge reading. "
+                       "The line shows the share of busy hours. Bars show average hourly rainfall.", className="rv-caption"),
+                dcc.Graph(id="rain-trend", responsive=True, config={"displayModeBar": False},
+                          style={"height": "340px"}),
+                html.Small("Bangkok time · Each camera counts equally for traffic. "
+                           "Each linked gauge counts once per observed hour for rainfall.", className="rv-sample")
+            ], className="panel rv-trend"),
+            html.Div(id="rain-details")
+        ], id="rain-content"),
     ], id="rain-page", hidden=True)
 
 
@@ -110,7 +129,7 @@ def weather_comparison(total):
     if total["gap"] is None:
         return html.Section([
             html.H2("Busy hours in rain and dry weather"),
-            html.P("No rainy hours have comparable dry readings for this selection.")
+            html.P("No rainy hours could be paired with dry readings from the same camera and clock hour. Try another date or signal group.")
         ], className="panel rv-comparison")
     gap = total["gap"]
     rows = []
@@ -127,13 +146,69 @@ def weather_comparison(total):
         difference = f"{abs(gap):.1f} percentage points {'higher' if gap > 0 else 'lower'} in rain"
     return html.Section([
         html.H2("How often is traffic busy?"),
-        html.P("Busy = moderate or heavy traffic at the camera.", className="rv-caption"),
+        html.P("Busy means moderate or heavy. Rainy and dry hours are matched by camera, time of day and weekday or weekend.", className="rv-caption"),
         html.Div(rows, className="rv-bars"),
         html.Strong(difference, className="rv-difference"),
         html.Small(f"{count_label(total['hours'], 'rainy camera-hour')} · "
                    f"{count_label(total['count'], 'camera')} · {count_label(total['dates'], 'rainy day')}",
                    className="rv-sample")
     ], className="panel rv-comparison")
+
+
+def trend_figure(day, groups, upload, interval):
+    hours = INTERVALS[interval]
+    readings, stations = upload["readings"], upload["gauge_at"]
+    traffic, gauge_hours = defaultdict(lambda: defaultdict(list)), defaultdict(dict)
+    bins = set()
+    for (cam, stamp), busy in SIGNAL_TRAFFIC.items():
+        if INVENTORY[cam]["group"] not in groups or not selected_day(stamp, day):
+            continue
+        start = stamp.replace(hour=stamp.hour // hours * hours)
+        bins.add(start)
+        key = stamp.isoformat()
+        station = stations.get(key, {}).get(cam)
+        mm = readings.get(key, {}).get(cam)
+        if mm is not None and station:
+            traffic[start][cam].append(busy)
+            gauge_hours[start][station, stamp] = mm
+
+    times, busy_rates, rain_rates = [], [], []
+    support = []
+    if bins:
+        start, end = min(bins), max(bins)
+        while start <= end:
+            cams, obs = traffic[start], gauge_hours[start]
+            times.append(start.replace(tzinfo=None))
+            busy_rates.append(mean(mean(values) for values in cams.values()) if cams else None)
+            rain_rates.append(mean(obs.values()) if obs else None)
+            support.append([len(cams), sum(map(len, cams.values())), len(obs)])
+            start += timedelta(hours=hours)
+    fig = go.Figure()
+    fig.add_bar(x=times, y=rain_rates, name="Rainfall", yaxis="y2", marker_color="#81b6d9", opacity=.65,
+                customdata=support, hovertemplate="Rainfall %{y:.2f} mm/h · %{customdata[2]} gauge-hours<extra></extra>")
+    fig.add_scatter(x=times, y=busy_rates, name="Busy hours", mode="lines+markers", connectgaps=False,
+                    line=dict(color="#176148", width=2.5), marker=dict(size=5), customdata=support,
+                    hovertemplate="Busy %{y:.1f}% · %{customdata[0]} cameras · %{customdata[1]} camera-hours<extra></extra>")
+    if not any(value is not None for value in busy_rates):
+        fig.add_annotation(text="No camera-hours have both traffic and rainfall readings.", showarrow=False,
+                           x=.5, y=.5, xref="paper", yref="paper")
+    fig.update_layout(template="plotly_white", margin=dict(l=8, r=8, t=38, b=15),
+                      font=dict(family="Inter, Arial", size=11, color="#41574b"), hovermode="x unified",
+                      legend=dict(orientation="h", x=0, y=1.17, traceorder="reversed"),
+                      xaxis=dict(type="date", title="Date" if hours == 24 else "Date and time",
+                                 tickformat="%d %b" if hours == 24 else "%H:%M\n%d %b", nticks=6,
+                                 hoverformat="%a %d %b" if hours == 24 else "%a %d %b, %H:%M",
+                                 automargin=True, showgrid=False, fixedrange=True),
+                      yaxis=dict(title="Busy hours (%)", ticksuffix="%", range=[0,100], dtick=25,
+                                 color="#175b43", gridcolor="#e2e9e4", automargin=True, fixedrange=True),
+                      yaxis2=dict(title="Rainfall (mm/h)", overlaying="y", side="right",
+                                  color="#285b80", rangemode="tozero", automargin=True, showgrid=False, fixedrange=True),
+                      bargap=.2)
+    if hours == 24:
+        fig.update_xaxes(tickmode="array", tickvals=[t for t, value in zip(times, busy_rates) if value is not None])
+    if not any(value for value in rain_rates):
+        fig.update_yaxes(range=[0, 1], selector=dict(side="right"))
+    return fig
 
 
 def location_panel(pairs):
@@ -151,7 +226,9 @@ def location_panel(pairs):
         for name, site in increases:
             entries.append(html.Details([
                 html.Summary([
-                    html.Div([html.Span(name), html.B(f"+{site['gap']:.1f}")], className="rv-site-head"),
+                    html.Div([html.Span([html.Span(name, className="rv-site-name"),
+                                         signal_badge({p.cam for p in by_site[name]})], className="signal-location"),
+                              html.B(f"+{site['gap']:.1f} pp")], className="rv-site-head"),
                     html.Div(html.I(style={"width": f"{100*site['gap']/max_gap}%"}), className="rv-site-bar"),
                     html.Small(f"{count_label(site['hours'], 'rainy camera-hour')} · {count_label(site['dates'], 'day')}")
                 ]),
@@ -170,7 +247,7 @@ def location_panel(pairs):
 def event_panel(events):
     title = html.H2("Traffic around the start of rain")
     if not events:
-        return html.Section([title, html.P("No complete seven-hour rain spells for this selection.")],
+        return html.Section([title, html.P("No rain onset has a complete set of matched readings from two hours before to four hours after. Try a broader date selection.")],
                             className="panel rv-event")
     stats = [summarize([event[j] for event in events]) for j in range(len(OFFSETS))]
     labels = ["2 h before", "1 h before", "Rain starts", "1 h after", "2 h after", "3 h after", "4 h after"]
@@ -187,17 +264,17 @@ def event_panel(events):
                       font=dict(family="Inter, Arial",color="#54645d",size=11),
                       xaxis=dict(tickmode="array",tickvals=OFFSETS,ticktext=["−2h","−1h","Start","+1h","+2h","+3h","+4h"],
                                  automargin=True,showgrid=False,fixedrange=True),
-                      yaxis=dict(automargin=True,gridcolor="#e5ece8",rangemode="tozero",fixedrange=True))
+                      yaxis=dict(title="Percentage points", automargin=True,gridcolor="#e5ece8",rangemode="tozero",fixedrange=True))
     peak = max(range(2,len(OFFSETS)), key=lambda j:stats[j]["gap"])
     lag = OFFSETS[peak]
     moment = "at the start of rain" if lag == 0 else f"{count_label(lag, 'hour')} after rain started"
-    peak_note = (f"Largest rise: +{stats[peak]['gap']:.1f} points {moment}." if stats[peak]["gap"] > 0
+    peak_note = (f"Busy traffic was {stats[peak]['gap']:.1f} points above the dry rate {moment}." if stats[peak]["gap"] > 0
                  else "Busy hours stayed at or below the dry rate after rain started.")
     dates = len({event[2].stamp.date() for event in events})
-    support = (f"{count_label(len(events), 'rain spell')} at {count_label(stats[2]['count'], 'camera')} "
+    support = (f"{count_label(len(events), 'camera observation')} of rain starting at {count_label(stats[2]['count'], 'camera')} "
                f"across {count_label(dates, 'day')}.")
     return html.Section([
-        title, html.P("Difference from a dry hour, in percentage points.", className="rv-caption"),
+        title, html.P("Above zero means traffic was busy more often than in matching dry hours.", className="rv-caption"),
         dcc.Graph(figure=fig, style={"height":"240px"}, config={"displayModeBar":False,"responsive":True}),
         html.Strong(peak_note, className="rv-event-result"), html.Small(support, className="rv-sample")
     ], className="panel rv-event")
@@ -207,6 +284,8 @@ GAUGE_LABELS = {
     "บ่อสูบศาลอาญารัชดา": "Ratchada Criminal Court pump station",
     "ส.ดาวคะนอง": "Dao Khanong", "ส.คลองเจ้าคุณสิงห์": "Khlong Chao Khun Sing",
     "สนข.สาทร": "Sathon district office", "สนข.บางรัก": "Bang Rak district office",
+    "สนข.ยานนาวา": "Yan Nawa district office", "ส.สามเสน-ค.แสนแสบ": "Sam Sen – Khlong Saen Saep",
+    "ส.คลองบางเขนใหม่": "Khlong Bang Khen Mai",
 }
 
 
@@ -228,33 +307,46 @@ def rainfall_peak(upload, day, groups):
             if mm == peak:
                 station = stations.get(cam)
                 key = (stamp, station or f"Camera #{cam}")
-                hits.setdefault(key, set()).add(info["name"])
+                hits.setdefault(key, set()).add(cam)
     return peak, hits
 
 
 def peak_card(upload, day, groups):
     mm, hits = rainfall_peak(upload, day, groups)
-    if mm is None:
-        caption = html.P("No gauge readings for this selection.")
-    elif mm == 0:
-        caption = html.P("All observed hours were dry.")
+    amount = "—" if mm is None else f"{mm:g} mm"
+    if mm is None or mm == 0:
+        message = "No gauge readings for this selection." if mm is None else "All observed hours were dry."
+        caption = [html.Dl([html.Div([html.Dt("Rain in one hour"), html.Dd(amount, className="rv-peak-amount")])],
+                           className="rv-peak-grid"), html.P(message)]
     else:
         readings = []
-        for (stamp, station), locations in sorted(hits.items()):
+        for (stamp, station), cameras in sorted(hits.items()):
             name = upload.get("gauge_names", {}).get(station, station)
             label = GAUGE_LABELS.get(name, station)
-            location = min(locations, key=lambda value: (len(value), value))
+            distances = {cam: GAUGE_DISTANCES.get((cam, station)) for cam in cameras}
+            nearest = []
+            if all(distance is not None for distance in distances.values()):
+                closest = min(distances.values())
+                nearest = [f"#{cam} · {INVENTORY[cam]['name']}"
+                           for cam in sorted(cameras, key=int) if distances[cam] == closest]
             start = datetime.fromisoformat(stamp)
             readings.append(html.Div([
-                html.Strong(f"{label} · {start:%d %b, %H:%M}–{start+STEP:%H:%M}"),
-                html.Small(f"Near {location}")
+                html.Dl([
+                    html.Div([html.Dt("Gauge location"), html.Dd(label)], className="rv-peak-location"),
+                    html.Div([html.Dt("Rain in one hour"), html.Dd(amount, className="rv-peak-amount")]),
+                    html.Div([html.Dt("Bangkok time"), html.Dd(html.Time(
+                        [f"{start:%a %d %b %Y}", html.Br(), f"{start:%H:%M}–{start+STEP:%H:%M}"],
+                        dateTime=start.isoformat()))])
+                ], className="rv-peak-grid"),
+                html.Small(f"Closest linked camera ({closest:g} m): " + " / ".join(nearest)
+                           if nearest else "Camera distance unavailable.")
             ], className="rv-gauge"))
         caption = [readings[0]]
         if len(readings) > 1:
             caption.append(html.Details([html.Summary(f"{len(readings)-1} more at this level"),*readings[1:]]))
     return html.Section([
         html.H2("Wettest hour"),
-        html.Div([html.B("—" if mm is None else f"{mm:g}"),html.Span("mm of rain")],className="rv-peak-value"),
+        html.P("Highest hourly reading at gauges linked to the selected signal-area cameras.", className="rv-caption"),
         html.Div(caption)
     ],className="panel rv-peak")
 
@@ -276,6 +368,6 @@ def render(result, groups, upload, day):
                                 f"{total['rain']:.2f}% ({change:+.1f}% relative to the dry rate)."))
     return [
         html.Div([weather_comparison(total), peak_card(upload or {}, day, groups)], className="rv-summary-grid"),
-        html.Div([event_panel(events), location_panel(pairs)], className="rv-charts-grid"),
-        html.Details(method, className="panel rv-method")
+        [html.Div([event_panel(events), location_panel(pairs)], className="rv-charts-grid"),
+         html.Details(method, className="panel rv-method")]
     ]
