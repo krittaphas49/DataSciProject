@@ -48,7 +48,7 @@ def dates(day, camera):
                    if cam == camera and rain_impact.selected_day(stamp, day)})
 
 
-def build(day, weather, reports):
+def build(day, weather, reports, camera_ids=None):
     """Summarize selected locations and count the coverage of distinct jam reports.
 
     A ticket can mention several topics but contributes only one report. Nearby
@@ -65,10 +65,12 @@ def build(day, weather, reports):
     cases = {}
     case_by_camera = {}
     for key, location in CASES.items():
-        cameras = location["cameras"]
+        cameras = tuple(c for c in location["cameras"] if camera_ids is None or c in camera_ids)
+        if not cameras:
+            continue
         stats = rain_impact.summarize([pair for pair in pairs if pair.cam in cameras])
         dry_samples = [dry_traffic[cam] for cam in cameras if dry_traffic[cam]]
-        cases[key] = dict(stats=stats, dry_busy=mean(mean(s) for s in dry_samples) if dry_samples else None,
+        cases[key] = dict(cameras=cameras, stats=stats, dry_busy=mean(mean(s) for s in dry_samples) if dry_samples else None,
                           dry_hours=sum(map(len, dry_samples)), watch=None, reports=[], busy_rain=0, dry_reports=0,
                           rainy_reports=0, weather_missing=0, traffic_missing=0)
         case_by_camera.update({camera: key for camera in cameras})
@@ -85,7 +87,7 @@ def build(day, weather, reports):
         hour = filed_at.replace(minute=0, second=0, microsecond=0)
         rating = TRAFFIC_CLASSES.get((cam, hour))
         rain = readings.get(hour.isoformat(), {}).get(cam)
-        signal_camera = cam in INVENTORY and INVENTORY[cam]["signal_area"]
+        signal_camera = (camera_ids is None or cam in camera_ids) and cam in INVENTORY and INVENTORY[cam]["signal_area"]
         joined = signal_camera and rating is not None and rain is not None
         rainy = joined and rain > 0
         busy_rain = rainy and rating in {"Medium", "High"}
@@ -132,7 +134,7 @@ def attach_daily_readings(cases, day, readings):
                 if mm is not None:
                     rain[cam].append(mm)
     for key, case in cases.items():
-        cameras = CASES[key]["cameras"]
+        cameras = case["cameras"]
         camera_rates = [mean(traffic[cam]) for cam in cameras if traffic[cam]]
         case["daily_busy"] = mean(camera_rates) if camera_rates else None
         case["daily_peak_rain"] = max((mm for cam in cameras for mm in rain[cam]), default=None)

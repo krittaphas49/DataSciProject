@@ -75,11 +75,8 @@
 .report-register .report-column-headings th {background:#edf2ee;color:#34473b;font-weight:650}
 .report-register tbody th[scope=row] {color:var(--ink);background:transparent;font-weight:550}
 #report-topic-rows td {text-align:right}
-.report-register thead th:not(:first-child) {text-align:right}
+.report-register:has(#report-topic-rows) thead th:not(:first-child) {text-align:right}
 .report-total {background:#eef5ef;font-weight:650}
-.report-register .report-record-heading {padding:20px 0 10px;text-align:left;background:white;font-weight:400}
-.report-record-heading h3 {margin:0 0 3px}
-.report-record-heading small {color:#536259;font-size:12px}
 .report-record-tools {display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:8px}
 .report-record-tools label {display:block;color:#536259;font-size:12px;font-weight:600;margin-bottom:3px}
 .report-record-tools > div:first-child {width:220px}.report-record-tools > div:nth-child(2) {width:132px}
@@ -95,3 +92,13 @@
     .report-record-tools > div:nth-child(n) {width:100%;min-width:0}
     .report-record-tools > div:first-child,.report-record-tools > small {grid-column:1/-1;margin:0}
 }
+
+.report-topic-toggle {display:inline-flex;align-items:baseline;gap:7px;background:transparent;color:inherit;padding:4px 2px;font:inherit;text-align:left;cursor:pointer}
+.report-topic-toggle::before {content:"";align-self:center;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+.report-topic-toggle[aria-expanded="true"]::before {transform:rotate(45deg)}
+.report-topic-toggle:hover {text-decoration:underline;text-underline-offset:2px}
+.report-topic-toggle:focus-visible {outline:2px solid #256647;outline-offset:2px}
+
+.report-issue-breakdown {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);align-items:center}
+.report-issue-breakdown > * {min-width:0}
+@media(max-width:760px){.report-issue-breakdown {grid-template-columns:minmax(0,1fr);gap:0}}

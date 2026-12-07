@@ -287,3 +287,18 @@ th {background:#f3f5f1;color:#6e786f;font-weight:500}td {border-color:#edf0ea}.m
   .study-day-types .segments {width:100%}
   .study-day-types .segments label {flex:1;text-align:center}
 }
+
+.topbar {flex-wrap:wrap;gap:14px 20px}
+.topbar .header-controls {display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 20px;min-width:0;max-width:100%}
+.district-picker {width:clamp(170px,17vw,245px);min-width:0}
+.district-label {display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;gap:6px;color:#536159;font-size:12px;font-weight:600}
+#all-districts {padding:0 2px;background:transparent;color:#245c46;font-size:12px;text-decoration:underline;text-underline-offset:2px}
+#map-header-days {min-width:195px}
+#map-header-days .map-filter[open] {z-index:8}
+@media(max-width:760px){
+  .topbar .header-controls {width:100%}
+  .district-picker {width:min(100%,260px)}
+}
+@media(max-width:550px){
+  .district-picker,#map-header-days {width:100%}
+}

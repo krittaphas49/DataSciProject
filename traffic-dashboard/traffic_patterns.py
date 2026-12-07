@@ -30,17 +30,17 @@ def location_name(key):
     return key[5:] if key.startswith("site/") else f"{SITES[key]['name']} · #{key}"
 
 
-def locations(group):
-    keys = {location_id(cam) for cam, c in SITES.items() if group in (ALL, c["group"])}
+def locations(group, camera_ids=None):
+    keys = {location_id(cam) for cam, c in SITES.items() if group in (ALL, c["group"]) and (camera_ids is None or cam in camera_ids)}
     return [{"label": "All locations", "value": ALL}] + [
         {"label": location_name(key), "value": key}
         for key in sorted(keys, key=lambda k: (not k.startswith("site/"), location_name(k)))]
 
 
 @lru_cache(maxsize=20)
-def observations(day, group, location):
+def observations(day, group, location, camera_ids=None):
     return [(cam, t, "Busy" if value else "Light") for (cam, t), value in SIGNAL_TRAFFIC.items()
-            if group in (ALL, SITES[cam]["group"])
+            if (camera_ids is None or cam in camera_ids) and group in (ALL, SITES[cam]["group"])
             and (location == ALL or location_id(cam) == location) and selected_day(t, day)]
 
 

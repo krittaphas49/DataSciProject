@@ -121,19 +121,21 @@
 .signal-adaptive {background:#e4f1e9;color:#255e42}
 .signal-other {background:#f7efd8;color:#76570b}
 .signal-outside {background:#ebedf0;color:#4d555f}
-#overview-page .sketch-overview {grid-template-columns:repeat(2,minmax(0,1fr))}
-#overview-page .survey-mini {grid-column:1/-1}
+#overview-page .sketch-overview {grid-template-columns:minmax(0,5fr) minmax(220px,3fr);align-items:stretch}
+#overview-page .sketch-overview > .panel {min-width:0}
+#overview-page .complaint-mini {grid-column:1/-1}
 #overview-page .comparison-mini {grid-column:auto;display:block}
 #overview-page .priority-table-wrap {overflow-x:auto;margin:12px 0 4px}
-#overview-page .priority-table-wrap table {width:100%;min-width:595px;font-variant-numeric:tabular-nums}
+#overview-page .priority-table-wrap table {width:100%;font-variant-numeric:tabular-nums}
 #overview-page .priority-table-wrap caption {text-align:left;color:#46594d;font-size:12px;font-weight:650;margin-bottom:6px}
-#overview-page .priority-table-wrap :is(th,td) {padding:9px 10px;text-align:right;font-size:13px}
-#overview-page .priority-table-wrap :is(th,td):nth-child(2) {text-align:left}
+#overview-page .priority-table-wrap :is(th,td) {padding:8px 4px;text-align:right;font-size:12px}
+#overview-page .priority-table-wrap th:first-child {text-align:left}
+#overview-page .priority-table-wrap th {white-space:normal;line-height:1.35}
 #overview-page .priority-table-wrap thead th {font-size:12px}
 #overview-page .priority-table-wrap tbody tr:first-child {background:#eff7f2}
 #overview-page .priority-table-wrap a {text-decoration:underline;text-underline-offset:2px;color:#165e46}
 #overview-page #summary > small {display:block;color:#536259}
-@media(max-width:650px){#overview-page .sketch-overview {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){#overview-page .sketch-overview {grid-template-columns:minmax(0,1fr)}}
 .signal-badges {display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
 #overview-page .priority-table-wrap tbody td:last-child strong {display:inline-block;min-width:4ch;padding:2px 6px;border-radius:5px;background:#e4f0e8;color:#24563c}
 

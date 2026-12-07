@@ -29,6 +29,7 @@ def layout():
         ], className="rv-filter"),
         html.Div([
             html.Div(id="rain-summary"),
+            html.Div(id="rain-details"),
             html.Section([
                 html.Div([html.H2("Traffic and rainfall over time"),
                           html.Fieldset([html.Legend("Time interval"), dcc.RadioItems(
@@ -41,7 +42,7 @@ def layout():
                 html.Small("Bangkok time · Each camera counts equally for traffic. "
                            "Each linked gauge counts once per observed hour for rainfall.", className="rv-sample")
             ], className="panel rv-trend"),
-            html.Div(id="rain-details")
+            html.Div(id="rain-method")
         ], id="rain-content"),
     ], id="rain-page", hidden=True)
 
@@ -155,13 +156,13 @@ def weather_comparison(total):
     ], className="panel rv-comparison")
 
 
-def trend_figure(day, groups, upload, interval):
+def trend_figure(day, groups, upload, interval, camera_ids=None):
     hours = INTERVALS[interval]
     readings, stations = upload["readings"], upload["gauge_at"]
     traffic, gauge_hours = defaultdict(lambda: defaultdict(list)), defaultdict(dict)
     bins = set()
     for (cam, stamp), busy in SIGNAL_TRAFFIC.items():
-        if INVENTORY[cam]["group"] not in groups or not selected_day(stamp, day):
+        if (camera_ids is not None and cam not in camera_ids) or INVENTORY[cam]["group"] not in groups or not selected_day(stamp, day):
             continue
         start = stamp.replace(hour=stamp.hour // hours * hours)
         bins.add(start)
@@ -368,6 +369,6 @@ def render(result, groups, upload, day):
                                 f"{total['rain']:.2f}% ({change:+.1f}% relative to the dry rate)."))
     return [
         html.Div([weather_comparison(total), peak_card(upload or {}, day, groups)], className="rv-summary-grid"),
-        [html.Div([event_panel(events), location_panel(pairs)], className="rv-charts-grid"),
-         html.Details(method, className="panel rv-method")]
+        html.Div([event_panel(events), location_panel(pairs)], className="rv-charts-grid"),
+        html.Details(method, className="panel rv-method")
     ]

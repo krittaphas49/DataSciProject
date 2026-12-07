@@ -1,7 +1,7 @@
 /* Keep navigation controls outside the area used for street geometry and markers. */
 #map-page .map-toolbar {
   display: grid;
-  grid-template-columns: max-content minmax(155px,205px) minmax(140px,180px);
+  grid-template-columns: max-content minmax(140px,180px);
   align-items: start;
   gap: 12px 24px;
   padding-bottom: 14px;
@@ -27,7 +27,7 @@
 }
 .map-location-controls > summary small {font-weight: 400; margin-left: 12px}
 #map-page .camera-filters {
-  grid-template-columns: minmax(150px, .8fr) minmax(180px, 1.1fr) minmax(240px, 1.3fr);
+  grid-template-columns: minmax(180px, 1fr) minmax(240px, 1fr);
   align-items: start;
   margin: 0;
   padding: 4px 0 0;
@@ -92,7 +92,7 @@
 #map-hour-filter .map-filter-popup {left:auto; right:0}
 .map-filter-head {display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; font-size:14px}
 .map-filter-done {background:#e8f1e9; color:#28553c; padding:4px 10px; font-size:12px; font-weight:600}
-#map-page .map-filter-popup .segments {width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+.map-filter-popup .segments {width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
 .map-window {
   min-width:0; margin:12px 0 0; border:0; padding:4px 6px;
   --Dash-Fill-Interactive-Strong:#347557;

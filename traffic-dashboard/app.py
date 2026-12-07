@@ -18,7 +18,7 @@ import investigation_timeline
 import rain_impact
 import study_map
 import traffic_patterns as patterns
-from analysis import ADAPT, CAMERAS, DAY_PRESETS, INVENTORY, INVALID_CAMERAS, NON, ROOT, ROWS, SIGNAL_TRAFFIC, TRAFFIC_IDS, MISSING_CLASS, parse_rain, selected_day, summarize
+from analysis import ADAPT, CAMERAS, DAY_PRESETS, INVENTORY, INVALID_CAMERAS, NON, ROOT, ROWS, SIGNAL_TRAFFIC, TRAFFIC_IDS, MISSING_CLASS, parse_rain, read_rows, selected_day, summarize
 
 app = Dash(__name__, title="Intersection review | Bangkok traffic", update_title=None)
 app.index_string = app.index_string.replace("<html>", '<html lang="en">')
@@ -28,7 +28,6 @@ SIGNAL_NAMES = {ADAPT: "Near adaptive signals", NON: "Other signal locations"}
 study_dates = sorted({time.date() for _, time, _ in ROWS})
 study_period = f"{study_dates[0]:%d %b} – {study_dates[-1]:%d %b %Y}"
 dates_by_preset = {preset: [d for d in study_dates if selected_day(d, preset)] for preset in DAY_PRESETS}
-junction_count = len({site for site, _ in CAMERAS.values()})
 overview = lru_cache(maxsize=3)(summarize)
 rain_file = ROOT / "data/rain_by_camera_bma_gauges_2026-08-25_to_31.csv"
 default_reports = complaints.load()
@@ -36,13 +35,34 @@ default_rain, _ = parse_rain(rain_file.read_text(encoding="utf-8-sig"))
 
 
 @lru_cache(maxsize=3)
-def investigation_results(day):
-    return investigation_data.build(day, default_rain, default_reports)
+def investigation_results(day, districts):
+    cameras = district_cameras(districts)
+    return investigation_data.build(day, district_rain(districts), active_reports(False, districts), cameras)
 
 
-def weekly_reference(day, mode):
+CAMERA_DISTRICTS = {row["camera_id"]: row["district"] for row in read_rows("camera_districts.csv")}
+DISTRICT_NAMES = sorted(set(complaints.DISTRICTS.values()) |
+                        {r["district"] for r in default_reports} |
+                        set(CAMERA_DISTRICTS.values()))
+
+
+def district_cameras(districts):
+    return frozenset(c for c in INVENTORY if not districts or INVENTORY[c]["district"] in districts)
+
+
+@lru_cache(maxsize=6)
+def district_rain(districts):
+    if not districts:
+        return default_rain
+    cameras = district_cameras(districts)
+    readings = {stamp: {c: mm for c, mm in values.items() if c in cameras}
+                for stamp, values in default_rain["readings"].items()}
+    return dict(default_rain, readings=readings)
+
+
+def weekly_reference(day, mode, districts):
     if day not in DAY_PRESETS and mode in {"watch", "rain"}:
-        return investigation_results("All days")[0]
+        return investigation_results("All days", districts)[0]
     return None
 
 
@@ -133,6 +153,7 @@ def guide_topic(title, *parts):
 
 
 method = html.Section([
+    html.P(id="method-district-scope"),
     html.H2("Two numbers used throughout the dashboard"),
     html.Div([
         html.Article([html.H3("Busy hours"), html.Strong("4 in 10"),
@@ -177,21 +198,24 @@ def dashboard_path(path):
     return path if path in PAGE_TITLES or path == "/investigate" else "/"
 
 
-def camera_coverage():
-    total = len(INVENTORY) + len(INVALID_CAMERAS)
-    near = sum(c["signal_area"] for c in INVENTORY.values())
-    matched = len(CAMERAS)
+def camera_coverage(districts=()):
+    cameras = district_cameras(districts)
+    invalid = sum(not districts or CAMERA_DISTRICTS.get(cam, "Unassigned") in districts for cam in INVALID_CAMERAS)
+    total = len(cameras) + invalid
+    near = sum(INVENTORY[c]["signal_area"] for c in cameras)
+    matched = len(cameras & CAMERAS.keys())
+    sites = len({CAMERAS[c][0] for c in cameras & CAMERAS.keys()})
     groups = [
         ("matched", matched, "At adaptive signals"),
         ("pending", near - matched, "Near other signals"),
-        ("outside", len(INVENTORY) - near, "Outside signal areas"),
-        ("invalid", len(INVALID_CAMERAS), "Unsuitable view")
+        ("outside", len(cameras) - near, "Outside signal areas"),
+        ("invalid", invalid, "Unsuitable view")
     ]
     return html.Section([
         html.Div([html.H2("Camera coverage"),
                   html.Div([html.Strong(near),html.Span(f"of {total} cameras")],className="scope-number"),
                   html.P("Usable cameras within 500 m of a traffic signal"),
-                  html.Small(f"{junction_count} named adaptive intersections"),
+                  html.Small(f"{sites} named adaptive intersections"),
                   dcc.Link("Explore camera map →", href="/map", className="overview-action")],className="scope-main"),
         html.Button(["Camera breakdown", html.Span(className="menu-chevron", **{"aria-hidden": "true"})],
                     id="coverage-toggle", type="button",
@@ -208,13 +232,13 @@ def camera_coverage():
 
 def overview_layout():
     return html.Div([
-        camera_coverage(),
+        html.Div(camera_coverage(), id="overview-coverage"),
         html.Section([
             html.Article([html.H3("Where to investigate"), html.Div(id="summary")],className="panel survey-mini"),
-            html.Article([html.H3("Cameras with the most reports"),html.P("Reports matched to the nearest camera within 500 m."),html.Div(id="complaint-rank"),
-                          dcc.Link("Explore citizen complaints →", href="/complaints", className="overview-action")],className="panel complaint-mini"),
             html.Article([html.H3("Rush hour vs. off-peak"),html.Div(id="ratio-compare"),
-                          html.Div(id="rain-result")],className="panel comparison-mini")
+                          html.Div(id="rain-result")],className="panel comparison-mini"),
+            html.Article([html.H3("Cameras with the most reports"),html.P("Assigned to the nearest camera within 500 m."),html.Div(id="complaint-rank"),
+                          dcc.Link("View complaints →", href="/complaints", className="overview-action")],className="panel complaint-mini")
         ],className="sketch-overview"),
         html.Section([
             html.Div([html.Div([html.H2("When is traffic busiest?"),
@@ -228,6 +252,18 @@ def overview_layout():
                          className="overview-hour-values")
         ],className="chart")
     ],id="overview-page")
+
+
+app.clientside_callback("function() { return []; }", Output("districts", "value"),
+                        Input("all-districts", "n_clicks"), prevent_initial_call=True)
+
+
+@app.callback(Output("overview-coverage","children"), Output("method-district-scope","children"),
+              Input("districts","value"), Input("day","data"))
+def location_coverage(districts, day):
+    scope = (f"Current selection · {len(district_cameras(districts))} usable cameras · "
+             f"{len(complaints.reports_on_day(active_reports(False, districts), day)):,} reports · {day}.")
+    return camera_coverage(districts), scope
 
 
 def study_date_marks(dates):
@@ -272,7 +308,14 @@ app.layout = html.Div([
             html.H1(id="page-title", children="Overview", tabIndex=-1),
             html.Div([
                 study_date_filter(),
-                html.Div([icon("calendar"), html.Span(study_period)], className="date study-period")
+                html.Div(study_map.date_filter(), id="map-header-days", hidden=True),
+                html.Div([
+                    html.Div([html.Label("Districts", htmlFor="districts"),
+                              html.Button("All districts", id="all-districts", type="button",
+                                          title="Show data from every district")], className="district-label"),
+                    dcc.Dropdown(DISTRICT_NAMES, [], id="districts", multi=True,
+                                 placeholder="All districts", persistence=True, persistence_type="session")
+                ], className="district-picker")
             ], className="header-controls")
         ], className="topbar"),
         html.Div([
@@ -322,7 +365,7 @@ app.clientside_callback(
               Output("report-filters", "hidden"),
               Output("traffic-page", "hidden"),
               Output("rain-page", "hidden"), Output("method-page", "hidden"),
-              Output("citizen-page","hidden"), Output("investigation-page", "hidden"), Output("day-filter", "hidden"), Output("coverage", "hidden"), Output("page-title", "children"),
+              Output("citizen-page","hidden"), Output("investigation-page", "hidden"), Output("day-filter", "hidden"), Output("map-header-days", "hidden"), Output("coverage", "hidden"), Output("page-title", "children"),
               *[Output("nav-"+symbol, "className") for _, _, symbol in PAGES],
               Input("location-url", "pathname"))
 def navigate(path):
@@ -333,14 +376,14 @@ def navigate(path):
     active_page = path
     return (path != "/", not on_map, path not in ("/complaints", "/map"),
             path != "/traffic", path != "/rainfall",
-            path != "/methodology", path != "/complaints", not detail, path in ("/map", "/methodology"),
+            path != "/methodology", path != "/complaints", not detail, on_map, not on_map,
             detail or on_map or path in ("/methodology", "/rainfall", "/complaints", "/traffic"),
             "Field investigations" if detail else titles[active_page],
             *["nav-link current" if active_page == url or (detail and url == "/") else "nav-link" for url in titles])
 
 
 @app.callback(Output("map-site", "options"), Output("map-site", "value"),
-              Input("map-group", "value"), Input("map-district", "value"), Input("location-url", "search"),
+              Input("map-group", "value"), Input("districts", "value"), Input("location-url", "search"),
               Input("location-url", "pathname"), State("map-site", "value"), State("day","data"))
 def available_locations(group, district, search, path, location, study_day):
     options = study_map.location_options(group,district)
@@ -353,14 +396,12 @@ def available_locations(group, district, search, path, location, study_day):
             set_props("map-report-topic", {"value":"All topics"})
             if not target:
                 target = study_map.ALL
-                options = study_map.location_options("All")
+                options = study_map.location_options("All", district)
                 set_props("map-group", {"value":"All"})
-                set_props("map-district", {"value":study_map.DISTRICTS})
         if target and target not in {o["value"] for o in options}:
-            all_options = study_map.location_options("All", study_map.DISTRICTS)
+            all_options = study_map.location_options("All", district)
             if target in {o["value"] for o in all_options}:
                 set_props("map-group", {"value": "All"})
-                set_props("map-district", {"value": study_map.DISTRICTS})
                 options = all_options
         if target in {o["value"] for o in options}:
             location = target
@@ -381,21 +422,21 @@ def available_locations(group, district, search, path, location, study_day):
 
 
 @app.callback(Output("tp-site", "options"), Output("tp-site", "value"),
-              Input("tp-group", "value"), State("tp-site", "value"))
-def traffic_locations(group, location):
-    options = patterns.locations(group)
+              Input("tp-group", "value"), Input("districts","value"), State("tp-site", "value"))
+def traffic_locations(group, districts, location):
+    options = patterns.locations(group, district_cameras(districts))
     return options, location if any(o["value"] == location for o in options) else patterns.ALL
 
 
 @app.callback(Output("tp-hourly", "figure"), Output("tp-peak", "children"), Output("tp-heat", "children"),
               Output("tp-sample", "children"), Output("tp-scope", "data"),
               Input("location-url", "pathname"), Input("day", "data"), Input("tp-group", "value"),
-              Input("tp-site", "value"))
-def traffic_charts(path, day, group, location):
+              Input("tp-site", "value"), Input("districts", "value"))
+def traffic_charts(path, day, group, location, districts):
     if (path or "").rstrip("/") != "/traffic":
         return (no_update,) * 5
-    scope = [day, group, location]
-    rows = patterns.observations(*scope)
+    scope = [day, group, location, sorted(districts or [])]
+    rows = patterns.observations(day, group, location, district_cameras(districts))
     fig, peak = patterns.hourly_chart(rows)
     cameras = len({cam for cam, _, _ in rows})
     sample = f"{cameras} rated camera{'s' if cameras != 1 else ''} · {len(rows):,} camera-hours"
@@ -412,12 +453,13 @@ slot_ids = {"type":"tp-slot", "stamp":ALL}
 def traffic_ranking(scope, times, cleared, ids):
     if not scope:
         return no_update, no_update, no_update, True, ["false"] * len(ids)
-    day, group, location = scope
+    day, group, location, districts = scope
     latest, stamp = max(((ts or -1, item["stamp"]) for ts, item in zip(times, ids)), default=(-1, None))
     selected = stamp if latest > (cleared or -1) else None
-    rows = patterns.observations(*scope)
-    named = any(c["site"] and group in (patterns.ALL, c["group"]) and location in (patterns.ALL, "site/" + c["site"])
-                for c in patterns.SITES.values())
+    cameras = district_cameras(districts)
+    rows = patterns.observations(day, group, location, cameras)
+    named = any(cam in cameras and c["site"] and group in (patterns.ALL, c["group"]) and location in (patterns.ALL, "site/" + c["site"])
+                for cam,c in patterns.SITES.items())
     title, period, bars = patterns.ranking(rows, datetime.fromisoformat(selected) if selected else None, day, named)
     return title, period, bars, selected is None, ["true" if item["stamp"] == selected else "false" for item in ids]
 
@@ -443,7 +485,7 @@ app.clientside_callback(
               Input("map-site", "value"), Input("map-group", "value"), Input("map-date-window", "value"),
               Input("map-selected-hours", "data"),
               Input("map-layer", "value"), Input("location-url", "pathname"),
-              Input("map-district","value"), Input("report-repeat","value"), Input("map-complaint-toggle","value"),
+              Input("districts","value"), Input("report-repeat","value"), Input("map-complaint-toggle","value"),
               Input("map-days","value"), Input("map-period","value"), Input("map-report-topic","value"))
 def refresh_map(location, group, date_window, hours, layer, view, district, exclude_repeats, toggle, days, period, report_topic):
     if (view or "/").rstrip("/") != "/map":
@@ -467,17 +509,18 @@ app.clientside_callback(ClientsideFunction(namespace="cameraMap", function_name=
                         Output("map-rendered", "children"), Input("map-data", "data"))
 
 
-def active_reports(exclude):
-    return [r for r in default_reports if not (exclude and r["repeat"])]
+def active_reports(exclude, districts=()):
+    return [r for r in default_reports if not (exclude and r["repeat"]) and
+            (not districts or r["district"] in districts)]
 
 
 @app.callback(Output("report-hours","children"), Output("report-hour-summary","children"),
               Input("report-repeat","value"), Input("day","data"),
-              Input("report-hour-cat","value"), Input("location-url","pathname"))
-def complaint_hours(exclude_repeats, day, topics, path):
+              Input("report-hour-cat","value"), Input("location-url","pathname"), Input("districts", "value"))
+def complaint_hours(exclude_repeats, day, topics, path, districts):
     if (path or "/").rstrip("/") != "/complaints":
         return no_update, no_update
-    return complaints.hourly_chart(active_reports(exclude_repeats), day, topics)
+    return complaints.hourly_chart(active_reports(exclude_repeats, districts), day, topics)
 
 
 @app.callback(*[Output(k, "children") for k in ("citizen-kpis", "district-reports", "report-types", "report-topic-rows",
@@ -485,33 +528,37 @@ def complaint_hours(exclude_repeats, day, topics, path):
               Output("report-case-page", "options"), Output("report-case-page", "value"),
               Input("report-repeat", "value"), Input("day", "data"),
               Input("report-case-filter", "value"), Input("report-case-topic", "value"),
-              Input("report-case-page", "value"), Input("location-url", "pathname"))
-def citizen_reports(exclude_repeats, day, status_filter, topic_filter, page, path):
+              Input("report-case-page", "value"), Input("location-url", "pathname"), Input("districts", "value"))
+def citizen_reports(exclude_repeats, day, status_filter, topic_filter, page, path, districts):
     if (path or "/").rstrip("/") != "/complaints":
         return (no_update,) * 8
     page = page if ctx.triggered_id == "report-case-page" else 1
-    return complaints.render(active_reports(exclude_repeats), day, status_filter, topic_filter, page)
+    result = complaints.render(active_reports(exclude_repeats, districts), day, status_filter, topic_filter, page)
+    if ctx.triggered_id in ("report-case-page", "report-case-topic", "report-case-filter"):
+        return (no_update,) * 4 + result[4:]
+    return result
 
 
 @app.callback(Output("summary", "children"), Input("day", "data"), Input("location-url", "search"),
-              Input("location-url", "pathname"))
-def review_priorities(day, search, path):
+              Input("location-url", "pathname"), Input("districts", "value"))
+def review_priorities(day, search, path, districts):
     if dashboard_path(path) != "/":
         return no_update
     mode = investigation_view.ranking_mode(search)
-    return investigation_view.shortlist(investigation_results(day)[0], mode, day, weekly_reference(day, mode))
+    return investigation_view.shortlist(investigation_results(day, tuple(sorted(districts or [])))[0], mode, day, weekly_reference(day, mode, tuple(sorted(districts or []))))
 
 
 @app.callback(Output("profile", "figure"), Output("coverage", "children"),
               Output("complaint-rank","children"),Output("ratio-compare","children"),
               Output("overview-hour-table", "children"),
-              Input("day", "data"), Input("report-repeat", "value"), Input("location-url", "pathname"))
-def refresh(day, exclude_repeats, path):
+              Input("day", "data"), Input("report-repeat", "value"), Input("location-url", "pathname"), Input("districts", "value"))
+def refresh(day, exclude_repeats, path, districts):
     if dashboard_path(path) != "/":
         return (no_update,) * 5
-    reports = active_reports(exclude_repeats)
-    g = overview(day)
-    counts=Counter(r["cam"] for r in (reports or []) if r["cam"] in INVENTORY and selected_day(datetime.fromisoformat(r["time"]),day))
+    cameras = district_cameras(districts)
+    reports = active_reports(exclude_repeats, districts)
+    g = overview(day, cameras)
+    counts=Counter(r["cam"] for r in (reports or []) if r["cam"] in cameras and selected_day(datetime.fromisoformat(r["time"]),day))
     reported = sorted(counts.items(), key=lambda item: (-item[1],int(item[0])))[:3]
     report_list = html.Ol([html.Li([
         html.Div([html.Strong(INVENTORY[cam]["name"]),html.B(str(n), title="Reports within 500 m")], className="overview-row-head"),
@@ -530,7 +577,7 @@ def refresh(day, exclude_repeats, path):
         difference = (f"The ratio is {abs(delta):.1f}% {direction} near adaptive signals."
                       if abs(delta) >= 0.05 else "The two median ratios differ by less than 0.1%.")
     compare = html.Div([
-        html.Small("Median camera ratio · 1× means busy hours are equally common in both periods."),
+        html.Small("Median camera ratio · 1× means no difference."),
         html.Div([html.Div([html.Span(SIGNAL_NAMES[group]), html.Strong(ratio(value))])
                   for group, value in [(ADAPT, adaptive), (NON, other)]], className="ratio-pair"),
         html.Span(difference, className="ratio-change")
@@ -540,24 +587,27 @@ def refresh(day, exclude_repeats, path):
                          [[f"{h:02d}:00", percent(g[ADAPT]["hourly"].get(h)),
                            percent(g[NON]["hourly"].get(h))] for h in hours])
     count=sum(c["count"] for c in g.values())
-    footer=f"{len(INVENTORY)} usable cameras · {junction_count} intersections with adaptive signals · {count:,} hourly traffic ratings near signals on the selected days"
+    footer=f"{len(cameras)} usable cameras · {count:,} hourly traffic ratings near signals on the selected days"
     return line_chart(g),footer,report_list,compare,hourly_values
 
 
 @app.callback(Output("case-evidence", "children"), Output("case-scope", "children"),
               Output("case-hour-panel", "hidden"), Output("case-camera", "options"), Output("case-camera", "value"),
               Input("location-url", "pathname"), Input("location-url", "search"), Input("day", "data"),
-              State("case-camera", "value"))
-def investigation_page(path, search, day, camera):
+              Input("districts", "value"), State("case-camera", "value"))
+def investigation_page(path, search, day, districts, camera):
     if (path or "").rstrip("/") != "/investigate":
         return (no_update,) * 5
     key = investigation_view.selected_case(search)
-    cases, funnel = investigation_results(day)
+    districts = tuple(sorted(districts or []))
+    cases, funnel = investigation_results(day, districts)
     mode = investigation_view.ranking_mode(search)
-    week = weekly_reference(day, mode)
+    week = weekly_reference(day, mode, districts)
+    if key and key not in cases:
+        return html.Div([html.P("This location is outside the selected districts."), dcc.Link("Browse locations in these districts →", href="/investigate")]), None, True, [], None
     if not key:
         return investigation_view.directory(cases, mode, day, week), None, True, [], None
-    cameras = investigation_data.CASES[key]["cameras"]
+    cameras = cases[key]["cameras"]
     options = [{"label": f"#{cam}", "value": cam} for cam in cameras]
     if camera not in cameras:
         preferred = investigation_data.CASES[key]["preferred_camera"]
@@ -568,29 +618,29 @@ def investigation_page(path, search, day, camera):
 
 @app.callback(Output("case-date", "options"), Output("case-date", "value"),
               Input("case-camera", "value"), Input("day", "data"), Input("location-url", "search"),
-              Input("location-url", "pathname"))
-def investigation_dates(camera, day, search, path):
+              Input("location-url", "pathname"), Input("districts", "value"))
+def investigation_dates(camera, day, search, path, districts):
     if (path or "").rstrip("/") != "/investigate":
         return no_update, no_update
     key = investigation_view.selected_case(search)
-    if not key or camera not in investigation_data.CASES[key]["cameras"]:
+    if not key or camera not in district_cameras(districts) or camera not in investigation_data.CASES[key]["cameras"]:
         return [], None
-    records = investigation_results(day)[0][key]["reports"]
+    records = investigation_results(day, tuple(sorted(districts or [])))[0][key]["reports"]
     return investigation_view.date_options(key, camera, day, records, default_rain["readings"])
 
 
 @app.callback(Output("case-timeline", "children"), Input("case-camera", "value"),
               Input("case-date", "value"), Input("day", "data"),
-              Input("location-url", "search"), Input("location-url", "pathname"))
-def investigation_chart(camera, date_iso, day, search, path):
+              Input("location-url", "search"), Input("location-url", "pathname"), Input("districts", "value"))
+def investigation_chart(camera, date_iso, day, search, path, districts):
     if (path or "").rstrip("/") != "/investigate":
         return no_update
     key = investigation_view.selected_case(search)
-    if not key or camera not in investigation_data.CASES[key]["cameras"]:
+    if not key or camera not in district_cameras(districts) or camera not in investigation_data.CASES[key]["cameras"]:
         return None
     if date_iso not in investigation_data.dates(day, camera):
         return html.P("No camera date selected for these days.")
-    records = investigation_results(day)[0][key]["reports"]
+    records = investigation_results(day, tuple(sorted(districts or [])))[0][key]["reports"]
     return investigation_timeline.render(camera, date_iso, default_rain["readings"], records)
 
 
@@ -599,8 +649,8 @@ def investigation_chart(camera, date_iso, day, search, path):
 def refresh_ranking(scope, show_all):
     if not scope:
         return no_update, no_update
-    day, group, location = scope
-    sites = ranked_units(overview(day), group)
+    day, group, location, districts = scope
+    sites = ranked_units(overview(day, district_cameras(districts)), group)
     if location != patterns.ALL:
         sites = [s for s in sites if patterns.location_id(s["ids"][0]) == location]
     count = len(sites)
@@ -630,31 +680,31 @@ def rain_template():
                     headers={"Content-Disposition": 'attachment; filename="rainfall-template.csv"'})
 
 
-@app.callback(Output("rain-summary", "children"), Output("rain-details", "children"),
-              Input("day", "data"), Input("rain-group", "value"), Input("location-url", "pathname"))
-def rainfall(day, selected_group, path):
+@app.callback(Output("rain-summary", "children"), Output("rain-details", "children"), Output("rain-method", "children"),
+              Input("day", "data"), Input("rain-group", "value"), Input("location-url", "pathname"), Input("districts", "value"))
+def rainfall(day, selected_group, path, districts):
     if dashboard_path(path) != "/rainfall":
-        return no_update, no_update
-    upload = default_rain
+        return no_update, no_update, no_update
+    upload = district_rain(tuple(sorted(districts or [])))
     groups = rain_impact.GROUPS if selected_group == rain_impact.ALL else (selected_group,)
     results = rain_impact.compute(day, (upload or {}).get("readings", {}))
     return rain_impact.render(results, groups, upload, day)
 
 
 @app.callback(Output("rain-trend", "figure"), Input("day", "data"), Input("rain-group", "value"),
-              Input("rain-interval", "value"), Input("location-url", "pathname"))
-def rainfall_trend(day, selected_group, interval, path):
+              Input("rain-interval", "value"), Input("location-url", "pathname"), Input("districts", "value"))
+def rainfall_trend(day, selected_group, interval, path, districts):
     if dashboard_path(path) != "/rainfall":
         return no_update
     groups = rain_impact.GROUPS if selected_group == rain_impact.ALL else (selected_group,)
-    return rain_impact.trend_figure(day, groups, default_rain, interval)
+    return rain_impact.trend_figure(day, groups, district_rain(tuple(sorted(districts or []))), interval, district_cameras(districts))
 
 
-@app.callback(Output("rain-result", "children"), Input("day", "data"), Input("location-url", "pathname"))
-def rainfall_preview(day, path):
+@app.callback(Output("rain-result", "children"), Input("day", "data"), Input("location-url", "pathname"), Input("districts", "value"))
+def rainfall_preview(day, path, districts):
     if dashboard_path(path) != "/":
         return no_update
-    upload = default_rain
+    upload = district_rain(tuple(sorted(districts or [])))
     samples = defaultdict(list)
     for stamp, values in (upload or {}).get("readings", {}).items():
         t=datetime.fromisoformat(stamp)

@@ -129,8 +129,8 @@ def priority_table(cases, week=None):
         case = source[key]
         name = CASES[key]["name"]
         rows.append(html.Tr([
-            html.Td(rank), html.Th(dcc.Link(name + " →", href=f"/investigate?site={key}&rank=watch",
-                                           title=f"Open field investigation for {name}"), scope="row"),
+            html.Th([html.Span(f"{rank}. "), dcc.Link(name + " →", href=f"/investigate?site={key}&rank=watch",
+                                           title=f"Open field investigation for {name}")], scope="row"),
             html.Td(f"{case['dry_busy']:.1f}%"),
             html.Td(f"{case['stats']['gap']:+.1f} pp"),
             html.Td(len(case["reports"])),
@@ -139,9 +139,8 @@ def priority_table(cases, week=None):
     if not rows:
         return html.P("No locations have enough matched observations to rank in this period.")
     return html.Div(html.Table([
-        html.Caption("Full-week scores and inputs" if week is not None else "Priority scores and inputs"),
         html.Thead(html.Tr([html.Th(label, scope="col") for label in
-                            ("Rank", "Location", "Busy in dry hours", "Change in rain",
+                            ("Location", "Dry busy hours", "Change in rain",
                              "Nearby reports", "Score / 100")])),
         html.Tbody(rows)
     ]), className="priority-table-wrap", role="region", tabIndex=0,
@@ -151,9 +150,11 @@ def priority_table(cases, week=None):
 def shortlist(cases, mode, day, week=None):
     criteria = ranking_criteria(mode, day, week is not None)
     if mode == "watch":
-        if week is not None:
-            criteria[0] = html.P("The score and its three inputs use the full study week. Open a location for readings on the selected date.", className="case-rule")
-        result = [priority_table(cases, week), html.Small("pp = percentage points. Change in rain compares busy hours in rainy and matched dry conditions.")]
+        if week is None:
+            criteria = criteria[1:]  # The three inputs are already in the column headings.
+        else:
+            criteria[0] = html.P("Full-week ranking. Open a location for the selected date.", className="case-rule")
+        result = [priority_table(cases, week), html.Small("pp = percentage points.")]
     else:
         result = [ranked_list(cases, mode, compact=True, week=week)]
     return [*criteria, *result,
@@ -227,7 +228,7 @@ def watch_breakdown(case, weekly=False):
 
 def evidence(key, case, day, mode, weekly_case=None):
     location = CASES[key]
-    cams = location["cameras"]
+    cams = case["cameras"]
     group = "Near adaptive signals" if cams and INVENTORY[cams[0]]["group"] == ADAPT else "Other signal location"
     target = location["preferred_camera"]
     if cams and INVENTORY[cams[0]]["site"]:
@@ -266,10 +267,10 @@ def evidence(key, case, day, mode, weekly_case=None):
 
 
 def scope(funnel, day):
-    stages = [("unique", "Citywide jam reports"), ("joined", "Near a signal camera with traffic and rain readings"),
+    stages = [("unique", "Jam reports in scope"), ("joined", "Near a signal camera with traffic and rain readings"),
               ("rainy", "Filed in a rainy hour"), ("busy_rain", "Also busy on camera")]
     return html.Details([
-        html.Summary(f"How many citywide jam reports can we compare? · {day}"),
+        html.Summary(f"How many jam reports can we compare? · {day}"),
         html.Ol([html.Li([html.Strong(f"{funnel[key]:,}"), html.Span(label)]) for key, label in stages]),
         html.P("Counts include any mention of a jam. Each report is counted once after removing repeated text. The last three steps use measurements from the hour it was filed.")
     ], className="panel case-scope")

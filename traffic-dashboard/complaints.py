@@ -8,7 +8,7 @@ from datetime import datetime
 from statistics import median
 
 import plotly.graph_objects as go
-from dash import Input, Output, State, clientside_callback, dcc, html
+from dash import ALL as ALL_COMPONENTS, MATCH, Input, Output, State, clientside_callback, dcc, html
 from analysis import BANGKOK, INVENTORY, ROOT, STUDY_START, STUDY_END, selected_day
 
 RADIUS_M = 500
@@ -129,18 +129,31 @@ def chart_card(title, *children):
     return html.Section([html.H2(title), *children], className="panel report-chart")
 
 
-def ranked_bars(items):
-    """Ranked counts share one zero baseline within each chart."""
+def main_issue_breakdown(rows):
+    items = sorted(counts(rows).items(), key=lambda item: (-item[1], item[0]))
     if not items:
-        return html.P("No reports for these days.")
-    maximum = max(count for _, count in items)
-    return html.Ol([
+        return html.P("No reports for this selection.")
+
+    labels = [CATEGORY_LABELS.get(topic, topic) for topic, _ in items]
+    values = [count for _, count in items]
+    colors = [HOUR_COLORS.get(topic, "#63736a") for topic, _ in items]
+    total = sum(values)
+    fig = go.Figure(go.Pie(
+        labels=labels, values=values, sort=False, direction="clockwise", showlegend=False,
+        marker=dict(colors=colors, line=dict(color="white", width=1)),
+        text=[f"{n/total:.0%}" if n/total >= .05 else "" for n in values],
+        textinfo="text", textposition="inside", insidetextorientation="horizontal",
+        textfont=dict(color="white", size=14),
+        hovertemplate="%{label}<br>%{value:,} reports · %{percent:.1%}<extra></extra>"
+    ))
+    ranking = html.Ol([
         html.Li([
             html.Div([html.Span(label), html.Strong(f"{count:,}")], className="report-bar-caption"),
-            html.Div(html.I(style={"width": f"{100 * count / maximum:.2f}%"}),
-                     className="report-bar-track", **{"aria-hidden":"true"}),
-        ]) for label, count in items
+            html.Div(html.I(style={"width": f"{100 * count / values[0]:.2f}%", "backgroundColor": color}),
+                     className="report-bar-track", **{"aria-hidden": "true"})
+        ]) for label, count, color in zip(labels, values, colors)
     ], className="report-bars")
+    return html.Div([plot(fig, 305), ranking], className="report-issue-breakdown")
 
 
 def reports_on_day(rows, day):
@@ -208,14 +221,14 @@ def district_ranking(rows):
                        html.Tbody(result)], className="report-districts")
 
 
-def issue_summary(label, reports, row_class):
+def issue_summary(label, reports, row_class, **row_props):
     closed = sum(r["status"] == "Closed" for r in reports)
     progress = sum(r["status"] == "In progress" for r in reports)
     durations = [r["days"] for r in reports if r["days"] is not None]
     return html.Tr([html.Th(label, scope="row"), html.Td(f"{len(reports):,}"), html.Td(f"{progress:,}"),
                     html.Td(f"{closed:,}"), html.Td(f"{closed/len(reports):.1%}" if reports else "—"),
                     html.Td(f"{median(durations):.1f} days" if durations else "—")],
-                   className=row_class)
+                   className=row_class, **row_props)
 
 
 def render(rows, day, status_filter, topic_filter, page):
@@ -249,13 +262,16 @@ def render(rows, day, status_filter, topic_filter, page):
 
     summaries = []
     for group, reports in sorted(by_group.items(), key=closure_order):
-        summaries.append(issue_summary(group, reports, "report-group"))
+        button = html.Button(group, type="button", n_clicks=0, className="report-topic-toggle",
+                             id={"type": "closure-group", "group": group}, **{"aria-expanded": "false"})
+        summaries.append(issue_summary(button, reports, "report-group", key=group))
         for topic in sorted({r["category"] for r in reports}, key=lambda c: closure_order((c, by_topic[c]))):
-            summaries.append(issue_summary(CATEGORY_LABELS.get(topic, topic), by_topic[topic], "report-subissue"))
+            summaries.append(issue_summary(
+                CATEGORY_LABELS.get(topic, topic), by_topic[topic], "report-subissue",
+                id={"type": "closure-issue", "group": group, "topic": topic}, hidden=True, key=topic
+            ))
     summaries.append(issue_summary("All reports", rows, "report-total"))
-    chart_counts = counts(rows)
-    issue_chart = ranked_bars([(CATEGORY_LABELS.get(c, c), n)
-                               for c, n in sorted(chart_counts.items(), key=lambda item: (-item[1], item[0]))])
+    issue_chart = main_issue_breakdown(rows)
 
     topic_cases = rows if topic_filter == "All" else by_group.get(topic_filter, by_topic.get(topic_filter, []))
     cases = sorted((r for r in topic_cases if status_filter in ("All", r["status"])),
@@ -276,40 +292,53 @@ def render(rows, day, status_filter, topic_filter, page):
             pages, page)
 
 
-def issues_and_cases():
+def report_table(title, columns, body_id):
+    return html.Div(html.Table([
+        html.Thead(html.Tr([html.Th(label, scope="col") for label in columns], className="report-column-headings")),
+        html.Tbody(id=body_id)
+    ], className="report-register", **{"aria-label": title}), className="report-register-scroll",
+        role="region", tabIndex=0, **{"aria-label": title})
+
+
+def closure_rates():
+    return chart_card("Closure rates",
+        html.Small("Closed reports as a share of reports in each group, lowest first."),
+        report_table("Closure rates", ["Topic", "Reports", "In progress", "Closed", "Closure rate", "Median to close"],
+                     "report-topic-rows"))
+
+
+def case_records():
     groups = sorted({r["category_group"] for r in SUMMARY})
     topics = [{"label":"All topics", "value":"All"},
               *[{"label":f"{group} · all issues", "value":group} for group in groups],
               *[{"label":CATEGORY_LABELS[c], "value":c} for c in CATEGORIES]]
     statuses = [{"label":"All statuses", "value":"All"}, *[{"label":v, "value":v} for v in ("In progress", "Closed", "Unknown")]]
 
-    def headings(labels):
-        return html.Tr([html.Th(label, scope="col") for label in labels], className="report-column-headings")
-    return chart_card("Closure rates and case records",
-        html.Small("Lowest closure rate first. Each report counts once by its main issue. Closure rate is closed reports divided by reports in the same group."),
-        html.Div(html.Table([
-            html.Thead(headings(["Topic", "Reports", "In progress", "Closed", "Closure rate", "Median to close"])),
-            html.Tbody(id="report-topic-rows"),
-            html.Tbody([
-                html.Tr(html.Th([
-                    html.H3("Case records"),
-                    html.Small("These filters apply to the records below."),
-                    html.Div([
-                        html.Div([html.Label("Topic", htmlFor="report-case-topic"),
-                                  dcc.Dropdown(topics, "All", id="report-case-topic", clearable=False)]),
-                        html.Div([html.Label("Case status", htmlFor="report-case-filter"),
-                                  dcc.Dropdown(statuses, "All", id="report-case-filter", clearable=False, searchable=False)]),
-                        html.Div([html.Label("Rows", htmlFor="report-case-page"),
-                                  dcc.Dropdown([{"label":"1", "value":1}], 1, id="report-case-page",
-                                               clearable=False, searchable=False)]),
-                        html.Small(id="report-case-count", role="status")
-                    ], className="report-record-tools")
-                ], colSpan=6, className="report-record-heading")),
-                headings(["Report ID", "Reported (Bangkok)", "District", "Main issue", "Status", "Nearest camera"])
-            ]),
-            html.Tbody(id="report-case-rows")
-        ], className="report-register"), className="report-register-scroll", tabIndex=0,
-            role="region", **{"aria-label":"Issue summaries and case records"}))
+    return chart_card("Case records",
+        html.Div([
+            html.Div([html.Label("Topic", htmlFor="report-case-topic"),
+                      dcc.Dropdown(topics, "All", id="report-case-topic", clearable=False)]),
+            html.Div([html.Label("Case status", htmlFor="report-case-filter"),
+                      dcc.Dropdown(statuses, "All", id="report-case-filter", clearable=False, searchable=False)]),
+            html.Div([html.Label("Rows", htmlFor="report-case-page"),
+                      dcc.Dropdown([{"label":"1", "value":1}], 1, id="report-case-page",
+                                   clearable=False, searchable=False)]),
+            html.Small(id="report-case-count", role="status")
+        ], className="report-record-tools"),
+        report_table("Case records", ["Report ID", "Reported (Bangkok)", "District", "Main issue", "Status", "Nearest camera"],
+                     "report-case-rows"))
+
+
+clientside_callback(
+    """function(clicks, issues) {
+        const expanded = clicks % 2 === 1;
+        return [String(expanded), issues.map(() => !expanded)];
+    }""",
+    Output({"type": "closure-group", "group": MATCH}, "aria-expanded"),
+    Output({"type": "closure-issue", "group": MATCH, "topic": ALL_COMPONENTS}, "hidden"),
+    Input({"type": "closure-group", "group": MATCH}, "n_clicks"),
+    State({"type": "closure-issue", "group": MATCH, "topic": ALL_COMPONENTS}, "id")
+)
 
 
 clientside_callback(
@@ -327,6 +356,12 @@ def layout():
     return html.Section([
         html.Div(id="citizen-kpis"),
         html.Div([
+            chart_card("Main issues reported", html.Div(id="report-types")),
+            chart_card("Most reported districts",
+                       html.Div([html.Small("Top five by report count"),
+                                 dcc.Link("View report locations →", href="/map?reports=1")], className="district-chart-tools"),
+                       html.Div(id="district-reports")),
+            closure_rates(),
             chart_card("Reports by time of day",
                        html.Details([
                            html.Summary(["Choose topics", html.Strong(f"Total + {len(CATEGORIES)} topics", id="report-hour-summary")]),
@@ -337,11 +372,6 @@ def layout():
                                          [ALL_TOPICS, *CATEGORIES], id="report-hour-cat")
                        ], className="report-topic-picker"),
                        html.Div(id="report-hours"), html.Small("Bangkok time · shading marks rush hours")),
-            chart_card("Most reported districts",
-                       html.Div([html.Small("Top five by report count"),
-                                 dcc.Link("View report locations →", href="/map?reports=1")], className="district-chart-tools"),
-                       html.Div(id="district-reports")),
-            chart_card("Main issues reported", html.Div(id="report-types")),
-            issues_and_cases()
+            case_records()
         ], className="report-chart-stack")
     ], id="citizen-page", hidden=True)

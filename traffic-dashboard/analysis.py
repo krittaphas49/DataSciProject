@@ -94,11 +94,11 @@ def selected_day(stamp, day):
     return stamp.date().isoformat() == day
 
 
-def summarize(day):
+def summarize(day, camera_ids=None):
     periods = defaultdict(lambda: [[], []])
     hours = defaultdict(list)
     for cam, time, value in ROWS:
-        if not selected_day(time, day):
+        if (camera_ids is not None and cam not in camera_ids) or not selected_day(time, day):
             continue
         peak = time.hour in RUSH_HOURS
         periods[cam][int(peak)].append(value)
