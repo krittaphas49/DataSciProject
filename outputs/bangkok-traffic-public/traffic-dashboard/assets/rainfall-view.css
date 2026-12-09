@@ -1,0 +1,44 @@
+/* Rainfall comparisons use a shared 0–100% scale and show sample sizes beside estimates. */
+.rv-filter {display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:0 0 18px}
+.rv-filter-label {font-weight:600;font-size:13px}
+#rain-content {container-type:inline-size}
+.rv-summary-grid,.rv-charts-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+#rain-page .rv-summary-grid>.panel,#rain-page .rv-charts-grid>.panel {margin:0;min-width:0}
+#rain-page .rv-caption {margin:4px 0 12px;font-size:12px}
+.rv-bars {display:grid;gap:11px;max-width:700px;margin:20px 0 16px}
+.rv-weather-row {display:grid;grid-template-columns:42px minmax(0,1fr) 58px;align-items:center;gap:12px;font-size:13px}
+.rv-weather-row b,.rv-site-head b {text-align:right;font-variant-numeric:tabular-nums}
+.rv-weather-row b {font-size:17px}
+.rv-track,.rv-site-bar {background:#edf1ef;border-radius:6px;overflow:hidden}
+.rv-track {height:13px}
+.rv-track i,.rv-site-bar i {display:block;height:100%;border-radius:inherit}
+.rv-dry i {background:#93a39c}.rv-rain i,.rv-site-bar i {background:#4883a4}
+.rv-difference,.rv-event-result {font-weight:600;font-size:14px;display:block;color:#24465b}
+.rv-sample {display:block;margin-top:5px;font-size:11px;color:#596c62}
+.rv-gauge {display:grid;gap:4px;margin:6px 0}.rv-gauge strong {font-size:13px;font-weight:600}
+.rv-gauge small,.rv-peak details {font-size:12px}
+.rv-site {padding:8px 0;border-bottom:1px solid var(--line)}.rv-site:last-of-type {border:0}
+.rv-site summary {list-style:none;cursor:pointer}.rv-site summary::-webkit-details-marker {display:none}
+.rv-site-head {display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:550}
+.rv-site-head b {color:#356b8a;white-space:nowrap}.rv-site-name:after {content:' ›';color:#72847a}.rv-site[open] .rv-site-name:after {content:' ⌄'}
+.rv-site-bar {height:6px;margin:5px 0 1px}.rv-site small {font-size:10px}
+.rv-site p {margin:6px 0 0}.rv-event .dash-graph {min-width:0}
+.rv-method summary {font-size:13px;font-weight:600}.rv-method p {max-width:84ch}
+@container (max-width:720px){.rv-summary-grid,.rv-charts-grid {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:780px){.rv-weather-row {gap:8px}.rv-filter {justify-content:flex-start}.rv-filter .segments {max-width:100%;flex-wrap:wrap}}
+
+#rain-page .rv-trend {margin:0 0 16px;min-width:0}
+.rv-trend-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.rv-interval {margin:0;padding:0;border:0;min-width:0}
+.rv-interval legend {padding:0 0 3px;color:#536359;font-size:12px}
+#rain-page .rv-peak-grid {display:grid;grid-template-columns:minmax(80px,.75fr) minmax(0,1fr);gap:14px 12px;margin:12px 0}
+#rain-page .rv-peak-grid .rv-peak-location {grid-column:1/-1}
+#rain-page .rv-peak-grid dt {margin:0 0 3px;font-size:12px;font-weight:500;color:#526359}
+#rain-page .rv-peak-grid dd {margin:0;font-size:clamp(18px,1.55vw,23px);line-height:1.22;font-weight:620;color:#244b60;font-variant-numeric:tabular-nums}
+.rv-comparison,.rv-event {display:flex;flex-direction:column}
+.rv-comparison .rv-bars {flex:1;align-content:center;max-width:none}
+.rv-event .rv-event-result {margin-top:auto;padding-top:8px}
+.rv-site summary {display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:4px}
+.rv-site-head,.rv-site-bar {grid-column:1/-1}
+.rv-site-bar {grid-row:2;margin:0}
+#rain-page .rv-peak-grid .rv-peak-amount {font-size:clamp(36px,3.2vw,50px);line-height:1.08;font-weight:720;color:#22597b;letter-spacing:-.04em}

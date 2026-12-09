@@ -1,0 +1,82 @@
+.case-shortlist {list-style: none; padding: 0; margin: 8px 0}
+.case-shortlist li + li {border-top: 1px solid var(--line)}
+#overview-page .sketch-overview .case-shortlist li {padding: 0}
+.case-shortlist a.case-link {display: block; padding: 10px 6px; margin: 0; color: var(--ink); text-decoration: none; border-radius: 6px}
+.case-link-title {display: flex; align-items: center; justify-content: space-between; gap: 8px}
+.case-link-title strong {font-size: 14px; color: #175f83; text-decoration: underline; text-underline-offset: 3px}
+.case-link-title .case-open {flex: none; font-weight: 650; font-size: 11px; color: #174f70; background: #e8f2f8; padding: 3px 8px; border-radius: 5px}
+.case-shortlist a.case-link:hover, .case-shortlist a.case-link:focus-visible {background: #f0f6f9}
+.case-shortlist .case-link small {display: block; font-size: 12px; color: #515b54}
+.case-link:focus-visible,.case-related a:focus-visible {outline: 2px solid #175f83; outline-offset: 2px}
+.case-related, .case-page-nav {display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px}
+.case-page-nav {justify-content: space-between}
+.case-related a, #overview-page .sketch-overview .case-related a {display: inline-block; margin: 0; padding: 5px 0; font-size: 12px; color: #175f83; text-decoration: underline; text-underline-offset: 3px}
+.survey-mini .case-related {margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--line)}
+.case-link-action {display: block; color: #216346; font-size: 11px; line-height: 1.4}
+#investigation-page {display: grid; gap: 14px; min-width: 0}
+.case-back {width: fit-content; color: #266746; font-size: 13px; text-decoration: none}
+.case-evidence {padding: clamp(18px, 2vw, 28px)}
+.case-evidence-head, .case-timeline-head {display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap}
+#investigation-page h2, #investigation-page h3 {margin: 0}
+.case-evidence-head h2 {font-size: clamp(22px, 2vw, 30px); line-height: 1.2}
+.case-evidence small, .case-controls label {font-size: 12px; color: #58665b}
+.case-next {padding-left: 11px; border-left: 3px solid #519976; max-width: 330px}
+.case-next small, .case-next strong {display: block}
+.case-next strong {font-size: 14px; font-weight: 600; line-height: 1.4}
+.case-evidence-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 17px 0 12px}
+.case-evidence-stat {background: #f4f6f2; border-radius: 13px; padding: 13px 15px}
+.case-evidence-stat h3 {font-size: 14px; font-weight: 650}
+.case-evidence-stat small {display: block; line-height: 1.4; margin-top: 7px}
+.case-evidence-stat > span {display: inline-block; vertical-align: middle; font-size: 13px; margin-left: 9px}
+.case-report-count {display: inline-block; font-size: 26px; line-height: 1.3; font-variant-numeric: tabular-nums; vertical-align: middle}
+.case-rate {display: grid; grid-template-columns: 35px minmax(32px, 1fr) 54px; gap: 8px; align-items: center; font-size: 12px; margin-top: 5px}
+.case-rate b {text-align: right; font-variant-numeric: tabular-nums}
+.case-rate-track {overflow: hidden; height: 7px; background: #dae2dc; border-radius: 5px}
+.case-rate-track i {display: block; height: 100%; background: #82988a; border-radius: inherit}
+.case-rate.rain .case-rate-track i {background: #4f83a7}
+.case-help p {max-width: 80ch}
+.case-controls {display: flex; flex-wrap: wrap; gap: 10px}
+.case-controls label {display: block; margin-bottom: 4px; font-weight: 550}
+#case-camera {min-width: 108px} #case-date {min-width: 174px}
+.case-scope {font-size: 13px}
+.case-scope summary {cursor: pointer; font-weight: 600}
+.case-scope ol {list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px}
+.case-scope ol li {padding: 10px 12px; background: #f3f6f1; border-radius: 9px}
+.case-scope ol strong, .case-scope ol span {display: block}
+.case-scope ol strong {font-weight: 650; font-size: 22px}
+@media (max-width: 710px) {
+  .case-evidence-grid {grid-template-columns: 1fr}
+  .case-scope ol {grid-template-columns: 1fr 1fr}
+  .case-timeline-head > div, .case-controls > div {min-width: 0; max-width: 100%}
+  .case-controls {width: 100%}
+  #case-camera, #case-date {min-width: 0}
+  .case-controls > div:first-child {flex: 1}
+  .case-controls > div:last-child {flex: 1.6}
+}
+
+
+.case-directory {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:10px; padding:0; list-style:none}
+.case-directory a {height:100%; display:grid; grid-template-columns:1fr auto; align-items:start; gap:5px 8px; padding:12px; border:1px solid var(--line); border-radius:9px; color:#175f83; text-decoration:none}
+.case-directory strong {font-size:14px; text-decoration:underline}
+.case-directory small {grid-column:1/-1; color:var(--muted)}
+.case-directory .case-open {font-size:11px; white-space:nowrap}
+.case-directory a:hover, .case-directory a:focus-visible {background:#f0f6f9}
+.field-ranks {margin-top:14px}
+.field-ranks .case-link-title {justify-content:flex-start}
+.field-ranks .case-open {margin-left:auto}
+.watch-score {margin-left:auto; white-space:nowrap; color:#285a45; font-size:13px; font-variant-numeric:tabular-nums}
+.field-ranks .watch-score + .case-open {margin-left:0}
+.watch-breakdown {padding:14px 0; margin-top:12px; border-block:1px solid var(--line)}
+.watch-breakdown > small {display:block; margin:5px 0}
+.watch-row {display:grid; grid-template-columns:minmax(0, 215px) minmax(30px, 190px) auto; gap:10px; align-items:center; margin:7px 0; font-size:13px}
+.watch-row b {font-variant-numeric:tabular-nums}
+.watch-row .case-rate-track i {background:#438568}
+
+.case-map-link {display:block;width:fit-content;margin-top:6px;padding:5px 0;font-size:13px;font-weight:600;color:#206245;text-underline-offset:3px}
+.unranked-cases {border-top:1px solid var(--line);margin-top:12px}
+.unranked-cases > summary {cursor:pointer;padding:12px 0;font-weight:600;font-size:14px}
+.unranked-cases .case-shortlist {margin-top:0}
+@media (max-width:600px) {
+  .case-link-title {flex-wrap:wrap}
+  .case-link-title strong {flex:1 1 9em}
+}

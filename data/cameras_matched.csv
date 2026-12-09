@@ -1,101 +1,101 @@
-camera_id,camera_angle_valid,camera_invalid_reason,camera_group,matched_intersection_name,location_en,latitude,longitude
-915,True,,other_signal_candidate,,connect BMAcctv,13.72639,100.49213
-137,True,,neither,,Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road,13.8094,100.56754
-219,True,,other_signal_candidate,,Footbridge near Soi Ratchadaphisek 14 on Ratchadaphisek Road,13.78194,100.57389
-169,True,,other_signal_candidate,,Footbridge in front of Wat Sao  Hin  Near Soi Wong Sawang 3 on Wong Sawang Road,13.81863,100.51776
-332,False,Prediction might not be accurate,other_signal_candidate,,Rat Cha Wat Intersection,13.77951,100.52231
-542,True,,adaptive_candidate,แยกหลังสวน,Chit Lom Intersection,13.73428,100.54219
-136,True,,neither,,Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road,13.80954,100.56756
-1103,True,,neither,,17/5000 Ratchada-Ratchaphruek Intersection,13.71564,100.47907
-32,True,,other_signal_candidate,,Bang Yi Rue Intersection  on Phetkasem Road,13.72726,100.48711
-26,True,,other_signal_candidate,,Near Pao Leng Pharmacy on Mahai Sawan Road (Inbound),13.70289,100.48853
-413,False,Camera angle too low,other_signal_candidate,,Tanao Road,13.75318,100.49848
-206,True,,other_signal_candidate,,Footbridge near Soi Narathiwas 20 on Narathiwas Road,13.70545,100.53835
-18,True,,other_signal_candidate,,Saphan Daeng Intersection,13.79339,100.52995
-1361,True,,other_signal_candidate,,In front of The Bank of Thailand: BOT on Sam Sen Road,13.76854,100.50265
-126,True,,other_signal_candidate,,Near Soi Lat Phrao 30 on Lat Phrao Road,13.81003,100.57528
-1070,True,,other_signal_candidate,,Footbridge near Soi Phahon Yothin 18/2 on Phahon Yothin Road,13.8085,100.55705
-301,False,Prediction might not be accurate,other_signal_candidate,,Aoo Tong Nok Intersection,13.77215,100.50944
-158,True,,neither,,Footbridge near Soi Charoen Nakhon 46 on Charoen Nakhon Road,13.70981,100.49658
-1195,True,,other_signal_candidate,,Near the police box on Mahai Sawan Road (Inbound),13.70319,100.48865
-70,True,,other_signal_candidate,,"Near Thanachart Bank Public Company Limited,Branch Bang Khunphrom on Sam Sen Road",13.76855,100.50275
-224,True,,neither,,Footbridge near The Criminal Court on  Ratchadaphisek Road,13.81524,100.57553
-1408,True,,other_signal_candidate,,Central barrier in front of Cyber World Tower on Thiam Ruam Mit Road,13.76938,100.57331
-603,True,,adaptive_candidate,แยกนรารมณ์,Silom-Naradhiwas Intersection,13.7262,100.52797
-124,False,Prediction might not be accurate,other_signal_candidate,,Central barrier near the police box on Ratchadaphisek Road,13.80558,100.57475
-1589,False,Prediction might not be accurate,other_signal_candidate,,,13.75196,100.50886
-177,True,,other_signal_candidate,,Footbridge in front of Chatuchak Park on Phahon Yothin Road,13.80162,100.553
-595,True,,other_signal_candidate,,Ban Khaek Juncion,13.73075,100.49476
-1132,False,Not observing intersection,other_signal_candidate,,The flyover in front of Wat Suwan,13.72395,100.50916
-1112,True,,other_signal_candidate,,Sutthisan Intersection,13.78924,100.56173
-572,False,Tollway camera,neither,,Jor Por Ror  Intersection,13.78583,100.46178
-125,True,,other_signal_candidate,,Central barrier near the police box on Ratchadaphisek Road,13.80547,100.5751
-112,True,,other_signal_candidate,,near the police box on Thiam Ruam Mit Road,13.76947,100.5729
-1078,True,,other_signal_candidate,,The flyover in front of Wat Suwan,13.72394,100.50904
-556,True,,other_signal_candidate,,Vajira Intersection,13.78123,100.50988
-363,False,Prediction might not be accurate,other_signal_candidate,,Khatdusit Intersection,13.77652,100.52067
-75,True,,other_signal_candidate,,Under the overpass on Narathiwas Road,13.70057,100.5413
-529,True,,neither,,Henri Dunant Intersection,13.78462,100.39461
-604,True,,adaptive_candidate,แยกนรารมณ์,Silom-Naradhiwas Intersection,13.72629,100.52776
-150,True,,other_signal_candidate,,Footbridge near Samsenwittayalai School on Rama 6 Road,13.78381,100.5346
-432,True,,adaptive_candidate,แยกสามย่าน,Pathum Wan  Intersection,13.73258,100.52896
-178,True,,other_signal_candidate,,Footbridge in front of  PHYATHAI HOSPITAL 2 on Phahon Yothin Road,13.76938,100.54086
-371,True,,other_signal_candidate,,Thewet Intersection,13.76951,100.50385
-1039,True,,other_signal_candidate,,Near the police box on Rama 4 Road (Inbound),13.75485,100.50949
-233,True,,other_signal_candidate,,Opposite Chitralada Palace on Rama 5 Road,13.76967,100.51695
-939,False,Tollway camera,other_signal_candidate,,connect BMAcctv,13.76061,100.62467
-630,True,,other_signal_candidate,,Gesagomon Intersection,13.78334,100.5244
-913,True,,other_signal_candidate,,connect BMAcctv,13.74563,100.50571
-212,True,,other_signal_candidate,,Footbridge near Big C Ratchadaphisek on Ratchadaphisek Road,13.76772,100.57165
-11,True,,adaptive_candidate,แยกสามเหลี่ยมดินแดง,Traffic Lights near Soi Rajavithi  6 on Rajavithi  Road,13.76363,100.54106
-82,True,,adaptive_candidate,แยกประตูน้ำ,Footbridge near Soi Ratchaprarop 3 on Ratchaprarop Road,13.75352,100.54185
-88,True,,adaptive_candidate,"เซนต์หลุย (สะพาน 3) ,ซอยจันทร์ 18/7",Chan-Sathu Pradit Intersection Intersection,13.70591,100.52866
-251,True,,adaptive_candidate,แยกวิทยุ - เพชร,Footbridge near Dishongsaram Temple on Phetchaburi Road,13.74985,100.55148
-1804,False,Prediction might not be accurate,neither,,On Nut Road,13.71021,100.62955
-135,True,,neither,,Footbridge in front of Toyota Sure on  Ratchadaphisek Road,13.82394,100.57316
-500,True,,adaptive_candidate,แยกประตูน้ำ,Pra Tu Num Intersection,13.75001,100.54103
-1188,False,Tollway camera,neither,,Ratchathewi Intersection,13.78288,100.40926
-576,True,,other_signal_candidate,,Bang Lamphu Intersection,13.76216,100.4983
-228,True,,other_signal_candidate,,In front of Klang Hospital on Luang Road,13.74709,100.50944
-179,True,,other_signal_candidate,,Footbridge in front of  PHYATHAI HOSPITAL 2 on Phahon Yothin Road,13.76937,100.5407
-250,True,,adaptive_candidate,แยกอโศก - เพชร,Footbridge near Soi Phetchaburi 38 on Phetchaburi Road,13.74854,100.56598
-1076,False,Prediction might not be accurate,neither,,Footbridge near Soi Thoet Thai 21 on Ratchaphruek Road,13.71838,100.48378
-188,True,,other_signal_candidate,,Footbridge near Soi Rama 3 Soi68 on Rama 3 Road,13.7031,100.54591
-186,True,,other_signal_candidate,,Directional sign to Rama 3 Bridge on Ratchadaphisek Road,13.69827,100.54035
-1063,True,,other_signal_candidate,,Opposite Chitralada Palace,13.76964,100.51698
-120,True,,other_signal_candidate,,Ratchada-Sutthisan Intersection,13.78968,100.57441
-414,True,,other_signal_candidate,,Below/Under Phra Phuttha Yodfa Bridge (Memorial Bridge),13.74018,100.49792
-1060,True,,other_signal_candidate,,"In front of Sai Panya School, Krung Kasem Road",13.74295,100.51573
-127,True,,other_signal_candidate,,Near Soi Lat Phrao 30 on Lat Phrao Road,13.81001,100.57511
-277,True,,adaptive_candidate,แยกสามเหลี่ยมดินแดง,Footbridge near Soi Rang Nam on Phayathai Road,13.76429,100.53867
-370,True,,other_signal_candidate,,Thewet Intersection,13.76962,100.50368
-619,True,,adaptive_candidate,แยกอังรีดูนังต์,Pathum Wan  Intersection,13.73104,100.53356
-1071,False,Camera angle too low,other_signal_candidate,,Central barrier near Soi Phahon Yothin 18  on Kamphaeng Phet Road,13.79787,100.5512
-256,True,,adaptive_candidate,แยกประตูน้ำ,Footbridge near Soi Phetchaburi 27 on Phetchaburi Road,13.74953,100.54403
-395,True,,other_signal_candidate,,Sao Chingcha Intersection,13.7517,100.50174
-1028,False,Prediction might not be accurate,other_signal_candidate,,Red Bridge Intersection,13.79343,100.52996
-569,True,,other_signal_candidate,,Jor Por Ror  Intersection,13.75996,100.50763
-411,False,Camera angle too low,other_signal_candidate,,Phra Athit Road,13.76318,100.4949
-176,True,,other_signal_candidate,,Footbridge in front of Chatuchak Park on Phahon Yothin Road,13.80161,100.55333
-139,True,,neither,,Footbridge in front of Horwang School on Phahon Yothin Road,13.81817,100.56304
-230,True,,other_signal_candidate,,Entrance to Soi Ranong 2 on Rama 5 Road,13.78793,100.52695
-123,True,,other_signal_candidate,,Central barrier near the police box on Ratchadaphisek Road,13.80536,100.575
-1368,False,Camera angle too low,other_signal_candidate,,Lan Phra Rup Intersection,13.76317,100.51347
-412,False,Prediction might not be accurate,other_signal_candidate,,Phra Athit Road,13.76319,100.49491
-119,True,,other_signal_candidate,,Ratchada-Sutthisan Intersection,13.78971,100.5741
-118,True,,other_signal_candidate,,Ratchada-Sutthisan Intersection,13.78979,100.57395
-68,False,Manually flagged for exclusion; reason unspecified,other_signal_candidate,,In front of bangkokbank Worachak Branch on Worachak Road,13.74928,100.50754
-196,True,,other_signal_candidate,,Footbridge in front of Makro on Narathiwas Road,13.70981,100.53647
-194,True,,adaptive_candidate,แยกสาทรคอนแวนต์,Footbridge near Entrance to Soi Convent on  South Sathorn Road,13.72369,100.53598
-211,True,,other_signal_candidate,,Footbridge near Soi Ratchadaphisek 3 on Ratchadaphisek Road,13.76174,100.56672
-1362,False,Camera angle too low,other_signal_candidate,,Nakhon Chai Si Intersection,13.77619,100.52839
-239,True,,adaptive_candidate,แยกจุฬา 12,Footbridge near Triamudomsuksa School on Phayathai Road,13.73985,100.52987
-215,False,Prediction might not be accurate,other_signal_candidate,,Footbridge near Soi Ratchadaphisek 7 on Ratchadaphisek Road,13.77275,100.57328
-36,True,,other_signal_candidate,,Near the police box and BRT Ratchapruek Station on Ratchapruek Road,13.71497,100.47785
-938,True,,adaptive_candidate,แยกรามคำแหง,connect BMAcctv,13.74761,100.60591
-599,True,,adaptive_candidate,แยกมเหสักข์,Surasak Intersection,13.72309,100.51926
-141,False,Prediction might not be accurate,neither,,Footbridge in front of PTT Public Company Limited near Soi Vibhavadi Rangsit 11 on Vibhavadi Rangsit Road,13.81825,100.55845
-225,True,,neither,,Footbridge near The Criminal Court on  Ratchadaphisek Road,13.81523,100.57533
-546,False,Camera angle too low,other_signal_candidate,,Panichayakarn junction,13.76319,100.51342
-170,True,,other_signal_candidate,,Footbridge near  Nawati Somdet Ya Hospital on Phahon Yothin Road,13.78402,100.54611
-1815,True,,adaptive_candidate,แยกพระราม 9,Rama 9 Intersection,13.75599,100.56481
+camera_id,location,location_detail,location_en,location_detail_en,latitude,longitude,ip_address,image_count,near_traffic_signal_500m,near_adaptive_signal_500m,camera_angle_valid,camera_invalid_reason,nearest_adaptive_name,adaptive_latitude,adaptive_longitude,nearest_adaptive_distance_m,within_500m,camera_group,matched_intersection_name,matched_intersection_type,distance_weight
+915,TF-KS-01-วงเวียนใหญ่,วงเวียนใหญ่,connect BMAcctv,connect BMAcctv,13.72639,100.49213,10.156.102.15,613,yes,no,True,,แยกสี่พระยา,13.73019,100.51565,2575.49,False,other_signal_candidate,,,
+137,สะพานลอยใกล้บิ๊กซีเอ็กซ์ตร,รถมาจากแยกรัชดา-ลาดพร้าว-มุ่,Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road,From Ratchada-Lat Phrao Intersection towards Lat Phrao Intersection,13.8094,100.56754,10.130.129.126,613,no,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,5477.83,False,neither,,,
+219,สะพานลอยใกล้ซอยรัชดาภิเษก-14,รถมาจากแยกรัชดา-สุทธิสาร-มุ่,Footbridge near Soi Ratchadaphisek 14 on Ratchadaphisek Road,From Ratchada-Sutthisan Intersection towards Huai Khwang Intersection,13.78194,100.57389,10.117.129.128,613,yes,no,True,,แยก อ.ส.ม.ท.,13.75567,100.57017,2948.59,False,other_signal_candidate,,,
+169,สะพานลอยหน้าวัดเสาหิน-ใกล้ซ,รถมาจากสะพานพระราม-7-มุ่งหน้,Footbridge in front of Wat Sao  Hin  Near Soi Wong Sawang 3 on Wong Sawang Road,From Rama7 Bridge towards Wongsawang Intersection,13.81863,100.51776,10.125.129.126,609,yes,no,True,,แยกสามเหลี่ยมดินแดง,13.76273,100.54287,6781.52,False,other_signal_candidate,,,
+332,แยกราชวัตร,รถมุ่งหน้าแยกพิชัย,Rat Cha Wat Intersection,Towards Phi Chai Intersection,13.77951,100.52231,10.102.101.105,615,yes,no,False,Prediction might not be accurate,แยกพญาไท,13.75792,100.53435,2730.23,False,other_signal_candidate,,,
+542,ทางแยกหลังสวน,ทางแยกหลังสวน,Chit Lom Intersection,From Phloen Chit Intersection,13.73428,100.54219,10.107.101.83,614,yes,yes,True,,แยกหลังสวน,13.73425,100.5422,3.51,True,adaptive_candidate,แยกหลังสวน,adaptive,0.9826
+136,สะพานลอยใกล้บิ๊กซีเอ็กซ์ตร,รถมาจากแยกลาดพร้าว-มุ่งหน้า,Footbridge near Big C Extra Entrance to Soi Lat Phrao 7 on Lat Phrao Road,From Lat Phrao Intersection towards Ratchada-Lat Phrao Intersection,13.80954,100.56756,10.130.129.125,614,no,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,5493.06,False,neither,,,
+1103,แยกรัชดา-ราชพฤกษ์-ด้านถนนรัช,รถมาจากแยกท่าพระ,17/5000 Ratchada-Ratchaphruek Intersection,The car comes from Tha Phra intersection.,13.71564,100.47907,10.116.128.40,612,no,no,True,,แยกตรอกจันทน์,13.71008,100.51137,3543.57,False,neither,,,
+32,แยกบางยี่เรือ-ด้านถนนเทอดไท,รถมาจากแยกตลาดพลู,Bang Yi Rue Intersection  on Phetkasem Road,From Thoet Thai Road,13.72726,100.48711,10.116.128.34,613,yes,no,True,,แยกสี่พระยา,13.73019,100.51565,3100.0,False,other_signal_candidate,,,
+26,แยกบุคคโล-ด้านถนนเจริญนคร,รถมาจากแยกเจริญนคร,Near Pao Leng Pharmacy on Mahai Sawan Road (Inbound),From Rat Burana Road,13.70289,100.48853,10.116.128.22,609,yes,no,True,,แยกตรอกจันทน์,13.71008,100.51137,2593.66,False,other_signal_candidate,,,
+413,แนวถนนตะนาว-1,แนวถนนตะนาว-1,Tanao Road,Tanao Road,13.75318,100.49848,10.101.102.190,615,yes,no,False,Camera angle too low,แยกเจริญผล,13.747402,100.523764,2805.44,False,other_signal_candidate,,,
+206,สะพานลอยใกล้ซอยนราธิวาสราช,รถมาจากแยกรัชดา-นราธิวาส-มุ่,Footbridge near Soi Narathiwas 20 on Narathiwas Road,From Ratchada-Naradhiwas Intersection towards Chan-Naradhiwas Intersection,13.70545,100.53835,10.128.129.131,610,yes,no,True,,"เซนต์หลุย (สะพาน 3) ,ซอยจันทร์ 18/7",13.70629,100.52675,1256.61,False,other_signal_candidate,,,
+18,แยกสะพานแดง-ด้านถนนทหาร,รถมุ่งหน้าไปแยกเกียกกาย,Saphan Daeng Intersection,Towards Keakkai Intersection,13.79339,100.52995,10.102.128.36,615,yes,no,True,,แยกสามเหลี่ยมดินแดง,13.76273,100.54287,3683.71,False,other_signal_candidate,,,
+1361,หน้าธนาคารแห่งประเทศไทย-ถนน,ด้านขวารถมาจากแยกบางขุนพรห,In front of The Bank of Thailand: BOT on Sam Sen Road,From Bangkhunprom Intersection,13.76854,100.50265,10.101.128.22,614,yes,no,True,,แยกเพชรพระราม,13.75495,100.52689,3022.82,False,other_signal_candidate,,,
+126,TF2-JJ-S66-02-สะพานลอยซอยรัชดาภิเษก-30,รถมาจากแยกรัชโยธิน-มุ่งหน้า,Near Soi Lat Phrao 30 on Lat Phrao Road,From Ratchayothin Intersection towards Ratchada-Lat Phrao Intersection,13.81003,100.57528,10.117.128.46,613,yes,no,True,,แยกประชาสงเคราะห์,13.76079,100.55491,5900.62,False,other_signal_candidate,,,
+1070,สะพานลอยใกล้ซอยพหลโยธิน-18-2-ถ,รถมาจากกำแพงเพชร-มุ่งหน้าไป,Footbridge near Soi Phahon Yothin 18/2 on Phahon Yothin Road,From Kamphaeng Phet Intersection towards Lat Phrao Intersection,13.8085,100.55705,10.114.129.125,613,yes,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,5057.94,False,other_signal_candidate,,,
+301,แยกอู่ทองนอก,รถมุ่งหน้าแยกการเรือน,Aoo Tong Nok Intersection,Towards Kanruean Intersection,13.77215,100.50944,10.102.101.53,613,yes,no,False,Prediction might not be accurate,แยกเพชรพระราม,13.75495,100.52689,2685.09,False,other_signal_candidate,,,
+158,สะพานลอยใกล้ซอยเจริญนคร-46,ถนนเจริญนคร-ขาเข้า,Footbridge near Soi Charoen Nakhon 46 on Charoen Nakhon Road,From Charoen Nakhon Tai Intersection towards Buk Ka Lo Intersection,13.70981,100.49658,10.116.129.123,609,no,no,True,,แยกตรอกจันทน์,13.71008,100.51137,1598.0,False,neither,,,
+1195,แยกบุคคโล(ถนนมไหสวรรค์ขาเข้,รถมาจากถนนเจริญนคร,Near the police box on Mahai Sawan Road (Inbound),From Charoen Nakhon Road,13.70319,100.48865,10.116.128.28,609,yes,no,True,,แยกตรอกจันทน์,13.71008,100.51137,2571.2,False,other_signal_candidate,,,
+70,หน้าธนาคารแห่งประเทศไทย-ถนน,รถมาจากแยกเทเวศร์มุ่งหน้าไ,"Near Thanachart Bank Public Company Limited,Branch Bang Khunphrom on Sam Sen Road",From Thewet Intersection,13.76855,100.50275,10.101.128.24,613,yes,no,True,,แยกเพชรพระราม,13.75495,100.52689,3014.02,False,other_signal_candidate,,,
+224,TF2-JJ-V81-สะพานลอยใกล้ศาลอาญา-ถนน,รถมาจากแยกรัชโยธิน-มุ่งหน้า,Footbridge near The Criminal Court on  Ratchadaphisek Road,From Ratchayothin Intersection towards Ratchada-Lat Phrao Intersection,13.81524,100.57553,10.117.129.135,611,no,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,6429.5,False,neither,,,
+1408,แยกเทียมร่วมมิตร,รถมุ่งไปหน้าไปเทียมร่วมมิต,Central barrier in front of Cyber World Tower on Thiam Ruam Mit Road,From Huai Khwang Intersection,13.76938,100.57331,10.117.128.21,613,yes,no,True,,แยกผังเมือง,13.75543,100.5731883,1551.22,False,other_signal_candidate,,,
+603,BR-05-01-แยกสีลม-นราธิวาส,แยกสีลม-นราธิวาส,Silom-Naradhiwas Intersection,From Surasak Intersection,13.7262,100.52797,10.104.101.29,612,yes,yes,True,,แยกนรารมณ์,13.7263,100.52804,13.45,True,adaptive_candidate,แยกนรารมณ์,adaptive,0.935
+124,แยกรัชดา-ลาดพร้าว-ด้านถนนลาด,รถมาจากแยกโชคชัย-4,Central barrier near the police box on Ratchadaphisek Road,From Lat Phrao,13.80558,100.57475,10.117.128.42,612,yes,no,False,Prediction might not be accurate,แยกประชาสงเคราะห์,13.76079,100.55491,5421.74,False,other_signal_candidate,,,
+1589,แยกแม้นศรี,แยกแม้นศรี,,,13.75196,100.50886,10.108.102.43,614,yes,no,False,Prediction might not be accurate,แยกเจริญผล,13.747402,100.523764,1687.66,False,other_signal_candidate,,,
+177,สะพานลอยหน้าสวนจตุจักร-ถนนพ,รถมาจากกำแพงเพชร-มุ่งหน้าไป,Footbridge in front of Chatuchak Park on Phahon Yothin Road,From Kamphaeng Phet Intersection towards Lat Phrao Intersection,13.80162,100.553,10.114.129.128,614,yes,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,4234.55,False,other_signal_candidate,,,
+595,แยกบ้านแขก,แยกบ้านแขก,Ban Khaek Juncion,"IsaraPhap Road, From PhoSamTon Intersection",13.73075,100.49476,10.118.101.10,611,yes,no,True,,แยกสี่พระยา,13.73019,100.51565,2257.34,False,other_signal_candidate,,,
+1132,สะพานลอยหน้าวัดสุวรรณ-ตรงข้,รถมาจากแยกเจริญนครใต้,The flyover in front of Wat Suwan,from Charoen Nakhon South junction.,13.72395,100.50916,10.118.128.22,612,yes,no,False,Not observing intersection,แยกบางรัก,13.72222,100.51663,829.53,False,other_signal_candidate,,,
+1112,แยกสุทธิสาร(ถนนวิภาวดีรังสิ,รถมาจากแยกรัชดา---สุทธิสาร,Sutthisan Intersection,from Ratchada-Sutthisan intersection.,13.78924,100.56173,10.126.128.108,612,yes,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,3176.98,False,other_signal_candidate,,,
+572,ทางคู่ขนานลอยฟ้า-บรมราชชนนี(,ช่วงทางขึ้นตลิ่งชัน,Jor Por Ror  Intersection,,13.78583,100.46178,10.151.101.56,614,no,no,False,Tollway camera,แยกเพชรพระราม,13.75495,100.52689,7825.38,False,neither,,,
+125,แยกรัชดา-ลาดพร้าว-ด้านถนนลาด,รถมาจากแยกรัชโยธินมุ่งหน้า,Central barrier near the police box on Ratchadaphisek Road,From Sutthisan Intersection,13.80547,100.5751,10.117.128.44,612,yes,no,True,,แยกประชาสงเคราะห์,13.76079,100.55491,5425.58,False,other_signal_candidate,,,
+112,แยกเทียมร่วมมิตร(ถนนเทียมร่,รถมุ่งหน้าไปแยกห้วยขวาง,near the police box on Thiam Ruam Mit Road,From Thiam Ruam Mit Road,13.76947,100.5729,10.117.128.25,615,yes,no,True,,แยกผังเมือง,13.75543,100.5731883,1561.49,False,other_signal_candidate,,,
+1078,สะพานลอยหน้าวัดสุวรรณ-ตรงข้,รถมาจากแยกคลองสาน-มุ่งหน้าไ,The flyover in front of Wat Suwan,from Khlong San Intersection,13.72394,100.50904,10.118.128.24,606,yes,no,True,,แยกบางรัก,13.72222,100.51663,841.89,False,other_signal_candidate,,,
+556,แยกวชิระ,แยกวชิระ,Vajira Intersection,From Krung Thon Bridge (See Yellow),13.78123,100.50988,10.102.102.15,614,yes,no,True,,แยกเพชรพระราม,13.75495,100.52689,3451.68,False,other_signal_candidate,,,
+363,แยกเขตดุสิต,แยกเขตดุสิต,Khatdusit Intersection,From Ratchawithi Intersection,13.77652,100.52067,10.102.102.73,612,yes,no,False,Prediction might not be accurate,แยกเพชรพระราม,13.75495,100.52689,2490.77,False,other_signal_candidate,,,
+75,แยกรัชดา-นราธิวาส-ด้านถนนนรา,รถมาจากแยกด่วนสาธุประดิษฐ์,Under the overpass on Narathiwas Road,From Duan Sathu Pradit Intersection,13.70057,100.5413,10.112.128.26,614,yes,no,True,,สาธุประดิษฐ์ 44/1,13.688095,100.533412,1628.01,False,other_signal_candidate,,,
+529,จุดตัดถนนพุทธมณฑลสาย2-ฝั่งขา,ถนนพุทธมณฑลสาย-2-ขาเข้า,Henri Dunant Intersection,From Sala Daeng Intersection,13.78462,100.39461,10.151.101.91,614,no,no,True,,แยกสี่พระยา,13.73019,100.51565,14405.97,False,neither,,,
+604,แยกสีลม-นราธิวาส,ท้ายรถมุ่งหน้าแยกศาลาแดง,Silom-Naradhiwas Intersection,Towards Sathon-Naradhiwas Intersection,13.72629,100.52776,10.104.101.35,614,yes,yes,True,,แยกนรารมณ์,13.7263,100.52804,30.27,True,adaptive_candidate,แยกนรารมณ์,adaptive,0.8596
+150,สะพานลอยใกล้-โรงเรียนสามเสน,รถมาจากแยกอารีย์สัมพันธ์-มุ,Footbridge near Samsenwittayalai School on Rama 6 Road,From Ari Samphan Intersection towards Pradiphat Intersection,13.78381,100.5346,10.102.129.123,631,yes,no,True,,แยกสามเหลี่ยมดินแดง,13.76273,100.54287,2508.38,False,other_signal_candidate,,,
+432,ทางแยกสามย่าน,ทางแยกสามย่าน,Pathum Wan  Intersection,From Ratchathewi Intersection,13.73258,100.52896,10.107.101.53,627,yes,yes,True,,แยกสามย่าน,13.73284,100.52877,35.45,True,adaptive_candidate,แยกสามย่าน,adaptive,0.8376
+178,สะพานลอยหน้า-โรงพยาบาลพญาไท,รถมาจากแยกสะพานควาย-มุ่งหน้,Footbridge in front of  PHYATHAI HOSPITAL 2 on Phahon Yothin Road,From Saphan Khwai Intersection towards Victory Monument,13.76938,100.54086,10.114.129.129,612,yes,no,True,,แยกสามเหลี่ยมดินแดง,13.76273,100.54287,770.65,False,other_signal_candidate,,,
+371,แยกเทเวศน์,ถนนกรุงเกษม-รถฝั่งซ้ายมุ่งห,Thewet Intersection,Towards Makkhawan Intersection,13.76951,100.50385,10.101.101.12,615,yes,no,True,,แยกเพชรพระราม,13.75495,100.52689,2968.7,False,other_signal_candidate,,,
+1039,ใกล้สะพานนริศดำรัส-คลองมหาน,รถมุ่งหน้าไปแยกหลานหลวง,Near the police box on Rama 4 Road (Inbound),From Silom-Naradhiwas Intersection towards Sathon-Naradhiwas Intersection,13.75485,100.50949,10.151.128.28,615,yes,no,True,,แยกเจริญผล,13.747402,100.523764,1750.07,False,other_signal_candidate,,,
+233,ตรงข้ามพระตำหนักจิตรลดารโห,รถมาจากแยกราชวิถี-มุ่งหน้าไ,Opposite Chitralada Palace on Rama 5 Road,From Ratchawithi Intersection towards Wat Benchamabophit Intersection,13.76967,100.51695,10.102.129.137,614,yes,no,True,,แยกเพชรพระราม,13.75495,100.52689,1957.44,False,other_signal_candidate,,,
+939,TF-KP-04-แยกมหาดไทย,แยกมหาดไทย,connect BMAcctv,connect BMAcctv,13.76061,100.62467,10.156.102.39,613,yes,no,False,Tollway camera,แยกวัดเทพลีลา,13.75753,100.6157,1027.55,False,other_signal_candidate,,,
+630,แยกเกษะโกมล,แยกเกษะโกมล-ด้านถนนอำนวยสงค,Gesagomon Intersection,Towards Saphan Daeng Intersection,13.78334,100.5244,10.102.102.68,612,yes,no,True,,แยกพญาไท,13.75792,100.53435,3023.95,False,other_signal_candidate,,,
+913,TF-PP-01-แยกเอส-เอ-บี,แยกเอส-เอ-บี,connect BMAcctv,connect BMAcctv,13.74563,100.50571,10.156.102.13,610,yes,no,True,,แยกเจริญผล,13.747402,100.523764,1959.94,False,other_signal_candidate,,,
+212,สะพานลอยใกล้บิ๊กซีรัชดา-ถนน,รถมาจากแยกเทียมร่วมมิตร-มุ่,Footbridge near Big C Ratchadaphisek on Ratchadaphisek Road,From Thiam Ruam Mit Intersection towards Rama 9 Intersection,13.76772,100.57165,10.117.129.123,612,yes,no,True,,แยก อ.ส.ม.ท.,13.75567,100.57017,1349.4,False,other_signal_candidate,,,
+11,ใกล้ซอยราชวิถี-6-ถนนราชวิถี,รถมาจากอนุสาวรีย์ชัยสมรภูม,Traffic Lights near Soi Rajavithi  6 on Rajavithi  Road,From Victory Monument,13.76363,100.54106,10.126.128.34,612,yes,yes,True,,แยกสามเหลี่ยมดินแดง,13.76273,100.54287,219.61,True,adaptive_candidate,แยกสามเหลี่ยมดินแดง,adaptive,0.3335
+82,สะพานลอยใกล้ซอยราชปรารภ-3-ถน,รถมาจากแยกหมอเหล็ง-มุ่งหน้า,Footbridge near Soi Ratchaprarop 3 on Ratchaprarop Road,From Si Ayutthaya Road,13.75352,100.54185,10.137.128.42,615,yes,yes,True,,แยกประตูน้ำ,13.749916,100.541129,408.24,True,adaptive_candidate,แยกประตูน้ำ,adaptive,0.1299
+88,แยกจันทน์-สาธุประดิษฐ์-ด้านถ,รถมุ่งหน้าไปแยกจันทน์-นราธิ,Chan-Sathu Pradit Intersection Intersection,Towards Chan-Naradhiwas Intersection,13.70591,100.52866,10.128.128.34,609,yes,yes,True,,"เซนต์หลุย (สะพาน 3) ,ซอยจันทร์ 18/7",13.70629,100.52675,210.62,True,adaptive_candidate,"เซนต์หลุย (สะพาน 3) ,ซอยจันทร์ 18/7",adaptive,0.3489
+251,สะพานลอยใกล้วัดดิสหงษาราม-ถ,รถมาจากแยกใต้ด่วนเพชรบรี-มุ,Footbridge near Dishongsaram Temple on Phetchaburi Road,From Intersection under Phetchaburi Expy towards Mit Samphan Intersection,13.74985,100.55148,10.137.129.124,615,yes,yes,True,,แยกวิทยุ - เพชร,13.7496282,100.5485501,317.41,True,adaptive_candidate,แยกวิทยุ - เพชร,adaptive,0.2045
+1804,ปากซอยอ่อนนุข-33,ท้ายรถมุ่งหน้าแยกสวนหลวง,On Nut Road,On Nut Road,13.71021,100.62955,10.134.116.85,629,no,no,False,Prediction might not be accurate,อ่อนนุช 46,13.710623,100.634337,519.16,False,neither,,,
+135,สะพานลอยหน้าโตโยต้าชัวร์-ถน,หน้ารถมาจากแยกรัชโยธิน-มุ่ง,Footbridge in front of Toyota Sure on  Ratchadaphisek Road,From Ratchayothin Intersection towards Ratchada-Lat Phrao Intersection,13.82394,100.57316,10.117.129.138,612,no,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,7204.17,False,neither,,,
+500,ทางแยกมิตรสัมพันธ์,รถมุ่งหน้าไปแยกราชประสงค์,Pra Tu Num Intersection,Towards Ratchaprasong Intersection,13.75001,100.54103,10.137.102.27,613,yes,yes,True,,แยกประตูน้ำ,13.749916,100.541129,14.95,True,adaptive_candidate,แยกประตูน้ำ,adaptive,0.928
+1188,จุดตัดถนนพุทธมณฑลสาย2-ฝั่งขา,จุดตัดถนนพุทธมณฑลสาย2-ฝั่งขา,Ratchathewi Intersection,Ratchathewi Intersection,13.78288,100.40926,10.151.101.88,614,no,no,False,Tollway camera,แยกสี่พระยา,13.73019,100.51565,12898.14,False,neither,,,
+576,แยกบางลำพู,แยกบางลำพู,Bang Lamphu Intersection,0,13.76216,100.4983,10.101.102.10,615,yes,no,True,,แยกเพชรพระราม,13.75495,100.52689,3190.22,False,other_signal_candidate,,,
+228,หน้า-รพ.กลาง-ถนนหลวง,รถมาจากแยกโรงพยาบาลกลาง-มุ่,In front of Klang Hospital on Luang Road,From Klang Hospital  towards Worachak Intersection,13.74709,100.50944,10.151.129.124,613,yes,no,True,,แยกเจริญผล,13.747402,100.523764,1547.52,False,other_signal_candidate,,,
+179,สะพานลอยหน้า-โรงพยาบาลพญาไท,รถมาจากอนุสาวรีย์ชัยสมรภูม,Footbridge in front of  PHYATHAI HOSPITAL 2 on Phahon Yothin Road,From Victory Monument towards Saphan Khwai Intersection,13.76937,100.5407,10.114.129.130,614,yes,no,True,,แยกสามเหลี่ยมดินแดง,13.76273,100.54287,774.64,False,other_signal_candidate,,,
+250,สะพานลอยใกล้ซอยเพชรบุรี-38-ถน,รถมาจากแยกพร้อมพงษ์-มุ่งหน้,Footbridge near Soi Phetchaburi 38 on Phetchaburi Road,From Prompan Intersection towards Asok-Phetchaburi Intersection,13.74854,100.56598,10.137.129.123,614,yes,yes,True,,แยกอโศก - เพชร,13.7490353,100.5634302,280.85,True,adaptive_candidate,แยกอโศก - เพชร,adaptive,0.2455
+1076,สะพานลอยใกล้ซอยเทอดไท-21-ถนนร,รถมาจากแยกตากสิน-มุ่งหน้าไป,Footbridge near Soi Thoet Thai 21 on Ratchaphruek Road,From Taksin Intersection towards Ratchada-Ratchaphruek Intersection,13.71838,100.48378,10.116.129.125,604,no,no,False,Prediction might not be accurate,แยกตรอกจันทน์,13.71008,100.51137,3120.03,False,neither,,,
+188,สะพานลอยใกล้ซอยพระรามที่-3-ซ,รถมาจากแยก-ณ-ระนอง-มุ่งหน้าไ,Footbridge near Soi Rama 3 Soi68 on Rama 3 Road,From Na Ranong Intersection towards Nang Linchi Intersection,13.7031,100.54591,10.112.129.129,613,yes,no,True,,"เซนต์หลุย (สะพาน 3) ,ซอยจันทร์ 18/7",13.70629,100.52675,2100.01,False,other_signal_candidate,,,
+186,โครงสร้างป้ายบอกทางขึ้นสะพ,รถมาจากแยกรัชดา-นราธิวาส-มุ่,Directional sign to Rama 3 Bridge on Ratchadaphisek Road,From Ratchada-Naradhiwas Intersection towards Sathu Pradit Intersection,13.69827,100.54035,10.112.129.127,611,yes,no,True,,สาธุประดิษฐ์ 44/1,13.688095,100.533412,1357.17,False,other_signal_candidate,,,
+1063,ตรงข้ามพระตำหนักจิตรลดารโห,รถมาจากแยกวัดเบญจมบพตร,Opposite Chitralada Palace,From Wat Benchamabophit,13.76964,100.51698,10.102.129.138,613,yes,no,True,,แยกเพชรพระราม,13.75495,100.52689,1952.88,False,other_signal_candidate,,,
+120,แยกรัชดา-สุทธิสาร-ด้านถนนสุท,รถมาจากซอยลาดพร้าว-64,Ratchada-Sutthisan Intersection,From Lat Phrao 64,13.78968,100.57441,10.117.128.33,611,yes,no,True,,แยก อ.ส.ม.ท.,13.75567,100.57017,3809.36,False,other_signal_candidate,,,
+414,บริเวณใต้สะพานพุทธ,บริเวณใต้สะพานพุทธ,Below/Under Phra Phuttha Yodfa Bridge (Memorial Bridge),Below/Under Phra Phuttha Yodfa Bridge (Memorial Bridge),13.74018,100.49792,10.101.102.200,613,yes,no,True,,แยกสี่พระยา,13.73019,100.51565,2213.96,False,other_signal_candidate,,,
+1060,หน้าโรงเรียนสายปัญญา-ถนนกรุ,รถมุ่งหน้าไปถนนพระรามที่1,"In front of Sai Panya School, Krung Kasem Road",from Rama 1 Road,13.74295,100.51573,10.151.128.21,614,yes,no,True,,แยกเจริญผล,13.747402,100.523764,999.03,False,other_signal_candidate,,,
+127,สะพานลอยซอยรัชดาภิเษก-30-ใกล้,รถมาจากแยกรัชดา-ลาดพร้าว-มุ่,Near Soi Lat Phrao 30 on Lat Phrao Road,From Ratchada-Lat Phrao Intersection towards Ratchayothin Intersection,13.81001,100.57511,10.117.128.48,614,yes,no,True,,แยกประชาสงเคราะห์,13.76079,100.55491,5891.74,False,other_signal_candidate,,,
+277,ทางแยกอ.ชัยสมรภูมิ,รถมุ่งหน้าไปแยกพญาไท,Footbridge near Soi Rang Nam on Phayathai Road,From Victory Monument,13.76429,100.53867,10.137.101.27,613,yes,yes,True,,แยกสามเหลี่ยมดินแดง,13.76273,100.54287,485.64,True,adaptive_candidate,แยกสามเหลี่ยมดินแดง,adaptive,0.0882
+370,แยกเทเวศน์,แยกเทเวศน์-รถด้านซ้ายมุ่งหน,Thewet Intersection,Towards Pracha Kasem Intersection,13.76962,100.50368,10.101.101.13,612,yes,no,True,,แยกเพชรพระราม,13.75495,100.52689,2990.76,False,other_signal_candidate,,,
+619,ทางแยกอังรีดูนังค์,ทางแยกอังรีดูนังค์,Pathum Wan  Intersection,Pathum Wan  Intersection,13.73104,100.53356,10.107.101.41,614,yes,yes,True,,แยกอังรีดูนังต์,13.73079,100.53362,28.54,True,adaptive_candidate,แยกอังรีดูนังต์,adaptive,0.867
+1071,แยกกำแพงเพชร-ด้านถนนพหลโยธิ,รถมาจากแยกลาดพร้าว,Central barrier near Soi Phahon Yothin 18  on Kamphaeng Phet Road,From Soi Phahon Yothin 18,13.79787,100.5512,10.114.128.42,614,yes,no,False,Camera angle too low,แยกใต้ด่วยดินแดง,13.76381,100.54832,3800.05,False,other_signal_candidate,,,
+256,สะพานลอยใกล้ซอยเพชรบุรี-27-ถน,หน้ารถมาจากแยกประตูน้ำ-มุ่ง,Footbridge near Soi Phetchaburi 27 on Phetchaburi Road,From Pratu Nam Intersection towards Intersection under Phetchaburi Expy,13.74953,100.54403,10.137.129.130,613,yes,yes,True,,แยกประตูน้ำ,13.749916,100.541129,316.26,True,adaptive_candidate,แยกประตูน้ำ,adaptive,0.2057
+395,แยกเสาชิงช้า,แยกเสาชิงช้า,Sao Chingcha Intersection,Sao Chingcha Intersection,13.7517,100.50174,10.101.101.104,614,yes,no,True,,แยกเจริญผล,13.747402,100.523764,2426.31,False,other_signal_candidate,,,
+1028,แยกสะพานแดง,แยกสะพานแดง,Red Bridge Intersection,Red Bridge Intersection,13.79343,100.52996,10.102.128.34,611,yes,no,False,Prediction might not be accurate,แยกสามเหลี่ยมดินแดง,13.76273,100.54287,3687.42,False,other_signal_candidate,,,
+569,แยกจ.ป.ร.-1,แยกจ.ป.ร.-1,Jor Por Ror  Intersection,Jor Por Ror  Intersection,13.75996,100.50763,10.101.102.68,615,yes,no,True,,แยกเพชรพระราม,13.75495,100.52689,2153.48,False,other_signal_candidate,,,
+411,แนวถนนพระอาทิตย์-2,แนวถนนพระอาทิตย์-2,Phra Athit Road,Phra Athit Road,13.76318,100.4949,10.101.102.132,613,yes,no,False,Camera angle too low,แยกเพชรพระราม,13.75495,100.52689,3574.19,False,other_signal_candidate,,,
+176,สะพานลอยหน้าสวนจตุจักร-ถนนพ,รถมาจากแยกลาดพร้าว-มุ่งหน้า,Footbridge in front of Chatuchak Park on Phahon Yothin Road,From Lat Phrao Intersection towards Kamphaeng Phet Intersection,13.80161,100.55333,10.114.129.127,613,yes,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,4237.85,False,other_signal_candidate,,,
+139,สะพานลอยหน้าโรงเรียนหอวัง-ถ,รถมาจากแยกรัชโยธิน-มุ่งหน้า,Footbridge in front of Horwang School on Phahon Yothin Road,From Ratchayothin Intersection  towards Lat Phrao Intersection,13.81817,100.56304,10.130.129.128,612,no,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,6250.08,False,neither,,,
+230,ปากซอยระนอง2-ถนนพระรามที่-5,รถมาจากแยกสะพานแดง-มุ่งหน้า,Entrance to Soi Ranong 2 on Rama 5 Road,From Saphan Daeng Intersection towards Gesagomon Intersection,13.78793,100.52695,10.102.129.126,611,yes,no,True,,แยกสามเหลี่ยมดินแดง,13.76273,100.54287,3287.53,False,other_signal_candidate,,,
+123,แยกรัชดา-ลาดพร้าว-ด้านถนนรัช,รถมาจากแยกรัชดา-สุทธิสาร,Central barrier near the police box on Ratchadaphisek Road,From Ratchayothin Intersection,13.80536,100.575,10.117.128.40,611,yes,no,True,,แยกประชาสงเคราะห์,13.76079,100.55491,5410.05,False,other_signal_candidate,,,
+1368,แยกพาณิชยการ,แยกพาณิชยการ-ด้านถนนพระรามท,Lan Phra Rup Intersection,0,13.76317,100.51347,10.102.102.57,613,yes,no,False,Camera angle too low,แยกเพชรพระราม,13.75495,100.52689,1713.55,False,other_signal_candidate,,,
+412,แนวถนนพระอาทิตย์-2,แนวถนนพระอาทิตย์-2,Phra Athit Road,Phra Athit Road,13.76319,100.49491,10.101.102.134,614,yes,no,False,Prediction might not be accurate,แยกเพชรพระราม,13.75495,100.52689,3573.43,False,other_signal_candidate,,,
+119,แยกรัชดา-สุทธิสาร-ด้านถนนรัช,รถมาจากแยกห้วยขวาง,Ratchada-Sutthisan Intersection,From Huai Khwang Intersection,13.78971,100.5741,10.117.128.36,610,yes,no,True,,แยก อ.ส.ม.ท.,13.75567,100.57017,3808.8,False,other_signal_candidate,,,
+118,แยกรัชดา-สุทธิสาร-ด้านถนนสุท,รถมาจากแยกสุทธิสาร,Ratchada-Sutthisan Intersection,From Sutthisan-Vibhavadi Rangsit Intersection,13.78979,100.57395,10.117.128.30,613,yes,no,True,,แยก อ.ส.ม.ท.,13.75567,100.57017,3815.87,False,other_signal_candidate,,,
+68,หน้าธนาคารกรุงเทพ-สาขาวรจัก,รถมาจากแยกแม้นศรี-มุ่งหน้าไ,In front of bangkokbank Worachak Branch on Worachak Road,From Worachak Intersection,13.74928,100.50754,10.151.128.30,615,yes,no,False,Manually flagged for exclusion; reason unspecified,แยกเจริญผล,13.747402,100.523764,1764.74,False,other_signal_candidate,,,
+196,สะพานลอยหน้าแมคโคร-ถนนนราธิ,รถมาจากแยกสาทร-นราธิวาส-มุ่ง,Footbridge in front of Makro on Narathiwas Road,From Sathon-Naradhiwas Intersection towards Chan-Naradhiwas Intersection,13.70981,100.53647,10.128.129.129,607,yes,no,True,,"เซนต์หลุย (สะพาน 3) ,ซอยจันทร์ 18/7",13.70629,100.52675,1120.61,False,other_signal_candidate,,,
+194,สะพานลอยใกล้ปากซอยคอนแวนต์,รถมาจากแยกสาทร-นราธิวาส-มุ่ง,Footbridge near Entrance to Soi Convent on  South Sathorn Road,From Sathon-Naradhiwas Intersection towards Witthayu Intersection,13.72369,100.53598,10.128.129.127,616,yes,yes,True,,แยกสาทรคอนแวนต์,13.72334,100.53524,88.91,True,adaptive_candidate,แยกสาทรคอนแวนต์,adaptive,0.6411
+211,สะพานลอยใกล้ซอยรัชดาภิเษก-3,รถมาจากแยกพระราม-9-มุ่งหน้าไ,Footbridge near Soi Ratchadaphisek 3 on Ratchadaphisek Road,From Rama 9 Intersection towards Thiam Ruam Mit Intersection,13.76174,100.56672,10.117.129.122,614,yes,no,True,,แยกพระราม 9,13.75606,100.565,658.34,False,other_signal_candidate,,,
+1362,แยกสามเสน,แยกสามเสน,Nakhon Chai Si Intersection,Left side towards Uphai Chetsaduthit Intersection,13.77619,100.52839,10.102.101.224,614,yes,no,False,Camera angle too low,แยกพญาไท,13.75792,100.53435,2131.07,False,other_signal_candidate,,,
+239,สะพานลอยใกล้-รร.เตรียมอุดมศึ,รถมาจากแยกปทุมวัน-มุ่งหน้าไ,Footbridge near Triamudomsuksa School on Phayathai Road,From Pathum Wan Intersection towards Samyan Intersection,13.73985,100.52987,10.107.129.128,614,yes,yes,True,,แยกจุฬา 12,13.74272,100.53022,321.36,True,adaptive_candidate,แยกจุฬา 12,adaptive,0.2005
+215,สะพานลอยใกล้ซอยรัชดาภิเษก-7,รถมาจากแยกเทียมร่วมมิตร-มุ่,Footbridge near Soi Ratchadaphisek 7 on Ratchadaphisek Road,From Thiam Ruam Mit Intersection towards Huai Khwang Intersection,13.77275,100.57328,10.117.129.126,615,yes,no,False,Prediction might not be accurate,แยกผังเมือง,13.75543,100.5731883,1925.92,False,other_signal_candidate,,,
+36,แยกรัชดา-ราชพฤกษ์-ด้านถนนราช,รถมาจากแยกตากสิน,Near the police box and BRT Ratchapruek Station on Ratchapruek Road,From Mahai Sawan Intersection,13.71497,100.47785,10.116.128.42,607,yes,no,True,,แยกตรอกจันทน์,13.71008,100.51137,3661.61,False,other_signal_candidate,,,
+938,TF-KP-03-รามคำแหง-พระราม-9,รามคำแหง-พระราม-9,connect BMAcctv,connect BMAcctv,13.74761,100.60591,10.156.102.38,612,yes,yes,True,,แยกรามคำแหง,13.74736,100.60558,45.2,True,adaptive_candidate,แยกรามคำแหง,adaptive,0.7977
+599,แยกสุรศักดิ์,แยกสุรศักดิ์,Surasak Intersection,Towards Sathon-Surasak Intersection,13.72309,100.51926,10.104.101.51,616,yes,yes,True,,แยกมเหสักข์,13.72315,100.51924,7.01,True,adaptive_candidate,แยกมเหสักข์,adaptive,0.9655
+141,สะพานลอยหน้าบริษัท-ปตท.-จำกั,รถมาจากห้าแยกลาดพร้าว-ขาออก,Footbridge in front of PTT Public Company Limited near Soi Vibhavadi Rangsit 11 on Vibhavadi Rangsit Road,From Ratchawipha Interchange towards Lat Phrao Intersection,13.81825,100.55845,10.130.129.130,614,no,no,False,Prediction might not be accurate,แยกใต้ด่วยดินแดง,13.76381,100.54832,6151.5,False,neither,,,
+225,สะพานลอยใกล้ศาลอาญา-ถนนรัชด,รถมาจากแยกรัชดา-ลาดพร้าว-มุ่,Footbridge near The Criminal Court on  Ratchadaphisek Road,From Ratchada-Lat Phrao Intersection towards Ratchayothin Intersection,13.81523,100.57533,10.117.129.136,611,no,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,6418.66,False,neither,,,
+546,แยกพาณิชยการ,แยกพาณิชยการ-ด้านถนนพิษณุโล,Panichayakarn junction,0,13.76319,100.51342,10.102.102.58,615,yes,no,False,Camera angle too low,แยกเพชรพระราม,13.75495,100.52689,1719.3,False,other_signal_candidate,,,
+170,สะพานลอยใกล้โรงพยาบาลวุฒิส,รถมาจากอนุสาวรีย์ชัยสมรภูม,Footbridge near  Nawati Somdet Ya Hospital on Phahon Yothin Road,From Victory Monument towards Saphan Khwai Intersection,13.78402,100.54611,10.114.129.121,614,yes,no,True,,แยกใต้ด่วยดินแดง,13.76381,100.54832,2259.89,False,other_signal_candidate,,,
+1815,แยกพระราม-9,หน้ารถมาจากแยกผังเมือง,Rama 9 Intersection,The front of the car is coming from the city planning intersection.,13.75599,100.56481,10.156.102.69,615,yes,yes,True,,แยกพระราม 9,13.75606,100.565,21.95,True,adaptive_candidate,แยกพระราม 9,adaptive,0.8961

@@ -1,0 +1,11 @@
+﻿category_group,category,reports,unique_texts,finished,all_mentions
+Traffic signal,1 Faulty traffic light,44,43,33,44
+Traffic signal,2 Traffic light timing,70,56,10,75
+Traffic signal,3 Request for new traffic light,14,14,3,23
+Congestion,4 Traffic jam,363,309,100,408
+Congestion,5 Road works or closure causing jams,3,3,1,27
+Intersection and crossing,6 Intersection or U-turn problem,117,115,51,222
+Intersection and crossing,7 Pedestrian crossing problem,41,41,18,89
+Intersection and crossing,8 Red-light running,3,3,1,14
+Blocked road,9 Parked vehicle or object blocking the road,182,172,62,271
+Signs and markings,"10 Traffic signs, markings, safety equipment",117,114,46,187

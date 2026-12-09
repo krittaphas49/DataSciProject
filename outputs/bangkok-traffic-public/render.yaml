@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: bangkok-traffic-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r traffic-dashboard/requirements.txt
+    startCommand: gunicorn --chdir traffic-dashboard --bind 0.0.0.0:$PORT app:server
+    healthCheckPath: /_dash-dependencies
